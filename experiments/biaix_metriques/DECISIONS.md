@@ -1,0 +1,286 @@
+# Registro de decisiones — sesgo de las métricas hacia el catalán
+
+Cada prueba del experimento tiene su apartado. Para cada decisión: fecha, quién
+la toma (U = usuario, C = propuesta de Claude aceptada por el usuario) y por
+qué. Las decisiones no se borran: si una cambia, se tacha y se añade la nueva
+debajo. Plan general en
+[`documentacio/hoja_de_ruta_biaix_metriques.md`](../../documentacio/hoja_de_ruta_biaix_metriques.md).
+
+## Generales (27/11/2026)
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| G1 | Experimento nuevo e independiente: no se apoya en las pruebas anteriores con XCOMET ni con el juez LLM | U | Se quiere un diseño limpio desde cero |
+| G2 | Pregunta: ¿las métricas con referencia puntúan peor la misma traducción en valenciano que en catalán? | U | Ver si están sesgadas hacia el catalán |
+| G3 | Datos: AINA ca-en con la traducción de OPUS-MT del inglés al catalán (`dades/aina_opus/`, 102.803 frases) | U | Original inglés igual en las dos condiciones; referencia humana catalana |
+| G4 | Dos condiciones, nada más: CA (`ca_OPUS` frente a `ca`) y VA (las dos pasadas por AVLizador) | U | Empezar por lo más sencillo; se ampliará según lo que digan los responsables |
+| G5 | 1.000 frases | U | Suficiente para diferencias emparejadas y cabe en un fin de semana |
+| G6 | Una petición por frase y condición; original, referencia e hipótesis de la misma frase juntas | U | Que no se contaminen las frases entre sí |
+| G7 | Todo en caimán (juez y XCOMET) | U | — |
+| G8 | La muestra de frases no se sube a git todavía (`dades/aina_opus/` y `dades/biaix_metriques/` en el `.gitignore`) | U | Falta confirmar la licencia de AINA y de las traducciones |
+| G9 | No se lanza nada hasta que el usuario revise la muestra | U | Comprobar a mano que la conversión es correcta |
+| G10 | Carpeta propia `experiments/biaix_metriques/`, rama `biaix-metriques` desde `main` | U, C | Experimento aparte del sistema; puede acabar en un artículo |
+| G11 | Documentar cada decisión por prueba en este fichero | U | Trazabilidad para el artículo |
+| G12 | **Prompts mínimos: no se ayuda al modelo.** Nada de ejemplos, normas, listas de formas válidas ni instrucciones sobre el dialecto. Solo se añade lo imprescindible para el diseño (la referencia) y para leer la respuesta (el formato) | U | Se mide cómo actúan las métricas y los modelos tal cual ante las diferencias dialectales; ayudar al modelo invalidaría la medida |
+
+## Prueba 0 — Preparación de la muestra (27/11/2026)
+
+Script: `prepara.py`. Salida: `dades/biaix_metriques/` (`valides.jsonl`,
+`mostra_1000.jsonl`, `embut.json`).
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P0.1 | Limpieza: fuera caracteres rotos (U+FFFD), `ca` = `ca_OPUS`, inglés repetido (se queda el primero), menos de 5 palabras en `ca` o `ca_OPUS` | C | Frases que no sirven para medir (iguales = nota perfecta trivial) |
+| P0.2 | Fuera las frases con palabras que AVLizador decide con el modelo de lenguaje (homógrafos y colisiones) | U | Evitar las ambigüedades donde puede fallar AVLizador |
+| P0.3 | Fuera las frases con palabras de entradas del léxico con `homonimia_lexica`, `colision_homonima` o `cambio_genero` | U | Ídem; el cambio de género toca la concordancia |
+| P0.4 | Las formas de P0.2-P0.3 salen del léxico (`carrega_punts()` y el campo `problema`), sin listas a mano; se buscan en `ca` y en `ca_OPUS` | C | Regla del proyecto: nada de listas a mano |
+| P0.5 | `ca` y `ca_OPUS` con GD = 0 (ningún marcador valenciano) | C | Que la condición CA sea catalán de verdad |
+| P0.6 | AVLizador tiene que cambiar algo en `ca` y en `ca_OPUS` | C | Si no cambia, CA y VA son el mismo texto y no miden nada |
+| P0.7 | `va_ref` y `va_OPUS` con GD = 1 (ningún marcador catalán) | C | Que la condición VA sea valenciano de verdad |
+| P0.8 | Conversión con el motor solo (`translate_cat_val_motor`), comprobada después en caimán con el sistema completo | C | Sin palabras ambiguas, el KenLM no interviene; en Windows no hay KenLM |
+| ~~P0.9~~ | ~~Muestra al azar sin estratificar~~ (sustituida por P0.10; la muestra al azar se guarda como `mostra_1000_atzar_v1.jsonl`) | C | — |
+| P0.10 | **Muestra mitad y mitad** (semilla 20261127): 500 frases con exactamente 1 cambio en la referencia y 1 en OPUS (estrato `un`) y 500 con 2 o más en las dos (estrato `varis`). Las de cambios desiguales (p. ej. 1 y 3) no entran | U | En la muestra al azar el 73 % solo tenía un cambio; así se puede comparar el sesgo según cuánto valenciano hay |
+| P0.11 | Se guardan, por frase, los trozos cambiados por AVLizador y cuántos son, en la referencia y en OPUS | C | Análisis por número de cambios y de dónde caen los errores |
+
+### Resultados (27/11/2026, corpus entero, 14 min con 6 procesos)
+
+| Paso | Frases que salen | Quedan |
+|---|---|---|
+| Total | — | 102.803 |
+| 1. Limpieza | 2.736 | 100.067 |
+| 2. Palabras ambiguas (133 formas) | 18.218 | 81.849 |
+| 3. No catalán puro (GD > 0) | 14.454 | 67.395 |
+| 4. AVLizador no cambia nada en una de las dos | 28.736 | 38.659 |
+| 5. No valenciano puro (GD < 1) | 102 | **38.557 válidas** |
+
+- Formas que quitan más frases en el paso 2: «després» 5.707, «fins» 4.399,
+  «nou» 1.561, «sota» 1.075, «cop» 521, «nous» 442, «fi» 405, «deu» 399. Las
+  frases con «després», «fins» o «sota» no entran en la muestra, aunque
+  AVLizador casi nunca las cambia.
+- Primera muestra (al azar, P0.9, guardada como `mostra_1000_atzar_v1.jsonl`):
+  trozos cambiados por frase en la referencia 1 (732), 2 (219), 3 (38), 4 (11);
+  en OPUS 1 (751), 2 (206), 3 (35), 4 (8). Los cambios más frecuentes:
+  inserción de «a» en «per a» + infinitivo (117), seva → seua (26), us → vos
+  (23), aquest → este (19), estat → sigut (16), aquesta → esta (12).
+- Estratos en las 38.557 válidas: `un` 24.096, `varis` 5.138, cambios
+  desiguales 9.323 (fuera de la muestra).
+- **Muestra definitiva (P0.10)**: `mostra_1000.jsonl`, 500 `un` + 500
+  `varis`, 1.180 cambios distintos. Página de revisión:
+  `dades/biaix_metriques/revisio_mostra_1000.html` (`revisio.py`).
+
+### Problemas vistos al preparar la revisión (sin decidir)
+
+Dos formas que AVLizador convierte siempre igual y que en catalán tienen
+lecturas con traducciones distintas. Los datos no lo marcan:
+
+- **«fes» → «fera»**: está bien como subjuntivo («li vaig dir que ho fes»),
+  pero no como imperativo, que en valenciano también es «fes» («Sí, fes servir
+  un altre home» → «fera servir»). En `conjugaciones_general.json` la fila
+  23403 da las dos lecturas (imp p2 sg y pis p3 sg) con una sola forma
+  valenciana.
+- **«estat» → «sigut»**: está bien como participio de «ser» («han estat
+  dissenyades» → «han sigut»), pero no de «estar» («Hem estat lluitant» → «Hem
+  sigut lluitant»). Los datos solo tienen «estat» como participio de «ser»
+  (fila 38949).
+
+Probado y descartado un filtro general: quitar las formas con más de una
+lectura verbal en `morfologia` afecta a 319 frases de la muestra, casi todas
+bien convertidas («sigui» → «siga», imperativo y subjuntivo iguales en
+valenciano).
+
+### Revisión del usuario (27/11/2026)
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P0.12 | Muestra definitiva (`mostra_1000.jsonl`, 500 `un` + 500 `varis`) revisada por el usuario: **la da por buena, no se quita ninguna frase** | U | Revisión a mano (G9) |
+
+Copiada a caimán con `scp` el 27/11/2026 (misma suma MD5 que la local).
+
+**Comprobación de P0.8** (job 2827 en caimán, CPU, `comprova_sistema.py`):
+con el sistema completo (motor + KenLM 2.0.1 de `~/kenlm_sistema`, código de
+`~/AVLizador/src` en `main` `34589e0`), **2.000 textos, 0 distintos** de la
+conversión con el motor solo. Ojo: el venv `~/venvs/avlizador` de caimán
+carga por defecto `~/AVLizador_sint` (otra rama); se forzó `main` con
+`PYTHONPATH=~/AVLizador/src`.
+
+## Prueba 1 — Juez LLM sin razonamiento
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P1.1 | GEMBA-ESA con referencia (fase 1: errores y gravedad; fase 2: nota de 0 a 100) | U | Ahora se evalúa con referencia, no se estima la calidad sin ella |
+| P1.2 | Prompt mínimo: sin requisitos de dominio ni instrucciones sobre el dialecto | U | Medir el sesgo de la métrica tal cual |
+| P1.3 | Lengua de destino: «Catalan» en CA y «Valencian» en VA | U | — |
+| P1.4 | Sin razonamiento | U | Primero la versión estándar |
+| P1.5 | Modelo: Qwen 3.6 35B-A3B (Q4_K_M) con Ollama en caimán, temperatura 0 | C | El que ya está instalado en caimán |
+
+### Prompt (aprobado por el usuario el 27/11/2026)
+
+Fuente: GEMBA-ESA de Microsoft (`gemba/gemba_esa.py` del repositorio
+`MicrosoftTranslator/GEMBA`, rama `main`, leído el 27/11/2026). Dos cosas del
+original que afectan a nuestro diseño:
+
+- **GEMBA-ESA no tiene versión con referencia.** La referencia solo aparece en
+  otros prompts de GEMBA (GEMBA-DA_ref, GEMBA-SQM_ref), siempre como
+  `{target_lang} human reference:` entre el original y la traducción. Se añade
+  igual aquí, con el mismo nombre.
+- **El original lleva 3 ejemplos** (inglés → alemán, inglés → checo,
+  chino → inglés) que enseñan el formato de la respuesta. Se quitan (P1.6) y se
+  pone en su lugar una línea que solo da el formato, sin nada sobre calidad ni
+  dialecto (G12).
+
+Lo añadido al texto original va marcado con `[+]` (no se envía).
+
+Mensaje de sistema (fase 1, igual que el original):
+~~~
+Your task is to identify machine translation errors and assess the quality of the translation.
+~~~
+
+Fase 1 (`{tgt}` = `Catalan` o `Valencian`):
+~~~
+English source:
+```{src}```
+[+] {tgt} human reference:
+[+] ```{ref}```
+{tgt} translation:
+```{hyp}```
+
+Based on the source segment[+, the human reference] and machine translation surrounded with triple backticks, identify error types in the translation and classify them. The categories of errors are: accuracy (addition, mistranslation, omission, untranslated text), fluency (character encoding, grammar, inconsistency, punctuation, register, spelling), style (awkward), terminology (inappropriate for context, inconsistent use), non-translation, other, or no-error.
+Each error is classified as one of two categories: major or minor. Major errors disrupt the flow and make the understandability of text difficult or impossible. Minor errors are errors that do not disrupt the flow significantly and what the text is trying to say is still understandable.
+[+] Answer in this format, one error per line, quoting the span from the translation:
+[+] Major:
+[+] category/subcategory - "error span"
+[+] Minor:
+[+] category/subcategory - "error span"
+~~~
+
+Fase 2 (sin mensaje de sistema, como el original):
+~~~
+Given the translation from English to {tgt} and the annotated error spans, assign a score on a continuous scale from 0 to 100. The scale has following reference points: 0="No meaning preserved", 33="Some meaning preserved", 66="Most meaning preserved and few grammar mistakes", up to 100="Perfect meaning and grammar".
+
+Score the following translation from English source:
+```{src}```
+[+] {tgt} human reference:
+[+] ```{ref}```
+{tgt} translation:
+```{hyp}```
+Annotated error spans:
+```{error_spans}```
+Score (0-100): 
+~~~
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P1.6 | Sin los 3 ejemplos del original; una línea con el formato de respuesta | U | Prompt mínimo (G12); los ejemplos no llevan referencia |
+| P1.7 | Referencia con el nombre de los prompts de GEMBA con referencia (`{tgt} human reference:`), en las dos fases | U | Mismo texto que usa GEMBA cuando hay referencia |
+| P1.8 | Si la respuesta de la fase 1 no sigue el formato, no se repite ni se corrige con otro prompt: se guarda tal cual y se cuenta como fallo de formato | C |
+| P1.9 | La fase 2 recibe la respuesta de la fase 1 tal cual (sin limpiar) como «Annotated error spans». Son dos peticiones independientes; la de la fase 2, sin mensaje de sistema, como el original | C | No retocar lo que dice el modelo (G12, P1.8) |
+| P1.10 | Solo se repite una petición si falla el servidor (HTTP 500 o conexión: hasta 5 intentos), nunca por lo que responda el modelo | C | Las caídas del servidor no son respuestas del modelo |
+| P1.11 | Orden de las dos condiciones (CA y VA, ver README, sección 1) al azar para cada frase (semilla 20261127) | U | Que ninguna condición vaya siempre primero (por si el servidor cambia durante el job) |
+| P1.12 | Ollama: `think: false`, temperatura 0, mismo `num_ctx` en las dos fases. ~~`num_ctx` 4096, máximo 1.024 tokens en la fase 1 y 256 en la 2~~ (tokens y contexto sustituidos por P1.12c) | C | Mismo contexto en las dos fases (si cambia, Ollama recarga el modelo) |
+| ~~P1.13~~ | ~~Nota = primer número de 0 a 100 de la respuesta de la fase 2~~ (sustituida por P1.13b) | — | El original termina en «Score (0-100): » y espera solo el número |
+
+### Prueba con 10 frases, primera (job 2828, 27/11/2026): lectura mal hecha
+
+20 peticiones, 3 s cada una, modelo entero en la GPU (42/42 capas). Dos
+problemas, ninguno del prompt:
+
+1. **Fase 2**: sin razonamiento, el modelo no contesta solo el número: primero
+   lo explica por escrito («To determine the score, we must analyze…») y con
+   256 tokens se cortaba antes de la nota. La lectura tomaba el primer número
+   (el «1.» de una lista): casi todas las notas salían 1,0. Inservible.
+2. **Fase 1**: el modelo añade explicaciones entre paréntesis tras cada trozo
+   y la lectura las metía dentro del trozo.
+
+Salida guardada aparte en caimán:
+`dades/biaix_metriques/resultats/prova1_job2828_jutge_t256_lectura_dolenta.jsonl`.
+
+Ya en esta prueba se ve el fenómeno que se mide: en AINA-000113 (VA) la
+referencia dice «No la mires i muires» y el juez comenta «Correct Valencian:
+*No la miris i moris*» (formas catalanas).
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| ~~P1.12b~~ | ~~Hasta 2.048 tokens en cada fase y `num_ctx` 8.192 en las dos~~ (sustituida por P1.12c) | — | Que el modelo termine su respuesta; no se le pide nada nuevo (G12) |
+| P1.13b | Nota = último «score … N» de la respuesta; si no hay, el último número de 0 a 100 de la última línea; si tampoco, fallo de formato | C | El modelo da la nota al final, tras explicarse |
+| P1.14 | Trozo de error = el primer texto entre comillas de la línea (sin la explicación que añade el modelo) | C | Para cruzar los trozos con las palabras que cambia AVLizador |
+| P1.15 | Las pruebas con `--limit` van a un fichero aparte (`…_limit10.jsonl`) y el nombre del fichero lleva los tokens de la fase 2 (`_t2048`) | C | Que nunca se mezclen pruebas o configuraciones con la pasada completa |
+
+### Prueba con 10 frases, segunda (job 2829, 27/11/2026)
+
+6,7 s por petición. La nota se lee bien en 19 de 20: el modelo se explica y
+termina con «Score: N» (respuestas de 2.300 a 5.700 caracteres). En 1
+(AINA-000452 VA) la respuesta llegó a los 2.048 tokens sin dar la nota y la
+lectura cogió un número de la explicación. Guardada en caimán como
+`prova2_job2829_jutge_t2048_limit10.jsonl`.
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P1.12c | Hasta 4.096 tokens en cada fase y `num_ctx` 16.384 en las dos | C | Que el modelo termine; no se le pide nada nuevo (G12) |
+| P1.16 | Se guarda el motivo de fin de Ollama (`done_reason`) y los tokens generados; si una respuesta se corta (`length`), no tiene nota y cuenta como fallo de formato, sin repetirla | C | No leer notas de respuestas a medias; no ayudar al modelo (P1.8) |
+
+**Aprobadas por el usuario el 27/11/2026**: P1.9-P1.11, P1.12c, P1.13b (luego P1.13c y P1.17), P1.14,
+P1.15, P1.16, P2.3 y P2.4.
+
+### Prueba con 10 frases, tercera (job 2831, 27/11/2026)
+
+4.096 tokens: ninguna respuesta cortada (la más larga de la fase 2, 2.379
+tokens: con 2.048 se habría cortado). 6,6 s por petición: unas 3,7 h para las
+2.000 peticiones. Mismas notas que la segunda prueba (temperatura 0) salvo la
+que antes se cortaba. Un fallo más de la lectura: en AINA-000452 VA el modelo
+termina «Final decision: **25**» y se leyó 2,0, porque la última línea no dice
+«score» y la regla fue a «a score in the 20-30 range» y partió el número.
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P1.13c | Nota = primer número de 0 a 100 de la **última línea**; si no hay, el último «score … N» del texto; sin partir números ni coger intervalos («20-30»); se quitan «(0-100)», «/100» y «out of 100». Sustituye la regla de P1.13b | C | El modelo da la nota en la última línea, a veces sin la palabra «score». Releídas con esta regla las 20 respuestas de la tercera prueba: 20/20 bien |
+| P1.17 | En el análisis las notas se vuelven a leer de las respuestas guardadas con la versión final de `llig_nota`, no se usa el campo `nota` del momento de la ejecución | C | Las respuestas completas se guardan; así un fallo de lectura se arregla sin repetir peticiones |
+
+### Ejecución completa (27/11/2026)
+
+Lanzada en caimán: **job 2832** (juez, 1.000 frases × 2 condiciones) y **job
+2833** (XCOMET-XL). Muestra con MD5 `75ed78ebb7ced6a89fcefa9b42419f6f`.
+
+Implementación: `jutge.py` + `jutge.sh` (27/11/2026). Huella de los prompts
+**`7376c969`**: cualquier cambio en el texto cambia la huella y el fichero de
+salida (`dades/biaix_metriques/resultats/jutge_<modelo>_<huella>.jsonl`), así
+que no se mezclan resultados de prompts distintos. Se guardan las dos
+respuestas completas por frase y condición. No ayudar al modelo (G12); el número de fallos de formato también es un resultado |
+
+## Prueba 2 — XCOMET-XL con referencia
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P2.1 | XCOMET-XL en modo completo (original + hipótesis + referencia) | U | Evaluación con referencia |
+| P2.2 | En caimán; entorno nuevo `~/venvs/comet` y `hf auth login` del usuario | U | — |
+| P2.3 | Precisión fp32 (las GPU de caimán tienen 96 GB) | C | Evitar diferencias de redondeo de fp16 |
+| P2.4 | Se guardan la nota y los trozos de error (texto, gravedad, confianza, posición) de cada frase y condición | C | Para ver si los errores caen en las palabras que cambia AVLizador |
+
+Implementación: `xcomet.py` + `xcomet.sh` (27/11/2026). Las versiones de
+`unbabel-comet` y de PyTorch quedan en el log del job.
+
+**Prueba con 10 frases (job 2830, 27/11/2026)**: funciona; 6 s por
+condición en fp32 (más 2 min la primera vez para bajar el modelo). Medias
+CA 64,77 / VA 63,72. Ejemplo de lo que se mide: AINA-000964, CA 63,2 → VA
+47,8, con errores graves en «x» (de «distribuïx») y «xicotet», palabras que
+cambia AVLizador. Salida: `xcomet_XCOMET-XL_limit10.jsonl` (caimán).
+
+Entorno en caimán (`~/venvs/comet`, Python 3.12.3, 27/11/2026): torch
+2.11.0+cu128, unbabel-comet 2.2.7, pytorch-lightning 2.6.6, transformers
+4.57.6, huggingface_hub 0.36.2, numpy 1.26.4.
+
+## Análisis (`analitza.py`, 27/11/2026)
+
+Escrito y probado con las pruebas de 10 frases (`resultats/analisi_limit10.md`,
+sin valor estadístico: solo comprueba el script). Por métrica: medias de CA y
+VA, diferencia emparejada CA − VA con IC del 95 % (bootstrap, 10.000
+remuestreos, semilla 20261127), Wilcoxon, % de frases VA < CA / = / >, lo mismo
+por estrato, Spearman de la diferencia con el número de cambios, y qué parte de
+los trozos de error toca una palabra cambiada por AVLizador (VA: la forma
+valenciana; CA: la catalana de la misma posición) frente a lo esperable por
+azar. Control: BLEU, chrF y TER de sacrebleu. La nota del juez se relee de la
+respuesta guardada (P1.17).
+
+Por afinar antes de leer los resultados completos: el cruce de los trozos con
+las palabras cambiadas va por palabras sueltas, y palabras cortas como la «a»
+de «per a» coinciden con errores que no tienen que ver. Opción: cruzar por
+posición en la frase (XCOMET da la posición; el juez, solo el texto).
