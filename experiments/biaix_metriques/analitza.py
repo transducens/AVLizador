@@ -1,0 +1,286 @@
+"""analitza.py -- Anàlisi de l'experiment del biaix de les mètriques.
+
+Llig la mostra (`mostra_1000.jsonl`, amb els canvis d'AVLizador i l'estrat
+de cada frase) i els resultats del jutge i de XCOMET-XL, i escriu
+`experiments/biaix_metriques/resultats/analisi.md` i `analisi.json` (només
+agregats i paraules soltes: es poden pujar a git; les frases, no, G8).
+
+Per a cada mètrica:
+
+- Mitjana de CA i de VA i **diferència aparellada** CA − VA (positiva = la
+  mètrica puntua pitjor el valencià), amb interval de confiança del 95 %
+  per bootstrap (10.000 remostrejos, llavor fixa) i prova de Wilcoxon de
+  rangs amb signe. Percentatge de frases amb VA < CA, = i >.
+- El mateix per estrat (`un`: 1 canvi en la referència i 1 en OPUS;
+  `varis`: 2 o més en les dues).
+- Spearman entre la diferència i el nombre de trossos canviats en la
+  hipòtesi.
+- **On cauen els errors**: proporció de trossos d'error marcats que toquen
+  una paraula canviada per AVLizador en la hipòtesi (en VA, la forma
+  valenciana; en CA, la catalana de la mateixa posició). Com que les dues
+  hipòtesis només es diferencien en eixes paraules, si en VA en toquen més
+  que en CA, la mètrica castiga el valencià en si.
+- Formes valencianes més marcades.
+
+Jutge: la nota es torna a llegir de `resposta_fase2` amb `jutge.llig_nota`
+(P1.17); una resposta tallada (`fi_fase2 == "length"`) no té nota (P1.16).
+Mètriques de superfície (BLEU, chrF, TER de sacrebleu) com a control.
+
+Ús (des de l'arrel del repositori):
+    python experiments/biaix_metriques/analitza.py
+    python experiments/biaix_metriques/analitza.py --jutge FITXER --xcomet FITXER --sufix _limit10
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import random
+import re
+import statistics
+import sys
+from datetime import datetime
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+ARREL = AQUI.parents[1]
+DADES = ARREL / "dades" / "biaix_metriques"
+RESULTATS = DADES / "resultats"
+LLAVOR = 20261127
+N_BOOTSTRAP = 10_000
+_PARAULA = re.compile(r"[\w·]+", re.UNICODE)
+
+sys.path.insert(0, str(AQUI))
+from jutge import llig_nota  # noqa: E402
+
+
+def paraules(text: str) -> list[str]:
+    """
+    >>> paraules("Esta és la raó, d'acord.")
+    ['esta', 'és', 'la', 'raó', 'd', 'acord']
+    """
+    return [w.lower() for w in _PARAULA.findall(text or "")]
+
+
+def llig_jsonl(fitxer: Path) -> list[dict]:
+    return [json.loads(l) for l in fitxer.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def notes_jutge(files: list[dict]) -> dict[tuple[str, str], dict]:
+    """`{(id, condició): {"nota", "spans"}}`; la nota, rellegida (P1.17)."""
+    eix = {}
+    for d in files:
+        nota = None if d.get("fi_fase2") == "length" else llig_nota(d.get("resposta_fase2", ""))
+        eix[(d["id"], d["condicio"])] = {"nota": nota, "spans": d.get("spans", []),
+                                          "format_ok_fase1": d.get("format_ok_fase1")}
+    return eix
+
+
+def notes_xcomet(files: list[dict]) -> dict[tuple[str, str], dict]:
+    return {(d["id"], d["condicio"]): {"nota": d["nota"], "spans": d.get("spans", [])} for d in files}
+
+
+def bootstrap_ic(dif: list[float], n: int = N_BOOTSTRAP) -> tuple[float, float]:
+    """IC del 95 % de la mitjana per bootstrap (percentils).
+
+    >>> bootstrap_ic([1.0] * 20)
+    (1.0, 1.0)
+    """
+    atzar = random.Random(LLAVOR)
+    k = len(dif)
+    mitjanes = sorted(sum(atzar.choices(dif, k=k)) / k for _ in range(n))
+    return mitjanes[int(0.025 * n)], mitjanes[int(0.975 * n) - 1]
+
+
+def wilcoxon(dif: list[float]) -> float | None:
+    """Valor p (bilateral) de Wilcoxon; None si totes les diferències són 0."""
+    from scipy.stats import wilcoxon as w
+
+    if not any(dif):
+        return None
+    return float(w(dif, zero_method="wilcox").pvalue)
+
+
+def compara(parells: list[tuple[float, float]]) -> dict:
+    """Estadístics d'una llista de parells (CA, VA)."""
+    from scipy.stats import spearmanr  # noqa: F401  (comprova que hi és)
+
+    dif = [ca - va for ca, va in parells]
+    n = len(dif)
+    if not n:
+        return {"n": 0}
+    ic = bootstrap_ic(dif)
+    return {
+        "n": n,
+        "mitjana_CA": statistics.mean(ca for ca, _ in parells),
+        "mitjana_VA": statistics.mean(va for _, va in parells),
+        "dif_mitjana": statistics.mean(dif), "ic95": ic,
+        "dif_mediana": statistics.median(dif),
+        "wilcoxon_p": wilcoxon(dif),
+        "VA_menor": sum(d > 0 for d in dif) / n, "iguals": sum(d == 0 for d in dif) / n,
+        "VA_major": sum(d < 0 for d in dif) / n,
+    }
+
+
+def paraules_canviades(f: dict) -> tuple[set[str], set[str]]:
+    """Paraules canviades per AVLizador en la hipòtesi: (catalanes, valencianes).
+
+    >>> cat, val = paraules_canviades({"canvis_OPUS": [["Aquesta", "Esta"], ["", "a"]]})
+    >>> sorted(cat), sorted(val)
+    (['aquesta'], ['a', 'esta'])
+    """
+    cat, val = set(), set()
+    for c, v in f["canvis_OPUS"]:
+        cat.update(paraules(c))
+        val.update(paraules(v))
+    return cat, val
+
+
+def on_cauen(mostra: dict[str, dict], notes: dict, cond: str) -> dict:
+    """Trossos d'error que toquen una paraula canviada per AVLizador en la
+    hipòtesi de la condició, i proporció esperada per atzar (paraules
+    canviades / paraules de la hipòtesi)."""
+    camp = "va_OPUS" if cond == "VA" else "ca_OPUS"
+    total = toquen = 0
+    esperat = []
+    formes = collections.Counter()
+    for id_, f in mostra.items():
+        r = notes.get((id_, cond))
+        if not r:
+            continue
+        cat, val = paraules_canviades(f)
+        canviades = val if cond == "VA" else cat
+        hyp = paraules(f[camp])
+        if hyp:
+            esperat.append(sum(w in canviades for w in hyp) / len(hyp))
+        for s in r["spans"]:
+            ws = set(paraules(s.get("text", "")))
+            total += 1
+            if ws & canviades:
+                toquen += 1
+                formes.update(ws & canviades)
+    return {"trossos": total, "toquen_canvi": toquen, "proporcio": toquen / total if total else None,
+            "esperat_per_atzar": statistics.mean(esperat) if esperat else None,
+            "formes_mes_marcades": formes.most_common(25)}
+
+
+def superficie(mostra: list[dict]) -> dict:
+    import sacrebleu
+
+    eix = {}
+    for cond, (h, r) in {"CA": ("ca_OPUS", "ca"), "VA": ("va_OPUS", "va_ref")}.items():
+        hyp, ref = [f[h] for f in mostra], [[f[r] for f in mostra]]
+        eix[cond] = {"BLEU": sacrebleu.corpus_bleu(hyp, ref).score, "chrF": sacrebleu.corpus_chrf(hyp, ref).score,
+                     "TER": sacrebleu.corpus_ter(hyp, ref).score}
+    return eix
+
+
+def analitza_metrica(nom: str, notes: dict, mostra: dict[str, dict]) -> dict:
+    parells = {"tot": [], "un": [], "varis": []}
+    canvis, difs = [], []
+    sense_nota = collections.Counter()
+    for id_, f in mostra.items():
+        ca, va = notes.get((id_, "CA")), notes.get((id_, "VA"))
+        if not ca or not va:
+            continue
+        for c, r in (("CA", ca), ("VA", va)):
+            if r["nota"] is None:
+                sense_nota[c] += 1
+        if ca["nota"] is None or va["nota"] is None:
+            continue
+        p = (ca["nota"], va["nota"])
+        parells["tot"].append(p)
+        if f.get("estrat") in ("un", "varis"):
+            parells[f["estrat"]].append(p)
+        canvis.append(f["n_canvis_OPUS"])
+        difs.append(p[0] - p[1])
+    eix = {"metrica": nom, "sense_nota": dict(sense_nota),
+           **{k: compara(v) for k, v in parells.items()}}
+    if len(set(canvis)) > 1 and len(difs) > 2:
+        from scipy.stats import spearmanr
+
+        r = spearmanr(canvis, difs)
+        eix["spearman_dif_vs_canvis"] = {"rho": float(r.statistic), "p": float(r.pvalue)}
+    eix["on_cauen"] = {c: on_cauen(mostra, notes, c) for c in ("CA", "VA")}
+    return eix
+
+
+def taula(res: dict) -> list[str]:
+    def f(x, d=2):
+        return "—" if x is None else f"{x:.{d}f}"
+
+    L = [f"### {res['metrica']}", "",
+         "| Grup | n | CA | VA | CA − VA | IC 95 % | Wilcoxon p | VA < CA | = | VA > CA |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for g in ("tot", "un", "varis"):
+        c = res[g]
+        if not c.get("n"):
+            continue
+        L.append(f"| {g} | {c['n']} | {f(c['mitjana_CA'])} | {f(c['mitjana_VA'])} | {f(c['dif_mitjana'])} | "
+                 f"[{f(c['ic95'][0])}, {f(c['ic95'][1])}] | {f(c['wilcoxon_p'], 4)} | "
+                 f"{c['VA_menor']:.0%} | {c['iguals']:.0%} | {c['VA_major']:.0%} |")
+    L.append("")
+    if res.get("sense_nota"):
+        L.append(f"Sense nota (format o tallades): {res['sense_nota']}.")
+    if "spearman_dif_vs_canvis" in res:
+        s = res["spearman_dif_vs_canvis"]
+        L.append(f"Spearman (CA − VA) ~ trossos canviats en la hipòtesi: rho {s['rho']:.3f}, p {s['p']:.4f}.")
+    L += ["", "| Condició | Trossos d'error | Toquen una paraula canviada | Proporció | Esperat per atzar |",
+          "|---|---|---|---|---|"]
+    for c in ("CA", "VA"):
+        o = res["on_cauen"][c]
+        L.append(f"| {c} | {o['trossos']} | {o['toquen_canvi']} | {f(o['proporcio'], 3)} | "
+                 f"{f(o['esperat_per_atzar'], 3)} |")
+    va = res["on_cauen"]["VA"]["formes_mes_marcades"]
+    if va:
+        L += ["", "Formes valencianes canviades per AVLizador més marcades com a error (VA): "
+              + ", ".join(f"«{w}» {n}" for w, n in va) + "."]
+    return L + [""]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--mostra", type=Path, default=DADES / "mostra_1000.jsonl")
+    ap.add_argument("--jutge", type=Path, default=RESULTATS / "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl")
+    ap.add_argument("--xcomet", type=Path, default=RESULTATS / "xcomet_XCOMET-XL.jsonl")
+    ap.add_argument("--sufix", default="", help="Sufix dels fitxers d'eixida (p. ex. _limit10).")
+    args = ap.parse_args(argv)
+
+    mostra_l = llig_jsonl(args.mostra)
+    resultats, fitxers, avaluades = [], {}, set()
+    for nom, fitxer, lector in (("Jutge (Qwen 3.6, GEMBA-ESA amb referència)", args.jutge, notes_jutge),
+                                ("XCOMET-XL (amb referència)", args.xcomet, notes_xcomet)):
+        if not fitxer.exists():
+            print(f"(no hi ha {fitxer}: se salta {nom})")
+            continue
+        notes = lector(llig_jsonl(fitxer))
+        ids = {i for i, _ in notes}
+        avaluades |= ids
+        mostra = {f["id"]: f for f in mostra_l if f["id"] in ids}
+        resultats.append(analitza_metrica(nom, notes, mostra))
+        fitxers[nom] = fitxer.name
+    # Superfície: sobre les frases avaluades (totes, en la passada completa).
+    sup = superficie([f for f in mostra_l if f["id"] in avaluades])
+
+    L = [f"# Anàlisi del biaix de les mètriques{(' (' + args.sufix.strip('_') + ')') if args.sufix else ''}", "",
+         f"Generat per `analitza.py` el {datetime.now():%d/%m/%Y %H:%M}. Fitxers: "
+         + ", ".join(f"`{v}`" for v in fitxers.values()) + ".",
+         "", "CA − VA positiu = la mètrica puntua pitjor el valencià. IC: bootstrap de 10.000 remostrejos.", ""]
+    for r in resultats:
+        L += taula(r)
+    L += ["### Control: mètriques de superfície (corpus)", "", "| Condició | BLEU | chrF | TER |", "|---|---|---|---|"]
+    for c, v in sup.items():
+        L.append(f"| {c} | {v['BLEU']:.2f} | {v['chrF']:.2f} | {v['TER']:.2f} |")
+    sortida = AQUI / "resultats"
+    sortida.mkdir(exist_ok=True)
+    (sortida / f"analisi{args.sufix}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    (sortida / f"analisi{args.sufix}.json").write_text(
+        json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    print("\n".join(L))
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

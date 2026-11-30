@@ -91,3 +91,7 @@ docker/*.whl
 documentacio/hoja_de_ruta_apertium.md
 # Apertium: dades i eines de tercers (GPL-3), es clonen i compilen en local; vore documentacio/hoja_de_ruta_apertium.md (24/11/2026)
 apertium/
+
+# Experiment de biaix de les mètriques: AINA ca-en amb OPUS-MT (dades de tercers, fora de git)
+dades/aina_opus/
+dades/biaix_metriques/

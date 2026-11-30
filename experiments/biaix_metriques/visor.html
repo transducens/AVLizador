@@ -1,0 +1,436 @@
+<title>Sesgo de las métricas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna de lectura ancha; resumen → distribución → cambios → frases. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1b1f27; --muted: #5d6575; --line: #dde1e8; --soft: #eef1f5;
+  --ca: #257de0; --va: #f47230; --tie: #9aa1ad; --chg: #fde9a6; --chg-fg: #5a4300; --err: #c93334; --ok: #0a7d1e;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14171c; --panel: #1c2027; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2e343e; --soft: #242a33;
+  --ca: #338ced; --va: #e76624; --tie: #6b7280; --chg: #4b3d10; --chg-fg: #ffe28a; --err: #f06a6b; --ok: #3ccb55; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14171c; --panel: #1c2027; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2e343e; --soft: #242a33;
+  --ca: #338ced; --va: #e76624; --tie: #6b7280; --chg: #4b3d10; --chg-fg: #ffe28a; --err: #f06a6b; --ok: #3ccb55; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; max-width: 72ch; }
+.muted { color: var(--muted); }
+.mono, td.num, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+header .intro { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .85rem; color: var(--muted); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+.grid2 > * { min-width: 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .78rem; letter-spacing: .03em; white-space: nowrap; }
+td.num, th.num { text-align: right; }
+th.sort { cursor: pointer; user-select: none; }
+th.sort:hover { color: var(--fg); }
+th.sort[aria-sort]::after { content: " ↓"; }
+th.sort[aria-sort="ascending"]::after { content: " ↑"; }
+.pos { color: var(--ca); font-weight: 500; }
+.neg { color: var(--va); font-weight: 500; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: .72rem; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.chip.ca { color: var(--ca); } .chip.va { color: var(--va); }
+.chip.hit { background: var(--chg); color: var(--chg-fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 3px; font-size: .75rem; color: var(--muted); }
+select, input, button { font: inherit; font-size: .88rem; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+button { cursor: pointer; }
+button:hover { background: var(--soft); }
+button[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
+.seg { display: inline-flex; gap: 0; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.chart .axis { stroke: var(--line); }
+.chart rect.bar:hover, .chart rect.bar.hot { opacity: .75; }
+.tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--panel); font-size: .78rem; padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); font-family: var(--font-mono); }
+.statline { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; }
+.statline b { font-family: var(--font-mono); font-weight: 500; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--soft); }
+tr.row[aria-expanded="true"] td { background: var(--soft); border-bottom-color: transparent; }
+tr.detail td { background: var(--soft); padding: 4px 14px 18px; }
+.det { display: grid; gap: 14px; }
+.texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.texts > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.tlabel { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: .75rem; color: var(--muted); font-family: var(--font-mono); }
+.txt { font-size: .95rem; line-height: 1.75; overflow-wrap: anywhere; }
+.c { background: var(--chg); color: var(--chg-fg); border-radius: 3px; padding: 0 1px; }
+.ins { display: inline-block; width: 2px; height: 1em; background: var(--chg-fg); vertical-align: -2px; margin: 0 1px; }
+.eM { text-decoration: underline 2px var(--err); text-underline-offset: 4px; }
+.em { text-decoration: underline dashed 1.5px var(--err); text-underline-offset: 4px; }
+ul.spans { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: .82rem; }
+ul.spans li { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+.sev-major { color: var(--err); font-family: var(--font-mono); font-size: .72rem; }
+.sev-minor { color: var(--muted); font-family: var(--font-mono); font-size: .72rem; }
+pre.resp { white-space: pre-wrap; font-family: var(--font-mono); font-size: .78rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 0; max-height: 360px; overflow: auto; }
+.pager { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .85rem; }
+.note { font-size: .82rem; color: var(--muted); }
+.filterchip { display: inline-flex; gap: 6px; align-items: center; background: var(--chg); color: var(--chg-fg); padding: 2px 8px; border-radius: 999px; font-size: .82rem; }
+.filterchip button { border: 0; background: transparent; color: inherit; padding: 0 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="intro">
+      <span class="eyebrow">AINA en→ca · OPUS-MT · AVLizador · XCOMET-XL y Qwen 3.6</span>
+      <h1>Sesgo de las métricas</h1>
+      <p class="muted">Cada frase se puntúa dos veces con la misma traducción: en catalán (CA) y pasada por AVLizador (VA), con su referencia también pasada por AVLizador. Las dos hipótesis solo se diferencian en las palabras que cambia AVLizador. <b>CA − VA &gt; 0</b> quiere decir que la métrica puntúa peor el valenciano.</p>
+    </div>
+    <label class="controls" style="flex-direction:column;align-items:flex-start;gap:3px;font-size:.75rem;color:var(--muted)">Tanda
+      <select id="tanda"></select>
+    </label>
+  </header>
+
+  <section id="s-resum">
+    <h2>Resumen</h2>
+    <div id="resum" class="grid2"></div>
+    <p class="note" id="sup"></p>
+  </section>
+
+  <section id="s-dist">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2>Diferencia por frase (CA − VA)</h2>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--ca)"></span>CA puntúa más (castiga el valenciano)</span>
+        <span><span class="sw" style="background:var(--tie)"></span>empate</span>
+        <span><span class="sw" style="background:var(--va)"></span>VA puntúa más</span>
+      </div>
+    </div>
+    <div class="grid2" id="hists"></div>
+    <p class="note">Las barras de los extremos acumulan todo lo que queda fuera del eje. Pulsa una barra para ver esas frases abajo.</p>
+  </section>
+
+  <section id="s-canvis">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2>Cambios de AVLizador</h2>
+      <p class="muted">Cada cambio en la traducción (catalán → valenciano) y cuántas veces un trozo de error de la métrica cae encima, en VA (la forma valenciana) y en CA (la catalana en la misma posición). El cruce es por posición en la frase. Una inserción (∅ → a) no tiene posición en CA, así que allí sale «—».</p>
+    </div>
+    <div class="controls">
+      <label for="cmin">Mínimo de frases <input id="cmin" type="number" min="1" value="5" style="width:6em"></label>
+      <label for="cq">Buscar <input id="cq" type="search" placeholder="p. ej. siga, vos"></label>
+    </div>
+    <div class="scroll"><table id="tcanvis"></table></div>
+    <p class="note" id="ncanvis"></p>
+  </section>
+
+  <section id="s-frases">
+    <h2>Frases</h2>
+    <div class="controls">
+      <label for="fe">Estrato <select id="fe"><option value="">todos</option><option value="un">1 cambio</option><option value="varis">≥ 2 cambios</option></select></label>
+      <label for="fm">Métrica <select id="fm"><option value="j">Juez</option><option value="x">XCOMET</option></select></label>
+      <label for="fg">Quién gana <select id="fg"><option value="">todas</option><option value="ca">CA &gt; VA</option><option value="eq">empate</option><option value="va">VA &gt; CA</option></select></label>
+      <label for="fo">Orden <select id="fo"><option value="dd">CA − VA, de mayor a menor</option><option value="da">CA − VA, de menor a mayor</option><option value="id">id</option></select></label>
+      <label for="fq">Buscar texto <input id="fq" type="search" placeholder="en cualquier texto"></label>
+    </div>
+    <div id="factius" class="controls"></div>
+    <div class="scroll"><table id="tfrases"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (x, d = 2) => x == null || Number.isNaN(x) ? "—" : x.toFixed(d);
+const pct = x => x == null ? "—" : (100 * x).toFixed(0) + " %";
+const METR = { j: "Juez (Qwen 3.6, GEMBA-ESA)", x: "XCOMET-XL" };
+let D = null, T = null, tclau = null;
+const respCache = {};
+const st = { e: "", m: "j", g: "", o: "dd", q: "", canvi: null, rang: null, page: 0, open: new Set() };
+
+function dif(f, m) { const a = f[m].CA?.n, b = f[m].VA?.n; return a == null || b == null ? null : a - b; }
+function mean(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : null; }
+
+async function init() {
+  try { D = await (await fetch("dades.json")).json(); }
+  catch (e) { document.querySelector(".wrap").insertAdjacentHTML("beforeend", `<p>No se han podido cargar los datos (dades.json): ${esc(e.message)}</p>`); return; }
+  const sel = $("#tanda");
+  for (const [k, t] of Object.entries(D.tandes)) sel.insertAdjacentHTML("beforeend", `<option value="${k}">${esc(t.nom)} · ${t.frases.length} frases</option>`);
+  sel.onchange = () => setTanda(sel.value);
+  for (const [id, key] of [["#fe","e"],["#fm","m"],["#fg","g"],["#fo","o"]]) $(id).onchange = ev => { st[key] = ev.target.value; st.page = 0; renderFrases(); };
+  $("#fq").oninput = ev => { st.q = ev.target.value.trim().toLowerCase(); st.page = 0; renderFrases(); };
+  $("#cmin").oninput = renderCanvis; $("#cq").oninput = renderCanvis;
+  setTanda(Object.keys(D.tandes)[0]);
+}
+
+function setTanda(k) {
+  tclau = k; T = D.tandes[k]; st.page = 0; st.open.clear(); st.canvi = null; st.rang = null;
+  renderResum(); renderHists(); buildCanvis(); renderCanvis(); renderFrases();
+}
+
+/* ---------- Resumen ---------- */
+function onCauen(m) {
+  const r = {};
+  for (const c of ["CA", "VA"]) {
+    let n = 0, t = 0;
+    for (const f of T.frases) for (const s of (f[m][c]?.s || [])) { n++; if (s[4].length) t++; }
+    r[c] = { n, t };
+  }
+  return r;
+}
+function renderResum() {
+  const out = [];
+  const R = T.resum ? T.resum.metriques : null;
+  ["j", "x"].forEach((m, i) => {
+    const r = R ? R[i] : null;
+    let rows = "";
+    for (const g of ["tot", "un", "varis"]) {
+      const fr = T.frases.filter(f => g === "tot" || f.e === g);
+      const d = fr.map(f => dif(f, m)).filter(x => x != null);
+      const c = r?.[g];
+      const md = mean(d);
+      const ic = c ? `[${fmt(c.ic95[0])}; ${fmt(c.ic95[1])}]` : "—";
+      const p = c?.wilcoxon_p;
+      rows += `<tr><td>${{tot:"todas",un:"1 cambio",varis:"≥ 2 cambios"}[g]}</td><td class="num">${d.length}</td>
+        <td class="num">${fmt(mean(fr.map(f => f[m].CA?.n).filter(x => x != null)))}</td>
+        <td class="num">${fmt(mean(fr.map(f => f[m].VA?.n).filter(x => x != null)))}</td>
+        <td class="num ${md > 0 ? "pos" : "neg"}">${md > 0 ? "+" : ""}${fmt(md)}</td><td class="num">${ic}</td>
+        <td class="num">${p == null ? "—" : p < 0.0001 ? "&lt; 0,0001" : p.toFixed(4)}</td>
+        <td class="num">${pct(d.filter(x => x > 0).length / d.length)}</td><td class="num">${pct(d.filter(x => x === 0).length / d.length)}</td><td class="num">${pct(d.filter(x => x < 0).length / d.length)}</td></tr>`;
+    }
+    const oc = onCauen(m);
+    const rho = r?.spearman_dif_vs_canvis;
+    out.push(`<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+      <h3>${METR[m]}</h3>
+      <div class="scroll"><table><thead><tr><th>Grupo</th><th class="num">n</th><th class="num">CA</th><th class="num">VA</th><th class="num">CA − VA</th><th class="num">IC 95 %</th><th class="num">Wilcoxon p</th><th class="num">VA&lt;CA</th><th class="num">=</th><th class="num">VA&gt;CA</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="statline">
+        <span>Errores sobre una palabra cambiada: CA <b>${pct(oc.CA.t / oc.CA.n)}</b> (${oc.CA.t}/${oc.CA.n}) · VA <b>${pct(oc.VA.t / oc.VA.n)}</b> (${oc.VA.t}/${oc.VA.n})</span>
+        ${rho ? `<span>Spearman (CA − VA ~ nº de cambios): <b>${fmt(rho.rho, 3)}</b>, p ${rho.p < 0.0001 ? "&lt; 0,0001" : fmt(rho.p, 4)}</span>` : ""}
+      </div></div>`);
+  });
+  $("#resum").innerHTML = out.join("");
+  const s = T.resum?.superficie;
+  $("#sup").innerHTML = s ? `Control de superficie (corpus): BLEU CA ${fmt(s.CA.BLEU)} / VA ${fmt(s.VA.BLEU)} · chrF ${fmt(s.CA.chrF)} / ${fmt(s.VA.chrF)} · TER ${fmt(s.CA.TER)} / ${fmt(s.VA.TER)}. IC por bootstrap (10.000) y p de Wilcoxon, de <span class="mono">analitza.py</span>; «errores sobre una palabra cambiada» se calcula aquí por posición (no por palabra suelta).` : "Sin resumen de analitza.py para esta tanda: IC y p no disponibles.";
+}
+
+/* ---------- Histogramas ---------- */
+function renderHists() {
+  const box = $("#hists"); box.innerHTML = "";
+  const conf = { j: { w: 5, lim: 50 }, x: { w: 1, lim: 15 } };
+  for (const m of ["j", "x"]) {
+    const { w, lim } = conf[m];
+    const nb = Math.round(lim / w);
+    const bins = [];
+    for (let k = -nb; k <= nb; k++) bins.push({ k, lo: k * w - w / 2, hi: k * w + w / 2, n: 0, ids: [] });
+    const d = T.frases.map(f => [f, dif(f, m)]).filter(([, x]) => x != null);
+    for (const [f, x] of d) { let k = Math.round(x / w); k = Math.max(-nb, Math.min(nb, k)); const b = bins[k + nb]; b.n++; }
+    const W = 520, H = 220, L = 40, B = 34, Tp = 10, R = 8;
+    const maxN = Math.max(...bins.map(b => b.n));
+    const step = maxN > 200 ? 100 : maxN > 80 ? 50 : maxN > 40 ? 20 : 10;
+    const top = Math.ceil(maxN / step) * step;
+    const bw = (W - L - R) / bins.length;
+    const y = v => Tp + (H - Tp - B) * (1 - v / top);
+    let g = "";
+    for (let v = 0; v <= top; v += step) g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke-width="${v ? .5 : 1}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    bins.forEach((b, i) => {
+      const x0 = L + i * bw, h = y(0) - y(b.n);
+      const col = b.k > 0 ? "var(--ca)" : b.k < 0 ? "var(--va)" : "var(--tie)";
+      if (b.n) g += `<rect class="bar" data-i="${i}" x="${x0 + 1}" y="${y(b.n)}" width="${Math.max(bw - 2, 1)}" height="${h}" rx="${Math.min(3, bw / 3)}" fill="${col}"/>`;
+      g += `<rect data-i="${i}" class="hit" x="${x0}" y="${Tp}" width="${bw}" height="${H - Tp - B}" fill="transparent"/>`;
+      const lab = b.k === -nb ? `≤${-lim}` : b.k === nb ? `≥${lim}` : (b.k % (m === "j" ? 4 : 5) === 0 ? String(b.k * w) : "");
+      if (lab) g += `<text x="${x0 + bw / 2}" y="${H - B + 16}" text-anchor="middle">${lab}</text>`;
+    });
+    g += `<text x="${(W + L) / 2}" y="${H - 2}" text-anchor="middle">CA − VA (puntos)</text>`;
+    const div = document.createElement("div");
+    div.innerHTML = `<h3 style="margin-bottom:8px">${METR[m]}</h3><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histograma de CA menos VA, ${METR[m]}">${g}</svg><div class="tip" hidden></div></div>`;
+    box.appendChild(div);
+    const tip = div.querySelector(".tip"), svg = div.querySelector("svg"), chart = div.querySelector(".chart");
+    const label = b => b.k === -nb ? `≤ ${fmt(b.hi, m === "j" ? 1 : 1)}` : b.k === nb ? `≥ ${fmt(b.lo, 1)}` : `${fmt(b.lo, 1)} … ${fmt(b.hi, 1)}`;
+    svg.addEventListener("mousemove", ev => {
+      const t = ev.target.closest("[data-i]"); if (!t) { tip.hidden = true; return; }
+      const b = bins[+t.dataset.i]; const r = chart.getBoundingClientRect();
+      tip.hidden = false; tip.textContent = `${label(b)}: ${b.n} frases (${pct(b.n / d.length)})`;
+      tip.style.left = (ev.clientX - r.left) + "px"; tip.style.top = (ev.clientY - r.top) + "px";
+    });
+    svg.addEventListener("mouseleave", () => tip.hidden = true);
+    svg.addEventListener("click", ev => {
+      const t = ev.target.closest("[data-i]"); if (!t) return;
+      const b = bins[+t.dataset.i];
+      st.m = m; $("#fm").value = m;
+      st.rang = { m, lo: b.k === -nb ? -Infinity : b.lo, hi: b.k === nb ? Infinity : b.hi, label: `${m === "j" ? "Juez" : "XCOMET"} CA − VA ${label(b)}` };
+      st.page = 0; renderFrases(); $("#s-frases").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+}
+
+/* ---------- Cambios ---------- */
+let CANVIS = [], csort = { k: "n", asc: false };
+function ckey(a, b) { return `${(a || "∅").toLowerCase()} → ${(b || "∅").toLowerCase()}`; }
+function buildCanvis() {
+  const M = new Map();
+  for (const f of T.frases) {
+    const seen = new Set();
+    f.ch.forEach((c, k) => {
+      const key = ckey(c[0], c[1]);
+      if (!M.has(key)) M.set(key, { key, n: 0, frases: new Set(), dj: [], dx: [],
+        j: { VA: [0, 0], CA: [0, 0] }, x: { VA: [0, 0], CA: [0, 0] } });
+      const r = M.get(key); r.n++;
+      if (!seen.has(key)) { seen.add(key); r.frases.add(f.id); const a = dif(f, "j"), b = dif(f, "x"); if (a != null) r.dj.push(a); if (b != null) r.dx.push(b); }
+      for (const m of ["j", "x"]) for (const cond of ["CA", "VA"]) {
+        const rg = cond === "CA" ? c[2] : c[3];
+        if (rg[1] <= rg[0] || !f[m][cond]) continue;
+        r[m][cond][1]++;
+        if (f[m][cond].s.some(s => s[4].includes(k))) r[m][cond][0]++;
+      }
+    });
+  }
+  CANVIS = [...M.values()].map(r => ({ ...r, nf: r.frases.size,
+    jva: r.j.VA[1] ? r.j.VA[0] / r.j.VA[1] : null, jca: r.j.CA[1] ? r.j.CA[0] / r.j.CA[1] : null,
+    xva: r.x.VA[1] ? r.x.VA[0] / r.x.VA[1] : null, xca: r.x.CA[1] ? r.x.CA[0] / r.x.CA[1] : null,
+    mdj: mean(r.dj), mdx: mean(r.dx) }));
+}
+const CCOLS = [
+  ["key", "Cambio (CA → VA)", false], ["n", "Veces", true], ["nf", "Frases", true],
+  ["jva", "Juez: error en VA", true], ["jca", "Juez: error en CA", true], ["mdj", "Juez: CA − VA medio", true],
+  ["xva", "XCOMET: error en VA", true], ["xca", "XCOMET: error en CA", true], ["mdx", "XCOMET: CA − VA medio", true]];
+function renderCanvis() {
+  const min = +$("#cmin").value || 1, q = $("#cq").value.trim().toLowerCase();
+  let rows = CANVIS.filter(r => r.n >= min && (!q || r.key.includes(q)));
+  const { k, asc } = csort;
+  rows.sort((a, b) => { const va = a[k], vb = b[k]; if (va == null) return 1; if (vb == null) return -1; return (va < vb ? -1 : va > vb ? 1 : 0) * (asc ? 1 : -1); });
+  const head = CCOLS.map(([kk, l, num]) => `<th class="sort${num ? " num" : ""}" data-k="${kk}" ${kk === k ? `aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${l}</th>`).join("");
+  const cell = (v, n) => `<td class="num">${v == null ? "—" : `${pct(v)} <span class="muted">(${n[0]}/${n[1]})</span>`}</td>`;
+  const dcell = v => `<td class="num ${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v == null ? "—" : (v > 0 ? "+" : "") + fmt(v, 1)}</td>`;
+  const body = rows.slice(0, 300).map(r => `<tr class="row" data-key="${esc(r.key)}"><td class="mono">${esc(r.key)}</td><td class="num">${r.n}</td><td class="num">${r.nf}</td>
+    ${cell(r.jva, r.j.VA)}${cell(r.jca, r.j.CA)}${dcell(r.mdj)}${cell(r.xva, r.x.VA)}${cell(r.xca, r.x.CA)}${dcell(r.mdx)}</tr>`).join("");
+  $("#tcanvis").innerHTML = `<thead><tr>${head}</tr></thead><tbody>${body}</tbody>`;
+  $("#ncanvis").textContent = `${rows.length} cambios distintos con ≥ ${min} apariciones${rows.length > 300 ? " (se muestran 300)" : ""}. Pulsa una fila para ver sus frases.`;
+  $("#tcanvis thead").onclick = ev => { const th = ev.target.closest("th"); if (!th) return; const kk = th.dataset.k; csort = { k: kk, asc: csort.k === kk ? !csort.asc : kk === "key" }; renderCanvis(); };
+  $("#tcanvis tbody").onclick = ev => { const tr = ev.target.closest("tr"); if (!tr) return; st.canvi = tr.dataset.key; st.page = 0; renderFrases(); $("#s-frases").scrollIntoView({ behavior: "smooth" }); };
+}
+
+/* ---------- Frases ---------- */
+function filtrades() {
+  const m = st.m;
+  let fr = T.frases.filter(f => {
+    if (st.e && f.e !== st.e) return false;
+    const d = dif(f, m);
+    if (st.g === "ca" && !(d > 0)) return false;
+    if (st.g === "va" && !(d < 0)) return false;
+    if (st.g === "eq" && d !== 0) return false;
+    if (st.rang) { const dd = dif(f, st.rang.m); if (dd == null || dd < st.rang.lo || dd >= st.rang.hi) return false; }
+    if (st.canvi && !f.ch.some(c => ckey(c[0], c[1]) === st.canvi)) return false;
+    if (st.q && ![f.id, f.en, f.rc, f.rv, f.hc, f.hv].some(t => t.toLowerCase().includes(st.q))) return false;
+    return true;
+  });
+  if (st.o === "id") fr.sort((a, b) => a.id < b.id ? -1 : 1);
+  else { const s = st.o === "dd" ? -1 : 1; fr.sort((a, b) => ((dif(a, m) ?? -999) - (dif(b, m) ?? -999)) * s); }
+  return fr;
+}
+function marks(text, ranges, spans, side) {
+  // ranges: [[s,e]] cambios; spans: [[sev, rang]] errores
+  const n = text.length, chg = new Uint8Array(n), err = new Uint8Array(n), ins = new Set();
+  for (const [s, e] of ranges) { if (e > s) for (let i = s; i < e; i++) chg[i] = 1; else ins.add(s); }
+  for (const [sev, r] of spans) if (r) for (let i = r[0]; i < Math.min(r[1], n); i++) err[i] = Math.max(err[i], sev === "major" || sev === "critical" ? 2 : 1);
+  let out = "", i = 0;
+  while (i <= n) {
+    if (ins.has(i)) out += `<span class="ins" title="AVLizador inserta aquí una palabra en ${side === "CA" ? "VA" : "CA"}"></span>`;
+    if (i === n) break;
+    let j = i + 1; while (j < n && chg[j] === chg[i] && err[j] === err[i] && !ins.has(j)) j++;
+    const cls = [chg[i] ? "c" : "", err[i] === 2 ? "eM" : err[i] === 1 ? "em" : ""].filter(Boolean).join(" ");
+    out += cls ? `<span class="${cls}">${esc(text.slice(i, j))}</span>` : esc(text.slice(i, j));
+    i = j;
+  }
+  return out;
+}
+function spanList(f, m, cond) {
+  const r = f[m][cond]; if (!r) return "";
+  if (!r.s.length) return `<p class="note">Sin trozos de error.</p>`;
+  return `<ul class="spans">${r.s.map(s => {
+    const sev = s[0], info = m === "j" ? s[1] : `conf. ${fmt(s[1], 2)}`;
+    return `<li><span class="sev-${sev === "minor" ? "minor" : "major"}">${esc(sev)}</span><span>«${esc(s[2])}»</span><span class="chip">${esc(info)}</span>${s[4].length ? `<span class="chip hit">palabra de AVLizador</span>` : ""}${s[3] ? "" : `<span class="chip">no localizado</span>`}</li>`; }).join("")}</ul>`;
+}
+function detail(f) {
+  const m = st.m, other = m === "j" ? "x" : "j";
+  const box = (lab, cond, text, ranges, metric) => {
+    const r = f[metric][cond];
+    const nota = r ? `${METR[metric].split(" ")[0]} ${fmt(r.n, 1)}` : "";
+    const sp = metric ? (r?.s || []).map(s => [s[0], s[3]]) : [];
+    return `<div><div class="tlabel"><span>${lab}</span><span>${nota}</span></div><div class="txt">${marks(text, ranges, sp, cond)}</div>${metric ? spanList(f, metric, cond) : ""}</div>`;
+  };
+  const hchCA = f.ch.map(c => c[2]), hchVA = f.ch.map(c => c[3]);
+  const rchCA = f.cr.map(c => c[2]), rchVA = f.cr.map(c => c[3]);
+  const plain = (lab, text, ranges) => `<div><div class="tlabel"><span>${lab}</span></div><div class="txt">${marks(text, ranges, [], "")}</div></div>`;
+  return `<div class="det">
+    <div class="texts"><div><div class="tlabel"><span>Original (inglés)</span><span>${esc(f.id)} · ${f.e === "un" ? "1 cambio" : "≥ 2 cambios"}</span></div><div class="txt">${esc(f.en)}</div></div></div>
+    <div class="texts">${plain("Referencia CA", f.rc, rchCA)}${plain("Referencia VA (AVLizador)", f.rv, rchVA)}</div>
+    <div class="controls"><span class="note">Errores marcados por:</span><div class="seg" role="group" aria-label="Métrica de los errores">
+      <button data-m="j" aria-pressed="${m === "j"}">Juez</button><button data-m="x" aria-pressed="${m === "x"}">XCOMET</button></div>
+      <span class="note">Fondo amarillo: palabra cambiada por AVLizador · subrayado rojo: error grave (continuo) o leve (discontinuo).</span></div>
+    <div class="texts" data-hyp>${box("Traducción CA (OPUS-MT)", "CA", f.hc, hchCA, m)}${box("Traducción VA (OPUS-MT + AVLizador)", "VA", f.hv, hchVA, m)}</div>
+    <div class="note">${METR[other]}: CA ${fmt(f[other].CA?.n, 1)} · VA ${fmt(f[other].VA?.n, 1)} · CA − VA ${fmt(dif(f, other), 1)}</div>
+    <div><button data-resp="${esc(f.id)}">Ver las respuestas completas del juez</button><div data-respbox></div></div>
+  </div>`;
+}
+function renderFrases() {
+  const fr = filtrades(), per = 25, pages = Math.max(1, Math.ceil(fr.length / per));
+  st.page = Math.min(st.page, pages - 1);
+  const m = st.m;
+  const act = [];
+  if (st.canvi) act.push(`<span class="filterchip">cambio: ${esc(st.canvi)} <button data-clear="canvi" aria-label="Quitar filtro de cambio">×</button></span>`);
+  if (st.rang) act.push(`<span class="filterchip">${esc(st.rang.label)} <button data-clear="rang" aria-label="Quitar filtro de diferencia">×</button></span>`);
+  $("#factius").innerHTML = act.join("");
+  $("#factius").onclick = ev => { const b = ev.target.closest("[data-clear]"); if (!b) return; st[b.dataset.clear] = null; st.page = 0; renderFrases(); };
+  const head = `<thead><tr><th>id</th><th>Estrato</th><th class="num">Juez CA</th><th class="num">Juez VA</th><th class="num">Juez CA − VA</th><th class="num">XCOMET CA</th><th class="num">XCOMET VA</th><th class="num">XCOMET CA − VA</th><th>Cambios de AVLizador en la traducción</th></tr></thead>`;
+  const dc = v => `<td class="num ${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v == null ? "—" : (v > 0 ? "+" : "") + fmt(v, 1)}</td>`;
+  const body = fr.slice(st.page * per, st.page * per + per).map(f => {
+    const open = st.open.has(f.id);
+    return `<tr class="row" data-id="${esc(f.id)}" aria-expanded="${open}" tabindex="0"><td class="mono">${esc(f.id)}</td><td>${f.e === "un" ? "1" : "≥ 2"}</td>
+      <td class="num">${fmt(f.j.CA?.n, 1)}</td><td class="num">${fmt(f.j.VA?.n, 1)}</td>${dc(dif(f, "j"))}
+      <td class="num">${fmt(f.x.CA?.n, 1)}</td><td class="num">${fmt(f.x.VA?.n, 1)}</td>${dc(dif(f, "x"))}
+      <td>${f.ch.map(c => `<span class="chip">${esc(c[0] || "∅")} → ${esc(c[1] || "∅")}</span>`).join(" ")}</td></tr>
+      ${open ? `<tr class="detail" data-for="${esc(f.id)}"><td colspan="9">${detail(f)}</td></tr>` : ""}`;
+  }).join("");
+  $("#tfrases").innerHTML = head + `<tbody>${body || `<tr><td colspan="9" class="note">Ninguna frase cumple los filtros.</td></tr>`}</tbody>`;
+  const ds = fr.map(f => dif(f, m)).filter(x => x != null);
+  $("#pager").innerHTML = `<button data-p="-1" ${st.page ? "" : "disabled"}>Anterior</button><span>Página ${st.page + 1} de ${pages} · ${fr.length} frases · CA − VA medio (${m === "j" ? "Juez" : "XCOMET"}) <b class="mono">${fmt(mean(ds))}</b></span><button data-p="1" ${st.page < pages - 1 ? "" : "disabled"}>Siguiente</button>`;
+}
+$("#pager").onclick = ev => { const b = ev.target.closest("[data-p]"); if (!b) return; st.page += +b.dataset.p; renderFrases(); $("#s-frases").scrollIntoView(); };
+async function respostes() {
+  if (!respCache[tclau]) respCache[tclau] = fetch(`respostes_${tclau}.json`).then(r => r.json());
+  return respCache[tclau];
+}
+$("#tfrases").addEventListener("click", async ev => {
+  const seg = ev.target.closest("[data-m]");
+  if (seg) { st.m = seg.dataset.m; $("#fm").value = st.m; renderFrases(); return; }
+  const rb = ev.target.closest("[data-resp]");
+  if (rb) {
+    const boxr = rb.parentElement.querySelector("[data-respbox]");
+    boxr.innerHTML = `<p class="note">Cargando respuestas (≈ 10 MB la primera vez)…</p>`;
+    try {
+      const R = (await respostes())[rb.dataset.resp] || {};
+      boxr.innerHTML = `<div class="texts" style="margin-top:10px">${["CA", "VA"].map(c => `<div><div class="tlabel"><span>${c} · fase 1 (errores)</span></div><pre class="resp">${esc(R[c]?.[0])}</pre><div class="tlabel"><span>${c} · fase 2 (nota)</span></div><pre class="resp">${esc(R[c]?.[1])}</pre></div>`).join("")}</div>`;
+    } catch (e) { boxr.innerHTML = `<p class="note">No se han podido cargar las respuestas: ${esc(e.message)}</p>`; }
+    return;
+  }
+  const tr = ev.target.closest("tr.row"); if (!tr) return;
+  const id = tr.dataset.id; st.open.has(id) ? st.open.delete(id) : st.open.add(id); renderFrases();
+});
+$("#tfrases").addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("tr.row")) { ev.target.click(); } });
+init();
+</script>
