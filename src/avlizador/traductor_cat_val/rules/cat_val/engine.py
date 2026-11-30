@@ -4,12 +4,17 @@ Mirall de `rules/val_cat/engine.py`, pero NO amb el mateix conjunt de capes --
 vore `documentacio/hoja_de_ruta_traductor_invers.md` per al perquè de
 cada diferència.
 
-**`incoatius.py` REESCRIT sense llista a mà (20/10/2026)**: abans era
-una llista TANCADA de 7 arrels verbals (establir/servir/aconseguir/
-requerir/oferir/exhaurir/coincidir). Ara decidix spaCy (VERB + lema en
-"-ir") validat contra els infinitius reals de
-`conjugacions_dialectals.json` -- cap verb escrit a mà. Vore
-`incoatius.py` per a l'explicació completa del problema.
+**`incoatius.py` RETIRAT del pipeline (30/11/2026)**: els incoatius
+("serveix" -> "servix") ja són al diccionari de conjugacions
+(`conjugaciones_general.json`, files `INCOATIU_*`, tretes d'Apertium) i
+els tradueix `ConjugacionsDictInversRule`. Mesurat amb el sistema
+complet (KenLM) en manual, 151, homografs_v2, gplsi i boe_estricte: llevar
+la regla no canvia cap frase (vore
+`documentacio/incoatius_lexic_apertium.md`). El fitxer es queda perquè
+`pipeline/05_corpus_boe/construeix_boe_dialectal.py` en fa servir
+`converteix_incoatiu`. La regla de val->cat (`val_cat/incoatius.py`) SÍ
+es manté: spaCy no reconeix "establix" com a verb i el filtre POS del
+diccionari no el deixaria traduir.
 
 **Regles de la guia de traducció dialectal (21/10/2026)**, mesurades als
 corpus oficials (AVL + BOE, vore `documentacio/hoja_de_ruta_traductor_invers.md`):
@@ -59,7 +64,6 @@ from .accentuacio import AccentuacioInversRule
 from .concordanca_dos_dues import ConcordancaDosDuesInversRule
 from .conjugacions_dict import ConjugacionsDictInversRule
 from .demostratius import DemostratiusInversRule
-from .incoatius import IncoatiusInversRule
 from .clitic_lhi import CliticLhiRule
 from .concordanca_genere_sn import ConcordancaGenereSnRule
 from .lexic import LexicInversRule
@@ -92,7 +96,6 @@ class RuleEngineInvers:
             NumeralsInversRule(),
             ConcordancaDosDuesInversRule(),
             DemostratiusInversRule(),
-            IncoatiusInversRule(),
             AccentuacioInversRule(),
             PerAInfinitiuInversRule(),
         ]

@@ -70,7 +70,7 @@ class Token:
 
     `lemma` (afegit 20/10/2026, mateix mecanisme opcional que `pos`): el
     lema d'spaCy en minúscules ("serveix" -> "servir"). El consulta
-    `cat_val/incoatius.py`, sempre validat contra els infinitius reals de
+    `cat_val/incoatius.py` (fora del pipeline des del 30/11/2026), sempre validat contra els infinitius reals de
     `conjugacions_dialectals.json` (spaCy s'inventa lemes per a verbs que
     no coneix: "apareix" -> "aparir").
 
