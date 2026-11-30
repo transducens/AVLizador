@@ -141,7 +141,17 @@ _CONJUGACIONS_DESCRIPCIO = (
     "l'historial de git). **Pendent d'informar al proveïdor**: "
     "el paradigma de present de subjuntiu del verb 'ser' seguix sent un "
     "forat real de la seua font (nosaltres ho hem apedaçat local, pero no "
-    "soluciona l'origen)."
+    "soluciona l'origen).\n\n"
+    "INCOATIUS (30/11/2026): files 'INCOATIU_1'..'INCOATIU_1508' de "
+    "'conjugaciones_general.json' (1.505; les 991-993 de 'parir' es van "
+    "llevar perque 'pareix' es tambe de 'parèixer'). Tretes de l'expansio "
+    "d'apertium-cat: les formes -ix que el proveïdor no llista "
+    "(serveix->servix, serveixes->servixes, serveixen->servixen, imperatiu "
+    "serveix->servix) de 467 verbs, i el paradigma sencer de 9 verbs que "
+    "faltaven. Les que xoquen amb un parell de 'verbos_diferentes_conjugados' "
+    "(sofrir->patir, apetir->abellir, afeblir->debilitar) porten "
+    "'canonica: false' perque guanye el proveïdor. Vore "
+    "documentacio/incoatius_lexic_apertium.md."
 )
 
 

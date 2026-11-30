@@ -3,6 +3,14 @@ cat_val/incoatius.py -- Verbs incoatius "-eix" (català) -> "-ix" (valencià):
 serveix->servix, ofereixen->oferixen, produeix->produïx... SENSE cap
 llista de verbs a mà (reescrit 20/10/2026, decisió de l'usuari).
 
+**FORA DEL PIPELINE des del 30/11/2026**: `RuleEngineInvers` ja no la crida.
+Els incoatius són al diccionari de conjugacions (files `INCOATIU_*` de
+`dades/lexic/conjugaciones_general.json`, tretes d'Apertium) i els tradueix
+`conjugacions_dict.py`. Mesurat amb el sistema complet: llevar-la no canvia
+cap frase (vore `documentacio/incoatius_lexic_apertium.md`). El mòdul es
+queda perquè `pipeline/05_corpus_boe/construeix_boe_dialectal.py` (benchmark
+BOE) i les eines de `pipeline/03_seleccio_de_model/` l'importen.
+
 EL PROBLEMA
 ===========
 Els verbs incoatius de la 3a conjugació (servir, oferir, produir...)

@@ -64,12 +64,12 @@ texto catalán
   │      LexicInversRule ............ pares del léxico; `canonica` en caso de duda; frases de 2-3
   │                                   palabras ("blat de moro" → dacsa); homógrafos resolubles con
   │                                   spaCy; concordancia y apóstrofo del artículo
-  │      ConjugacionsDictInversRule . formas verbales; con lectura no verbal, solo si spaCy dice verbo
+  │      ConjugacionsDictInversRule . formas verbales, incoativos incluidos (serveix → servix);
+  │                                   con lectura no verbal, solo si spaCy dice verbo
   │      PossessiusInversRule ....... meva → meua
   │      NumeralsInversRule ......... vuitanta → huitanta
   │      ConcordancaDosDuesInversRule les dues → les dos
   │      DemostratiusInversRule ..... aquest → este, aqueix → eixe
-  │      IncoatiusInversRule ........ serveix → servix (spaCy propone, el diccionario valida)
   │      AccentuacioInversRule ...... francès → francés
   │      PerAInfinitiuInversRule .... per fer → per a fer
   │

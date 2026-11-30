@@ -545,14 +545,14 @@ Cada dirección tiene su propio paquete y su propio orden de capas
 | | valenciano → catalán (`rules/val_cat/`, aparcado) | catalán → valenciano (`rules/cat_val/`) |
 |---|---|---|
 | 1 | `lexic` — léxico general | `lexic` — léxico general, frases de 2-3 palabras, homógrafos resolubles con spaCy, artículo y apóstrofo |
-| 2 | `conjugacions_dict` — formas verbales | `conjugacions_dict` — formas verbales, con spaCy en las que tienen lectura no verbal |
+| 2 | `conjugacions_dict` — formas verbales | `conjugacions_dict` — formas verbales (incoativos incluidos desde el 30/11/2026), con spaCy en las que tienen lectura no verbal |
 | 3 | `possessius` | `possessius` |
 | 4 | `numerals` | `numerals` |
 | 5 | `concordanca_dos_dues` | `concordanca_dos_dues` |
 | 6 | `relatiu_on` — "a on" → "on" | `demostratius` — aquest → este, aqueix → eixe |
-| 7 | `demostratius` | `incoatius` — -eix → -ix, propuesto por spaCy y validado por el diccionario |
-| 8 | `accentuacio` | `accentuacio` — -ès → -és |
-| 9 | `incoatius` | `per_a_infinitiu` — per + infinitivo → per a |
+| 7 | `demostratius` | `accentuacio` — -ès → -és |
+| 8 | `accentuacio` | `per_a_infinitiu` — per + infinitivo → per a |
+| 9 | `incoatius` | — |
 | 10 | `combinacio_li` — li'l → l'hi | — |
 
 En valenciano → catalán, además, se protegen las palabras en mayúscula
@@ -698,6 +698,18 @@ gana 185 frases y pierde una ("conquereix", que la referencia deja
 igual). Quedan fuera, por diseño, los casos en que spaCy no da una
 etiqueta fiable: un verbo a principio de frase etiquetado como nombre
 propio ("Floreix…") o con un pronombre enclítico pegado ("Serveix-li").
+
+**Actualización (30/11/2026): los incoativos pasan al diccionario.** Las
+formas que faltaban ("serveix"→"servix", "serveixes", "serveixen" y el
+imperativo) se sacaron de la expansión de Apertium (`apertium-cat`) y se
+añadieron a `conjugaciones_general.json` (filas `INCOATIU_*`, 467 verbos,
+más 9 verbos que no estaban). Con eso la regla de catalán → valenciano
+sobra: con el sistema completo (KenLM) quitarla no cambia ninguna frase
+de manual, 151, homografs_v2, gplsi ni boe_estricte, y se retiró del
+motor. La de valenciano → catalán se mantiene: spaCy no reconoce
+"establix" como verbo y el filtro POS del diccionario no la dejaría
+traducir (sin la regla, gplsi baja de 1.532 a 1.502). Detalle y cifras
+en `incoatius_lexic_apertium.md`.
 
 En la misma jornada se fijaron otras dos piezas de esta dirección:
 

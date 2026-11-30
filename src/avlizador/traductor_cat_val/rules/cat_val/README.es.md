@@ -20,14 +20,13 @@ traducido otra:
 | 1 | `lexic.py` | pares del léxico (una palabra y frases de 2-3); `canonica` en caso de duda; homógrafos resolubles; artículo, contracción y apóstrofo | homógrafos y género |
 | 2 | `clitic_lhi.py` | "l'hi" → "li'l", separado y apostrofado hacia el verbo ("Li l'enviaré", "Li'l porte") | no |
 | 3 | `concordanca_genere_sn.py` | **cambio de género**: cuando el nombre cambia de género al traducirse (entradas `cambio_genero` del léxico: "el préssec" → "la bresquilla", "la despesa" → "el gasto"), concuerdan el determinante, los adjetivos, los participios, el atributo ("és molt bona") y el relativo "el qual/la qual"; adjetivos y participios, con el diccionario morfológico `data/catalan_sin_top_loc_prefijos_participios.txt` | sí, con el parser de `ca_core_news_md` (solo en las frases con una de estas palabras) |
-| 4 | `conjugacions_dict.py` | formas verbales; las que tienen lectura no verbal, solo si spaCy dice verbo | sí |
+| 4 | `conjugacions_dict.py` | formas verbales, incoativos incluidos (serveix → servix); las que tienen lectura no verbal, solo si spaCy dice verbo | sí |
 | 5 | `possessius.py` | meva → meua | no |
 | 6 | `numerals.py` | cardinales (vuitanta → huitanta); los ordinales van por el léxico | no |
 | 7 | `concordanca_dos_dues.py` | les dues → les dos | no |
 | 8 | `demostratius.py` | aquest → este, aqueix → eixe (entradas `det` del léxico) | no |
-| 9 | `incoatius.py` | serveix → servix (sin lista: lema en -ir validado contra el diccionario) | sí |
-| 10 | `accentuacio.py` | francès → francés | no |
-| 11 | `per_a_infinitiu.py` | per + infinitivo → per a (salvo "per haver") | sí |
+| 9 | `accentuacio.py` | francès → francés | no |
+| 10 | `per_a_infinitiu.py` | per + infinitivo → per a (salvo "per haver") | sí |
 
 Datos: `traductor_cat_val/data/lexic_general.json` y
 `conjugacions_dialectals.json` (copias de `dades/lexic/`), y el diccionario
@@ -155,6 +154,13 @@ excepciones de construcciones de énfasis temporal aceptadas), léxico
 multi-palabra catalán ("blat de moro"→"dacsa" y 6 pares más, con
 concordancia de género invertida), exclusión de "ensenyament" (5/6 casos
 reales lo querían sin tocar), y la locución "per a acabar"→"per acabar".
+
+**30/11/2026**: `incoatius.py` RETIRADO del pipeline. Los incoativos ya están en
+el diccionario de conjugaciones (filas `INCOATIU_*` de `conjugaciones_general.json`,
+sacadas de Apertium) y los traduce `conjugacions_dict.py`; quitar la regla no
+cambia ninguna frase de los benchmarks con el sistema completo. El fichero se
+queda porque `pipeline/05_corpus_boe/` usa `converteix_incoatiu`. Ver
+`documentacio/incoatius_lexic_apertium.md`.
 
 **20/10/2026**: `incoatius.py` inverso REESCRITO sin lista de raíces a mano:
 decide spaCy (VERB + lema en "-ir") validado contra los infinitivos de
