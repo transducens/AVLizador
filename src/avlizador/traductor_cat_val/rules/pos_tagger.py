@@ -1,6 +1,12 @@
 """
-pos_tagger.py -- Etiquetatge POS OPCIONAL (spaCy), cridat per `engine.py`
+pos_tagger.py -- Etiquetatge POS OPCIONAL, cridat per `engine.py`
 just despres de `marca_noms_propis()` i abans de les 9 capes de regles.
+
+Des del 30/11/2026 l'etiquetatge (POS, morfologia, lema i `genere_de`) el
+fa Apertium (`apertium.py`) si està instal·lat; si no, o amb
+`AVLIZADOR_ETIQUETADOR=spacy`, spaCy com fins ara. spaCy continua fent el
+parser de dependències (`analitza(..., amb_parser=True)`, per a
+`concordanca_genere_sn.py`). Les mesures i els casos d'avall són d'spaCy.
 
 Per que fa falta (07/10/2026): `ConjugacionsDictRule` fa un lookup exacte
 forma_valenciana -> forma_catalana sobre `conjugacions_dialectals.json`.
