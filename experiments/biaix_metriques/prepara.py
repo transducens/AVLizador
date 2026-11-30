@@ -23,6 +23,12 @@ exactament 1 canvi en la referència i 1 en OPUS (estrat `un`) i N/2 amb 2 o
 més en les dues (estrat `varis`); vore `estrat()`.
 `--nomes-mostra` la torna a traure de `valides.jsonl`.
 
+Segona tanda (30/11/2026): 1.000 frases més, distintes de les ja triades,
+amb el mateix disseny (500 `un` + 500 `varis`) i una altra llavor:
+    python experiments/biaix_metriques/prepara.py --nomes-mostra --llavor 20261130 \
+        --exclou dades/biaix_metriques/mostra_1000.jsonl dades/biaix_metriques/mostra_1000_atzar_v1.jsonl \
+        --nom mostra_1000_b
+
 Com que les frases amb paraules ambigües es lleven abans, el model de
 llengua no intervé i es tradueix amb el motor sol
 (`translate_cat_val_motor`); es comprova a banda en caimán que el sistema
@@ -156,9 +162,9 @@ def estrat(f: dict) -> str | None:
     return None
 
 
-def tria_mostra(valides: list[dict], n: int) -> list[dict]:
+def tria_mostra(valides: list[dict], n: int, llavor: int = LLAVOR) -> list[dict]:
     """n/2 frases a l'atzar de cada estrat (llavor fixa), ordenades per id."""
-    atzar = random.Random(LLAVOR)
+    atzar = random.Random(llavor)
     mostra = []
     for nom in ("un", "varis"):
         grup = [f for f in valides if estrat(f) == nom]
@@ -167,17 +173,30 @@ def tria_mostra(valides: list[dict], n: int) -> list[dict]:
     return sorted(mostra, key=lambda f: f["id"])
 
 
-def nomes_mostra(n: int) -> int:
-    """Torna a traure la mostra de `valides.jsonl` sense processar el corpus."""
+def nomes_mostra(n: int, llavor: int = LLAVOR, exclou: list[Path] = (), nom: str | None = None) -> int:
+    """Torna a traure la mostra de `valides.jsonl` sense processar el corpus.
+
+    `exclou`: mostres anteriors; les seues frases (per id i per text anglés)
+    no poden tornar a eixir (segona tanda, 30/11/2026)."""
     valides = [json.loads(l) for l in (EIXIDA / "valides.jsonl").read_text(encoding="utf-8").splitlines() if l]
-    mostra = tria_mostra(valides, n)
-    with (EIXIDA / f"mostra_{n}.jsonl").open("w", encoding="utf-8") as fo:
+    ids, ens = set(), set()
+    for fitxer in exclou:
+        for l in Path(fitxer).read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                d = json.loads(l)
+                ids.add(d["id"])
+                ens.add(d["en"])
+    disponibles = [f for f in valides if f["id"] not in ids and f["en"] not in ens]
+    mostra = tria_mostra(disponibles, n, llavor)
+    nom = nom or f"mostra_{n}"
+    with (EIXIDA / f"{nom}.jsonl").open("w", encoding="utf-8") as fo:
         for d in mostra:
             fo.write(json.dumps(d, ensure_ascii=False) + "\n")
-    info = {"data": datetime.now().isoformat(timespec="seconds"), "llavor": LLAVOR, "valides": len(valides),
-            "per_estrat_en_valides": dict(collections.Counter(estrat(f) for f in valides)),
+    info = {"data": datetime.now().isoformat(timespec="seconds"), "llavor": llavor, "valides": len(valides),
+            "exclou": [Path(f).name for f in exclou], "frases_excloses": len(valides) - len(disponibles),
+            "per_estrat_en_valides": dict(collections.Counter(estrat(f) for f in disponibles)),
             "per_estrat_en_mostra": dict(collections.Counter(f["estrat"] for f in mostra))}
-    (EIXIDA / f"mostra_{n}_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    (EIXIDA / f"{nom}_info.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False))
     return 0
 
@@ -189,9 +208,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--processos", type=int, default=6)
     ap.add_argument("--nomes-mostra", action="store_true",
                     help="Només torna a traure la mostra de valides.jsonl (no processa el corpus).")
+    ap.add_argument("--llavor", type=int, default=LLAVOR, help="Llavor de la mostra (amb --nomes-mostra).")
+    ap.add_argument("--exclou", type=Path, nargs="*", default=[],
+                    help="Mostres anteriors: les seues frases no entren (amb --nomes-mostra).")
+    ap.add_argument("--nom", help="Nom de la mostra sense .jsonl (amb --nomes-mostra; per defecte mostra_<N>).")
     args = ap.parse_args(argv)
     if args.nomes_mostra:
-        return nomes_mostra(args.mostra)
+        return nomes_mostra(args.mostra, args.llavor, args.exclou, args.nom)
 
     import pandas as pd
 

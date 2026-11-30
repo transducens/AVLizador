@@ -63,7 +63,9 @@ def main(argv: list[str] | None = None) -> int:
         model = model.to(torch.bfloat16)
 
     RESULTATS.mkdir(parents=True, exist_ok=True)
-    sufix = f"_limit{args.limit}" if args.limit else ""
+    # Una mostra distinta de la per defecte va al seu fitxer (no xafa l'altre).
+    sufix = "" if args.mostra.name == MOSTRA.name else f"_{args.mostra.stem}"
+    sufix += (f"_limit{args.limit}" if args.limit else "")
     eixida = RESULTATS / f"xcomet_{args.model.split('/')[-1]}{sufix}.jsonl"
     with eixida.open("w", encoding="utf-8") as fo:
         for cond in CONDICIONS:

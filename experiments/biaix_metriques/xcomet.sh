@@ -16,6 +16,7 @@
 # Llançar-ho (des de ~/AVLizador/experiments/biaix_metriques):
 #   LIMIT=10 sbatch xcomet.sh   # prova
 #   sbatch xcomet.sh            # tot (1.000 x 2)
+#   MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl sbatch xcomet.sh  # segona tanda
 #
 #SBATCH --job-name=biaix_xcomet
 #SBATCH --partition=gpu
@@ -35,5 +36,5 @@ fi
 export CUDA_DEVICE_ORDER=PCI_BUS_ID PYTHONIOENCODING=utf-8
 echo "GPU: ${CUDA_VISIBLE_DEVICES:-totes}; en $(hostname); $(date)"
 nvidia-smi --query-gpu=index,name,memory.used --format=csv
-"${PYTHON:-$HOME/venvs/comet/bin/python}" xcomet.py ${LIMIT:+--limit "$LIMIT"} --precisio "${PRECISIO:-fp32}"
+"${PYTHON:-$HOME/venvs/comet/bin/python}" xcomet.py ${LIMIT:+--limit "$LIMIT"} ${MOSTRA:+--mostra "$MOSTRA"} --precisio "${PRECISIO:-fp32}"
 echo "Fi: $(date)"

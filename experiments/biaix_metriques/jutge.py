@@ -206,6 +206,15 @@ def llig_nota(text: str) -> float | None:
     return candidats[-1] if candidats else None
 
 
+def sufix_mostra(fitxer: Path) -> str:
+    """Sufix del fitxer d'eixida segons la mostra: buit per a la de sempre.
+
+    >>> sufix_mostra(MOSTRA), sufix_mostra(Path("dades/mostra_1000_b.jsonl"))
+    ('', '_mostra_1000_b')
+    """
+    return "" if fitxer.name == MOSTRA.name else f"_{fitxer.stem}"
+
+
 def carrega_mostra(fitxer: Path, limit: int | None) -> list[dict]:
     frases = [json.loads(l) for l in fitxer.read_text(encoding="utf-8").splitlines() if l.strip()]
     return frases[:limit] if limit else frases
@@ -224,7 +233,9 @@ def main(argv: list[str] | None = None) -> int:
     RESULTATS.mkdir(parents=True, exist_ok=True)
     # Les proves (--limit) van a un fitxer a banda: mai es barregen amb la
     # passada completa. Els paràmetres de lectura i de tokens també compten.
-    sufix = f"_limit{args.limit}" if args.limit else ""
+    # Una mostra distinta de la per defecte (p. ex. la segona tanda,
+    # `mostra_1000_b.jsonl`) va al seu fitxer: el nom porta el de la mostra.
+    sufix = sufix_mostra(args.mostra) + (f"_limit{args.limit}" if args.limit else "")
     eixida = (RESULTATS / f"jutge_{args.model.replace(':', '-').replace('/', '-')}_{EMPREMTA}"
                           f"_t{MAX_TOKENS_FASE2}{sufix}.jsonl")
     fets = set()

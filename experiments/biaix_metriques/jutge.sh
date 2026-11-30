@@ -8,6 +8,7 @@
 # Llançar-ho (des de ~/AVLizador/experiments/biaix_metriques):
 #   LIMIT=10 sbatch jutge.sh    # prova: 10 frases x 2 condicions
 #   sbatch jutge.sh             # tot (1.000 x 2); es pot reprendre
+#   MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl sbatch jutge.sh   # segona tanda
 #
 #SBATCH --job-name=biaix_jutge
 #SBATCH --partition=gpu
@@ -49,7 +50,7 @@ curl -s "http://$OLLAMA_HOST/api/tags" > /dev/null || { echo "ERROR: Ollama no a
 ollama --version
 ollama show "$MODEL" --modelfile | grep -m1 "^FROM" || true
 
-"$PYTHON" jutge.py --model "$MODEL" --ollama-url "http://$OLLAMA_HOST" ${LIMIT:+--limit "$LIMIT"}
+"$PYTHON" jutge.py --model "$MODEL" --ollama-url "http://$OLLAMA_HOST" ${LIMIT:+--limit "$LIMIT"} ${MOSTRA:+--mostra "$MOSTRA"}
 
 grep -iE "offload|layers|VRAM" "logs/ollama_${SLURM_JOB_ID:-local}.log" | tail -3 || true
 echo "Fi: $(date)"
