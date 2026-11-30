@@ -332,24 +332,25 @@ class ConjugacionsDictInversRule:
     >>> [(t.surface, t.translated) for t in ConjugacionsDictInversRule().apply(toks) if t.is_translated]
     [('establertes', 'establides')]
 
-    Només quan spaCy marca el participi. Amb `ca_core_news_md` (des del
-    22/10/2026) "ofertes" en la frase de RC107 ja ix ADJ sense `VerbForm` i
-    no es toca (fals negatiu acceptat; amb `sm` sí que es traduïa):
+    Només quan l'etiquetador marca el participi. Amb `ca_core_news_md`
+    (des del 22/10/2026) "ofertes" en la frase de RC107 eixia ADJ sense
+    `VerbForm` i no es tocava (fals negatiu acceptat); Apertium hi veu el
+    participi (30/11/2026):
 
     >>> toks = tokenize("Les informacions ofertes a través d'aquest mitjà tenen caràcter il·lustratiu.")
     >>> marca_noms_propis(toks)
     >>> pos_tagger.etiqueta(toks)
     >>> [(t.surface, t.translated) for t in ConjugacionsDictInversRule().apply(toks) if t.is_translated]
-    []
+    [('ofertes', 'oferides')]
 
     "sigui" (RC067) no és homògraf al diccionari: es tradueix encara que
-    spaCy l'etiquete NOUN. "l'Estat" i "través" sí que ho són (nom) i no
+    l'etiquetador s'equivoque (spaCy l'etiquetava NOUN; Apertium, AUX). "l'Estat" i "través" sí que ho són (nom) i no
     es toquen; un nom propi que coincidix amb una forma verbal tampoc:
 
     >>> toks = tokenize("el recompte, o sigui, el 29 de febrer.")
     >>> pos_tagger.etiqueta(toks)
     >>> [(t.surface, t.pos, t.translated) for t in ConjugacionsDictInversRule().apply(toks) if t.surface == "sigui"]
-    [('sigui', 'NOUN', 'siga')]
+    [('sigui', 'AUX', 'siga')]
     >>> toks = tokenize("Ho paga l'Estat, a través de la seua delegació a París.")
     >>> pos_tagger.etiqueta(toks)
     >>> [(t.surface, t.translated) for t in ConjugacionsDictInversRule().apply(toks) if t.is_translated]
