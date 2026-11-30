@@ -164,7 +164,150 @@ trozos de error con su gravedad, que se analizan igual que los del juez.
 
 ## 4. Resultados
 
-*(pendiente)*
+### Tanda A (1.000 frases; analizada el 30/11/2026)
+
+Informe completo: [`resultats/analisi.md`](resultats/analisi.md). Visor frase a
+frase (privado; datos fuera de git): `visor.py` + `visor.html`.
+
+**Control de superficie.** BLEU 38,43 (CA) / 38,37 (VA), chrF 63,06 / 62,98,
+TER 46,20 / 46,42. AVLizador no cambia la distancia entre la traducción y la
+referencia: la diferencia que aparezca la pone la métrica.
+
+**XCOMET-XL** (CA − VA positivo = puntúa peor el valenciano):
+
+| Grupo | CA − VA | IC 95 % | Wilcoxon p | VA < CA |
+|---|---|---|---|---|
+| Todas (71,88 / 70,58) | +1,30 | [1,03; 1,59] | < 0,0001 | 63 % |
+| 1 cambio | +0,56 | [0,23; 0,88] | 0,0001 | 57 % |
+| ≥ 2 cambios | +2,05 | [1,61; 2,50] | < 0,0001 | 69 % |
+
+- Crece con el número de cambios (Spearman 0,18). Efecto pequeño (1,8 % de la
+  nota; dz 0,29) pero muy constante: 156 frases bajan ≥ 5 puntos en VA y solo
+  62 suben ≥ 5.
+- Los errores caen más en las formas valencianas: el 34,5 % de los trozos de
+  error en VA toca una palabra cambiada por AVLizador, frente al 29,6 % en CA
+  (cruce por posición). Por tipo de cambio (clasificación aproximada), la
+  diferencia VA − CA en esas posiciones es de +11 puntos en léxico (eixir,
+  xiques, tindre, alçar), +9 en formas con la misma raíz (desenrotllament,
+  café, establit), +9 en posesivos (seua, meua), +10 en incoativos (-ix, -isc),
+  +22 en «us» → «vos», +5 en subjuntivos (siga, haja) y +3 en demostrativos
+  (este, esta). Todas son formas normativas de la AVL.
+
+**Juez (Qwen 3.6, GEMBA-ESA con referencia):**
+
+| Grupo | CA − VA | IC 95 % | Wilcoxon p | VA < CA / = / VA > CA |
+|---|---|---|---|---|
+| Todas (50,42 / 49,44) | +0,97 | [0,12; 1,83] | 0,063 | 41 % / 21 % / 38 % |
+| 1 cambio | +0,29 | [−0,91; 1,50] | 0,73 | 40 % / 20 % / 40 % |
+| ≥ 2 cambios | +1,66 | [0,44; 2,86] | 0,023 | 42 % / 22 % / 37 % |
+
+- Muy ruidoso: la desviación típica de CA − VA es de 13,9 puntos (dz 0,07) en
+  textos que se diferencian en una o dos palabras; el 27 % de las frases cambia
+  ≥ 10 puntos a favor de CA y el 23 % a favor de VA. Sus diferencias no se
+  parecen a las de XCOMET (rho −0,06).
+- En los trozos de error sí hay señal: tocan formas valencianas el 30,5 % de
+  las veces, frente al 26,0 % en CA, y etiqueta como «fluency/spelling» 54
+  formas valencianas (café, meua, obtindre, convertix, xicotets, orde,
+  verdader…) frente a 12 catalanas: trata formas normativas como faltas de
+  ortografía del catalán.
+- Factor de confusión: el prompt dice «Catalan» en una condición y «Valencian»
+  en la otra (DECISIONS.md, RA.2).
+
+**Lectura provisional** (la de después de la tanda B, más abajo):
+
+1. XCOMET-XL penaliza el valenciano: poco, pero de forma sistemática, cada vez
+   más cuantos más rasgos valencianos hay, y marcando como error precisamente
+   las formas valencianas. El original inglés es el mismo y la referencia
+   también está en valenciano, así que la diferencia solo puede venir de las
+   formas dialectales; es coherente con un entrenamiento dominado por el
+   catalán central. Una diferencia de 1-2 puntos puede bastar para cambiar el
+   orden de dos sistemas parecidos si uno escribe en valenciano.
+2. El juez LLM, tal como está (sin ejemplos ni razonamiento), es demasiado
+   inestable para medir una diferencia de este tamaño. Cuando señala errores,
+   sí trata el valenciano como catalán mal escrito.
+3. Consecuencia práctica: con estas métricas, una salida valenciana correcta
+   sale algo penalizada frente a la misma salida en catalán.
+
+**Limitaciones.** La referencia valenciana no es humana: sale de AVLizador (las
+frases ambiguas se quitaron, pero hace falta revisar a mano las formas más
+marcadas). Las traducciones de OPUS-MT son flojas (juez 50, XCOMET 72) y tienen
+muchos errores. Un solo modelo de juez y sin ayudas (G12). Pocos casos por tipo
+de cambio en el estrato de un cambio. Una sola muestra.
+
+**Siguiente paso.** Tanda B (otras 1.000 frases; DECISIONS.md, prueba 3) para
+ver si se replica. Controles propuestos (RA.3): placebo con cambios internos
+del catalán, juez con la etiqueta cruzada y revisión humana de las formas
+marcadas.
+
+### Tanda B (otras 1.000 frases; analizada el 30/11/2026)
+
+Informe completo: [`resultats/analisi_b.md`](resultats/analisi_b.md). Mismo
+diseño, prompts y modelos que la tanda A, con frases distintas (DECISIONS.md,
+prueba 3). Ninguna nota nula del juez.
+
+**Control de superficie.** BLEU 39,09 (CA) / 39,21 (VA), chrF 63,55 / 63,60,
+TER 45,83 / 46,02: otra vez casi iguales.
+
+**XCOMET-XL:**
+
+| Grupo | CA − VA | IC 95 % | Wilcoxon p | VA < CA | Tanda A |
+|---|---|---|---|---|---|
+| Todas (72,86 / 71,84) | +1,02 | [0,73; 1,32] | < 0,0001 | 61 % | +1,30 |
+| 1 cambio | +0,76 | [0,41; 1,11] | < 0,0001 | 60 % | +0,56 |
+| ≥ 2 cambios | +1,28 | [0,83; 1,74] | < 0,0001 | 63 % | +2,05 |
+
+- **Se replica**: mismo signo, tamaño parecido (dz 0,22 frente a 0,29) y
+  significativo en los dos estratos.
+- Crece menos con el número de cambios que en la tanda A (Spearman 0,085,
+  p 0,007, frente a 0,18).
+- Errores sobre palabras cambiadas por AVLizador (cruce por posición): 33,0 %
+  en VA frente a 28,5 % en CA (tanda A: 34,5 / 29,6).
+
+**Juez (Qwen 3.6):**
+
+| Grupo | CA − VA | IC 95 % | Wilcoxon p | VA < CA / = / VA > CA | Tanda A |
+|---|---|---|---|---|---|
+| Todas (52,34 / 51,47) | +0,87 | [−0,03; 1,80] | 0,15 | 43 % / 20 % / 38 % | +0,97 |
+| 1 cambio | +0,55 | [−0,73; 1,86] | 0,50 | 41 % / 20 % / 39 % | +0,29 |
+| ≥ 2 cambios | +1,19 | [−0,15; 2,53] | 0,17 | 44 % / 20 % / 36 % | +1,66 |
+
+- Diferencia casi igual que en la tanda A, pero aquí no es significativa:
+  sigue siendo muy ruidoso (DE de CA − VA 15,1; dz 0,06). Con XCOMET apenas
+  se parece (rho 0,07).
+- En los trozos de error la señal **se replica**: el 29,2 % de los trozos en
+  VA toca una forma valenciana, frente al 24,9 % en CA; y etiqueta
+  «fluency/spelling» 98 trozos sobre formas valencianas frente a 25 sobre las
+  catalanas (tanda A, contado igual, por posición: 71 frente a 13). Las más
+  marcadas, otra vez: «a» (de «per a»), sigut, vos, tindre, siga, seua,
+  faena, eixir, mantindre, servicis.
+
+**Las dos tandas juntas** (2.000 frases; cálculo hecho a posteriori, no estaba
+previsto, así que es orientativo):
+
+| Métrica | Grupo | CA − VA | IC 95 % | Wilcoxon p | dz |
+|---|---|---|---|---|---|
+| XCOMET-XL | Todas | +1,16 | [0,96; 1,36] | < 0,0001 | 0,25 |
+| XCOMET-XL | 1 cambio | +0,66 | [0,42; 0,90] | < 0,0001 | 0,17 |
+| XCOMET-XL | ≥ 2 cambios | +1,67 | [1,35; 1,99] | < 0,0001 | 0,32 |
+| Juez | Todas | +0,92 | [0,28; 1,54] | 0,021 | 0,06 |
+| Juez | 1 cambio | +0,42 | [−0,45; 1,30] | 0,47 | 0,03 |
+| Juez | ≥ 2 cambios | +1,43 | [0,55; 2,33] | 0,011 | 0,10 |
+
+**Lectura tras la réplica:**
+
+1. **XCOMET-XL penaliza el valenciano**: el efecto aparece en las dos muestras
+   independientes, en los dos estratos, y mayor con más cambios. Es pequeño
+   (≈ 1 punto de 100, 1,6 %), pero sistemático, y los errores caen
+   precisamente sobre las formas valencianas.
+2. **El juez LLM también va en la misma dirección**, pero su nota es tan
+   ruidosa que una muestra de 1.000 frases no basta para verlo; con 2.000 sale
+   significativo solo cuando hay ≥ 2 cambios (y el análisis conjunto es a
+   posteriori). Lo que sí se repite con claridad es que marca las formas
+   valencianas normativas como faltas de ortografía (≈ 4 veces más que las
+   catalanas en las mismas posiciones).
+3. Sigue sin controlarse si la penalización es por «valenciano» o por
+   «cualquier cambio respecto a lo que el modelo espera», ni el efecto de la
+   etiqueta «Valencian» en el prompt del juez: son los controles de RA.3.
 
 ## Referencias
 

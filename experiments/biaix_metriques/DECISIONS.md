@@ -284,3 +284,71 @@ Por afinar antes de leer los resultados completos: el cruce de los trozos con
 las palabras cambiadas va por palabras sueltas, y palabras cortas como la «a»
 de «per a» coinciden con errores que no tienen que ver. Opción: cruzar por
 posición en la frase (XCOMET da la posición; el juez, solo el texto).
+
+**Hecho (30/11/2026)**: el visor (`visor.py`) cruza los trozos de error con los
+cambios **por posición** en la frase. XCOMET da la posición del trozo; para el
+juez se busca el texto del trozo en la hipótesis (primera aparición). No se
+localizan 362 de 6.596 trozos del juez (5 %), que quedan sin cruzar.
+`analitza.py` sigue cruzando por palabras sueltas: las dos cifras se dan juntas
+y llevan a la misma conclusión.
+
+## Resultados de la tanda A (30/11/2026)
+
+Jobs 2832 (juez) y 2833 (XCOMET), acabados el 27/11 sin errores (2.000
+respuestas cada uno, todas las del juez con nota). Traídos con `scp` el 30/11
+(MD5 de la muestra comprobado en los dos lados). Informe:
+`resultats/analisi.md`; lectura completa en el README, sección 4.
+
+| Métrica | CA − VA | IC 95 % | Wilcoxon p | VA < CA | Errores sobre palabra cambiada, CA / VA (por posición) |
+|---|---|---|---|---|---|
+| XCOMET-XL | +1,30 | [1,03; 1,59] | < 0,0001 | 63 % | 29,6 % / 34,5 % |
+| Juez Qwen 3.6 | +0,97 | [0,12; 1,83] | 0,063 | 41 % (21 % empates) | 26,0 % / 30,5 % |
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| RA.1 | Lectura: XCOMET-XL tiene un sesgo pequeño pero sistemático contra el valenciano (dz 0,29; crece con el número de cambios). El juez no muestra un sesgo concluyente en la nota (DE de CA − VA 13,9; dz 0,07; no correlaciona con XCOMET, rho −0,06), pero en los trozos marca más las formas valencianas y etiqueta 54 como «fluency/spelling» frente a 12 catalanas | C | Datos de la tabla y del visor |
+| RA.2 | La etiqueta del juez («Catalan» / «Valencian») se anota como factor de confusión: parte de la diferencia del juez puede venir del nombre de la lengua y no del texto | C | Es lo único, además de las formas dialectales, que cambia entre condiciones |
+| RA.3 | Controles propuestos para después de la tanda B, sin decidir: (a) placebo con cambios internos del catalán (sinónimos, mismo número de cambios); (b) juez con la etiqueta cruzada; (c) revisión humana de 50-100 formas valencianas marcadas como error | C | Separar «castiga cualquier cambio» de «castiga el valenciano», aislar la etiqueta y confirmar que las formas son correctas |
+| RA.4 | No se saca ninguna conclusión firme hasta ver si la tanda B lo replica | U | Una sola muestra |
+
+## Prueba 3 — Tanda B, réplica con otras 1.000 frases (30/11/2026)
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P3.1 | Repetir el experimento con otras 1.000 frases elegidas al azar, distintas de las ya usadas | U | Ver si los resultados de la tanda A se replican |
+| P3.2 | Mismo diseño que la tanda A: 500 frases del estrato `un` y 500 de `varis`, de `valides.jsonl`; semilla 20261130 | C | Que las dos tandas sean comparables |
+| P3.3 | Se excluyen las frases de `mostra_1000.jsonl` y de `mostra_1000_atzar_v1.jsonl` (la primera muestra al azar, no evaluada), por id y por texto inglés. Comprobado: 0 en común | C | Que sean frases distintas de las ya cogidas |
+| P3.4 | Se lanza sin revisión manual de la muestra (excepción a G9) | U | El usuario pidió lanzarla directamente; la conversión es la misma que la de la tanda A, ya revisada |
+| P3.5 | Mismos prompts (huella `7376c969`), modelo, parámetros y precisión que la tanda A | C | Réplica exacta |
+| P3.6 | Las salidas llevan el nombre de la muestra (`..._mostra_1000_b.jsonl`); `MOSTRA=` en los `.sh` | C | Antes, la tanda B se habría mezclado con el fichero del juez de la tanda A y XCOMET lo habría sobrescrito |
+
+Muestra `dades/biaix_metriques/mostra_1000_b.jsonl` (MD5
+`379a64ae87de210a40b2c3327df74566`), sacada con
+`prepara.py --nomes-mostra --llavor 20261130 --exclou ... --nom mostra_1000_b`.
+Lanzada en caimán el 30/11/2026: **job 2943** (juez) y **job 2944**
+(XCOMET-XL). Análisis previsto: `analitza.py --mostra ... --sufix _b` y la
+tanda B en el visor.
+
+### Resultados de la tanda B (30/11/2026)
+
+Los dos jobs acabaron sin errores (XCOMET 08:41, juez 12:05; 2.000 peticiones
+cada uno, ninguna nota nula). Ficheros traídos a `dades/biaix_metriques/resultats/`;
+`analitza.py ... --sufix _b` → `resultats/analisi_b.{md,json}`; visor
+republicado con las dos tandas.
+
+| Métrica | Grupo | Tanda A | Tanda B | A + B (a posteriori) |
+|---|---|---|---|---|
+| XCOMET-XL | Todas | +1,30 [1,03; 1,59] | +1,02 [0,73; 1,32], p < 0,0001 | +1,16 [0,96; 1,36] |
+| XCOMET-XL | ≥ 2 cambios | +2,05 | +1,28, p < 0,0001 | +1,67 |
+| Juez | Todas | +0,97 [0,12; 1,83], p 0,063 | +0,87 [−0,03; 1,80], p 0,15 | +0,92 [0,28; 1,54], p 0,021 |
+| Juez | ≥ 2 cambios | +1,66, p 0,023 | +1,19, p 0,17 | +1,43, p 0,011 |
+| Juez: trozos sobre palabras cambiadas, CA / VA | | 26,0 / 30,5 % | 24,9 / 29,2 % | |
+| Juez: «spelling» sobre formas cambiadas, CA / VA (por posición) | | 13 / 71 | 25 / 98 | |
+| XCOMET: trozos sobre palabras cambiadas, CA / VA | | 29,6 / 34,5 % | 28,5 / 33,0 % | |
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| RB.1 | Lectura: el sesgo de XCOMET-XL contra el valenciano se replica (mismo signo, tamaño parecido, significativo en los dos estratos). La nota del juez va en la misma dirección pero no es significativa en la tanda B; lo que sí se replica es que marca las formas valencianas como error y como «spelling» | C | Tabla de arriba |
+| RB.2 | El análisis de las dos tandas juntas se da como orientativo, no como resultado principal | C | No estaba previsto antes de ver los datos (a posteriori) |
+| RB.3 | Los recuentos de «spelling» se dan por posición (cruce de `visor.py`); los 54/12 de la tanda A (RA.1) eran por palabra | C | Mismo criterio en las dos tandas |
+| RB.4 | Siguen pendientes los controles de RA.3 (placebo, etiqueta cruzada, revisión humana) | C | Sin ellos no se separa «castiga el valenciano» de «castiga cualquier cambio» ni el efecto de la etiqueta |
