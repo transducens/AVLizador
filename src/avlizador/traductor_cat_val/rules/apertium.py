@@ -275,14 +275,16 @@ class _Cadena:
         self._processos[0].stdin.flush()
 
 
-# (etiquetador, diccionari): el primer desambigua frases; el segon (només
-# l'analitzador) dona totes les lectures d'una paraula soltada.
+# (analitzador + CG, diccionari): el primer analitza i passa la gramàtica de
+# restriccions a les frases; el segon (només l'analitzador) dona totes les
+# lectures d'una paraula soltada. `apertium-tagger` no hi és: vore `analitza`.
 _CADENES: tuple[_Cadena, _Cadena] | None = None
+_PROB = ""
 _CARREGAT = False
 
 
 def _cadenes() -> tuple[_Cadena, _Cadena] | None:
-    global _CADENES, _CARREGAT
+    global _CADENES, _CARREGAT, _PROB
     if _CARREGAT:
         return _CADENES
     _CARREGAT = True
@@ -290,11 +292,10 @@ def _cadenes() -> tuple[_Cadena, _Cadena] | None:
     if (dir_ is None or not all((dir_ / f).exists() for f in FITXERS)
             or not all(shutil.which(e) for e in EINES)):
         return None
-    automorf, rlx, prob = (str(dir_ / f) for f in FITXERS)
+    automorf, rlx, _PROB = (str(dir_ / f) for f in FITXERS)
     try:
         _CADENES = (
-            _Cadena([["lt-proc", "-z", "-w", automorf], ["cg-proc", "-z", "-w", rlx],
-                     ["apertium-tagger", "-z", "-g", "-p", prob]]),
+            _Cadena([["lt-proc", "-z", "-w", automorf], ["cg-proc", "-z", "-w", rlx]]),
             _Cadena([["lt-proc", "-z", "-w", automorf]]),
         )
     except OSError:
@@ -315,6 +316,13 @@ def analitza(text: str) -> list[Paraula] | None:
     [('moltes', 'DET', 'molt'), ('persones', 'NOUN', 'persona')]
     >>> [(p.text, p.idx) for p in analitza("a/b [c]") if p.text.isalpha()]
     [('a', 0), ('b', 2), ('c', 5)]
+
+    La mateixa frase s'etiqueta igual siga quin siga el text d'abans:
+
+    >>> primera = [p.pos_ for p in analitza("Aquesta deu no s'asseca mai.")]
+    >>> _ = analitza("Hola.")
+    >>> [p.pos_ for p in analitza("Aquesta deu no s'asseca mai.")] == primera
+    True
     >>> [p.text for p in analitza("Parla d’aquesta")]
     ['Parla', 'd’', 'aquesta']
     >>> [(p.text, p.pos_) for p in analitza("La porta es va tancar de cop.")][-3:-1]
@@ -323,7 +331,14 @@ def analitza(text: str) -> list[Paraula] | None:
     cadenes = _cadenes()
     if cadenes is None:
         return None
-    resultat = paraules(text, cadenes[0].analitza(text))
+    # `apertium-tagger` (HMM) es llança per a cada text, no obert en mode
+    # `-z`: obert, guarda estat d'un text a l'altre i la mateixa frase
+    # s'etiquetava diferent segons què s'havia analitzat abans ("Aquesta deu"
+    # -> NUM la primera vegada, NOUN després; 01/12/2026). Arrancar-lo costa
+    # ~8 ms; `lt-proc` i `cg-proc` no guarden estat i es queden oberts.
+    eixida = subprocess.run(["apertium-tagger", "-g", "-p", _PROB], input=cadenes[0].analitza(text),
+                            capture_output=True, text=True, encoding="utf-8", check=True).stdout
+    resultat = paraules(text, eixida)
     participis_adjectius(resultat)
     return resultat
 

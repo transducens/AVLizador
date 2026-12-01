@@ -1,77 +1,83 @@
-# Apertium como etiquetador morfológico: resultados (30/11/2026)
+# Apertium como etiquetador morfológico: resultados (01/12/2026)
 
-Rama `apertium-etiquetador`. Apertium (`apertium-cat`, commit `e2df914`:
-`lt-proc | cg-proc | apertium-tagger`) sustituye a spaCy (`ca_core_news_md`)
-en el etiquetado del motor: POS, morfología y lema (`pos_tagger.etiqueta`,
-`es_participi`, `es_pronom_personal`) y el género de una palabra suelta
-(`genere_de`). spaCy se mantiene para el parser de dependencias
-(`concordanca_genere_sn.py`) y para los lemas del KenLM de lemas y del
-clasificador de sentido, que se entrenaron con lemas de spaCy.
-`AVLIZADOR_ETIQUETADOR=spacy` vuelve al etiquetador anterior.
+Rama `apertium-etiquetador`. Apertium (`apertium-cat`, commit `e2df914`) sustituye a
+spaCy (`ca_core_news_md`) en el etiquetado del motor: análisis (`lt-proc`) y
+desambiguación (`cg-proc` + `apertium-tagger`), que dan POS, morfología y lema a
+`pos_tagger.etiqueta`, `es_participi` y `es_pronom_personal`. El género de una
+palabra suelta (`genere_de`) sale solo del análisis, sin desambiguar. spaCy se
+mantiene para el parser de dependencias (`concordanca_genere_sn.py`) y para los
+lemas del KenLM de lemas y del clasificador de sentido (entrenados con lemas de
+spaCy). `AVLIZADOR_ETIQUETADOR=spacy` vuelve al etiquetador anterior.
 
-Misma configuración en las dos ejecuciones: `avlizador avalua --motor`
-con los 9 benchmarks por defecto más los dos de género
+Corrección del 01/12/2026: con `apertium-tagger` abierto en modo `-z`, el HMM
+guardaba estado entre frases y la misma frase se etiquetaba distinto según lo
+analizado antes ("Aquesta deu": NUM o NOUN). Ahora el tagger se lanza por frase;
+los resultados ya no dependen del orden (homógrafos v2 da lo mismo solo que
+dentro de la ejecución completa). Los números del 30/11 no valen.
+
+Misma configuración para los dos etiquetadores: `avlizador avalua --motor` con
+los 9 benchmarks por defecto más los dos de género
 (`dades/benchmark_manual/benchmark_genero*.json`). Ninguna frase dio error.
-"Mejoran"/"empeoran": frases que pasan de fallo a acierto exacto o al revés.
+"Mejoran / empeoran": frases que pasan de fallo a acierto exacto o al revés.
 
-| Benchmark | Sistema | Exactas spaCy | Exactas Apertium | Δ | BLEU Δ | chrF++ Δ | TER Δ | Mejoran | Empeoran |
-|---|---|---|---|---|---|---|---|---|---|
-| manual | KenLM | 232/458 (50,70 %) | 229/458 (50,00 %) | -3 | -0.12 | -0.06 | +0.04 | 0 | 3 |
-| manual | Motor | 218/458 (47,60 %) | 215/458 (46,90 %) | -3 | -0.12 | -0.05 | +0.04 | 0 | 3 |
-| manual_boe | KenLM | 35/246 (14,20 %) | 35/246 (14,20 %) | +0 | -0.05 | -0.02 | +0.03 | 0 | 0 |
-| manual_boe | Motor | 35/246 (14,20 %) | 35/246 (14,20 %) | +0 | -0.05 | -0.02 | +0.02 | 0 | 0 |
-| manual_avl | KenLM | 197/212 (92,90 %) | 194/212 (91,50 %) | -3 | -0.17 | -0.09 | +0.06 | 0 | 3 |
-| manual_avl | Motor | 183/212 (86,30 %) | 180/212 (84,90 %) | -3 | -0.18 | -0.08 | +0.06 | 0 | 3 |
-| 151 | KenLM | 144/154 (93,50 %) | 145/154 (94,20 %) | +1 | +0.09 | +0.03 | -0.03 | 1 | 0 |
-| 151 | Motor | 142/154 (92,20 %) | 143/154 (92,90 %) | +1 | +0.09 | +0.03 | -0.02 | 1 | 0 |
-| homografs | KenLM | 227/253 (89,70 %) | 228/253 (90,10 %) | +1 | +0.05 | +0.02 | -0.02 | 1 | 0 |
-| homografs | Motor | 181/253 (71,50 %) | 182/253 (71,90 %) | +1 | +0.05 | +0.02 | -0.02 | 1 | 0 |
-| homografs_v2 | KenLM | 112/160 (70,00 %) | 109/160 (68,10 %) | -3 | -0.53 | -0.34 | +0.33 | 0 | 3 |
-| homografs_v2 | Motor | 81/160 (50,60 %) | 82/160 (51,20 %) | +1 | +0.38 | +0.21 | -0.09 | 4 | 3 |
-| boe_estricte | KenLM | 1894/2000 (94,70 %) | 1895/2000 (94,80 %) | +1 | +0.04 | +0.01 | +0.00 | 8 | 7 |
-| boe_estricte | Motor | 1800/2000 (90,00 %) | 1801/2000 (90,00 %) | +1 | +0.04 | +0.01 | -0.01 | 8 | 7 |
-| boe_ampli | KenLM | 1217/2000 (60,90 %) | 1219/2000 (61,00 %) | +2 | +0.00 | +0.01 | -0.01 | 2 | 0 |
-| boe_ampli | Motor | 1201/2000 (60,10 %) | 1203/2000 (60,20 %) | +2 | +0.01 | +0.00 | -0.01 | 2 | 0 |
-| gplsi | KenLM | 1550/1958 (79,20 %) | 1553/1958 (79,30 %) | +3 | +0.03 | +0.00 | -0.01 | 4 | 1 |
-| gplsi | Motor | 1533/1958 (78,30 %) | 1536/1958 (78,40 %) | +3 | +0.03 | +0.00 | -0.01 | 4 | 1 |
-| benchmark_genero | KenLM | 109/119 (91,60 %) | 108/119 (90,80 %) | -1 | -0.15 | -0.15 | +0.20 | 0 | 1 |
-| benchmark_genero | Motor | 105/119 (88,20 %) | 104/119 (87,40 %) | -1 | -0.15 | -0.15 | +0.19 | 0 | 1 |
-| benchmark_genero_complex | KenLM | 62/113 (54,90 %) | 62/113 (54,90 %) | +0 | +0.00 | +0.00 | +0.00 | 0 | 0 |
-| benchmark_genero_complex | Motor | 61/113 (54,00 %) | 61/113 (54,00 %) | +0 | +0.00 | +0.00 | +0.00 | 0 | 0 |
+### Motor + KenLM + sentido
 
-## Qué cambia
+| Benchmark | Exactas spaCy | Exactas Apertium | Δ | Mejoran / empeoran | BLEU spaCy → Apertium | chrF++ spaCy → Apertium | TER spaCy → Apertium ↓ |
+|---|---|---|---|---|---|---|---|
+| Manual BOE+AVL (458) | 232 (50,7 %) | 229 (50,0 %) | -3 | 0 / 3 | 91,00 → 90,88 | 95,93 → 95,87 | 5,58 → 5,62 |
+| Manual BOE (246) | 35 (14,2 %) | 35 (14,2 %) | +0 | 0 / 0 | 84,01 → 83,96 | 92,82 → 92,80 | 9,21 → 9,24 |
+| Manual AVL (212) | 197 (92,9 %) | 194 (91,5 %) | -3 | 0 / 3 | 99,10 → 98,93 | 99,53 → 99,44 | 0,41 → 0,47 |
+| 151 curado (154) | 144 (93,5 %) | 145 (94,2 %) | +1 | 1 / 0 | 99,28 → 99,37 | 99,60 → 99,63 | 0,30 → 0,27 |
+| 151 + homógrafos (253) | 227 (89,7 %) | 228 (90,1 %) | +1 | 1 / 0 | 97,05 → 97,10 | 98,45 → 98,47 | 0,58 → 0,56 |
+| Homógrafos v2 (160) | 112 (70,0 %) | 110 (68,8 %) | -2 | 0 / 2 | 88,28 → 87,87 | 93,84 → 93,64 | 4,24 → 4,41 |
+| BOE estricto (2.000) | 1894 (94,7 %) | 1895 (94,8 %) | +1 | 8 / 7 | 99,08 → 99,12 | 99,60 → 99,61 | 0,29 → 0,29 |
+| BOE amplio (2.000) | 1217 (60,9 %) | 1219 (61,0 %) | +2 | 2 / 0 | 88,43 → 88,43 | 94,83 → 94,84 | 3,63 → 3,62 |
+| gplsi (1.958) | 1550 (79,2 %) | 1553 (79,3 %) | +3 | 4 / 1 | 93,59 → 93,62 | 96,88 → 96,88 | 2,77 → 2,76 |
+| Género (119) | 109 (91,6 %) | 109 (91,6 %) | +0 | 0 / 0 | 96,95 → 96,95 | 97,99 → 97,99 | 2,45 → 2,45 |
+| Género complejo (113) | 62 (54,9 %) | 62 (54,9 %) | +0 | 0 / 0 | 84,43 → 84,43 | 93,71 → 93,71 | 6,90 → 6,90 |
 
-**Mejora** (Apertium acierta donde spaCy fallaba):
-- Verbos en mayúscula al inicio de frase, que spaCy tomaba por nombre
+### Motor solo
+
+| Benchmark | Exactas spaCy | Exactas Apertium | Δ | Mejoran / empeoran | BLEU spaCy → Apertium | chrF++ spaCy → Apertium | TER spaCy → Apertium ↓ |
+|---|---|---|---|---|---|---|---|
+| Manual BOE+AVL (458) | 218 (47,6 %) | 215 (46,9 %) | -3 | 0 / 3 | 90,49 → 90,37 | 95,64 → 95,59 | 5,90 → 5,94 |
+| Manual BOE (246) | 35 (14,2 %) | 35 (14,2 %) | +0 | 0 / 0 | 83,71 → 83,66 | 92,65 → 92,63 | 9,48 → 9,50 |
+| Manual AVL (212) | 183 (86,3 %) | 180 (84,9 %) | -3 | 0 / 3 | 98,34 → 98,16 | 99,11 → 99,03 | 0,82 → 0,88 |
+| 151 curado (154) | 142 (92,2 %) | 143 (92,9 %) | +1 | 1 / 0 | 99,15 → 99,24 | 99,60 → 99,63 | 0,41 → 0,39 |
+| 151 + homógrafos (253) | 181 (71,5 %) | 182 (71,9 %) | +1 | 1 / 0 | 90,82 → 90,87 | 94,94 → 94,96 | 1,77 → 1,75 |
+| Homógrafos v2 (160) | 81 (50,6 %) | 83 (51,9 %) | +2 | 4 / 2 | 81,51 → 82,01 | 90,91 → 91,26 | 6,82 → 6,57 |
+| BOE estricto (2.000) | 1800 (90,0 %) | 1801 (90,0 %) | +1 | 8 / 7 | 98,04 → 98,08 | 99,22 → 99,23 | 0,76 → 0,75 |
+| BOE amplio (2.000) | 1201 (60,1 %) | 1203 (60,2 %) | +2 | 2 / 0 | 88,13 → 88,14 | 94,73 → 94,73 | 3,81 → 3,80 |
+| gplsi (1.958) | 1533 (78,3 %) | 1536 (78,4 %) | +3 | 4 / 1 | 93,27 → 93,30 | 96,77 → 96,77 | 2,89 → 2,88 |
+| Género (119) | 105 (88,2 %) | 105 (88,2 %) | +0 | 0 / 0 | 95,93 → 95,93 | 97,42 → 97,42 | 3,24 → 3,24 |
+| Género complejo (113) | 61 (54,0 %) | 61 (54,0 %) | +0 | 0 / 0 | 83,69 → 83,69 | 92,97 → 92,97 | 7,43 → 7,43 |
+
+Total sin solapamientos (manual = manual_boe + manual_avl; homografs incluye
+151): 7.061 frases. Motor + KenLM: 5.403 → 5.405 (+2). Motor solo: 5.180 →
+5.186 (+6).
+
+## Qué cambia (19 frases mejoran, 13 empeoran)
+
+**Mejora:**
+- Verbos en mayúscula al inicio de frase o apartado, que spaCy tomaba por nombre
   propio: *Resulti → Resulte*, *Declari → Declare*, *Millori → Millore*,
-  *DISPOSO → DISPOSE*, *Posseeixi → Posseïsca*.
-- Participios adjetivales: *les informacions ofertes → oferides* (RC107,
-  antes falso negativo aceptado).
-- Incoativos con el lema correcto: *repercuteix → repercutix*, *destruïx*.
-- Género de palabras que spaCy no sabía: *el blat de moro → la dacsa*,
-  *el préssec → la bresquilla* (diccionario de Apertium).
+  *Posseeixi → Posseïsca*, *Desenvolupar → Desenrotllar*, *DISPOSO → DISPOSE* (×2).
+- Verbos que spaCy tomaba por nombre: *repercuteix → repercutix*, *Places-km
+  ofertes → oferides*.
+- Participios: *les informacions ofertes → oferides* (RC107).
+- Homógrafos (solo motor solo; con KenLM ya salían bien): *d'una deu natural →
+  brollador*, *reeixides* (HG2-154/158/160).
+- Accidentales (5): *per ser* / *per circular* sin *a*, porque Apertium toma el
+  infinitivo por un nombre y la referencia no lleva *a*. Dos son errores
+  conocidos de la regla C2 (*es caracteritzen per ser*, causal *Per ser un
+  ascendent*).
 
-**Empeora** (errores del desambiguador de `apertium-cat`, no del adaptador;
-se reproducen igual con el modo `cat-tagger` sin modificar):
-- Infinitivo tras *per* etiquetado como nombre (*per ser*, *per esmorzar*,
-  *per regular*): no se aplica *per → per a*. Es la causa más repetida.
-- Categoría errónea en homógrafos: *Aquesta deu* → NUM, *iniciatives
-  reeixides* → NOUN, *recull* → nombre.
-- Lema erróneo: *pareix* → *parir* (spaCy: *parèixer*), y sale *parix*.
-- Participios: todos los que no van tras *haver* pasan a ADJ (convención
-  UD de spaCy); *espais closos* ya no se traduce a *tancats*.
-
-## Etiquetado (4.416 frases de manual, gplsi y BOE estricto)
-
-| | spaCy | Apertium |
-|---|---|---|
-| Tiempo | 19,7 s | 17,9 s |
-| Palabras sin etiqueta | 0 % | 0,48 % (desconocidas) |
-| POS igual a spaCy | — | 90,3 % |
-| Género igual (si los dos lo dan) | — | 99,1 % |
-
-## Siguiente paso posible
-
-Las regresiones vienen del desambiguador. Se pueden corregir con reglas CG
-propias antes del `cat.rlx` (fase 6 de `hoja_de_ruta_apertium.md`), por
-ejemplo "infinitivo tras *per*/*a*/*de* → verbo".
+**Empeora** (errores del desambiguador de `apertium-cat`):
+- Infinitivo tras *per* tomado como nombre: no se pone *per a* (5: *per ser* ×3,
+  *per regular*, *per esmorzar*).
+- *recull* como nombre (×2), *Hagi* tras letra de apartado como nombre propio
+  (×2), *reeixides* como nombre (HG2-155), *estat* como participio de *ser*
+  (*al seu estat → sigut*).
+- Lema: *pareix* → *parir* (sale *parix*).
+- *espais closos*: Apertium ve el participio (correcto) y el léxico no traduce un
+  nombre que hace de participio; con spaCy se traducía a *tancats* de rebote.
