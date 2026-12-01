@@ -309,6 +309,51 @@ previsto, así que es orientativo):
    «cualquier cambio respecto a lo que el modelo espera», ni el efecto de la
    etiqueta «Valencian» en el prompt del juez: son los controles de RA.3.
 
+### Control de la etiqueta del juez (tanda A; analizado el 01/12/2026)
+
+Informe: [`resultats/analisi_etiqueta.md`](resultats/analisi_etiqueta.md) y la
+columna VA-cat de [`resultats/paraules.md`](resultats/paraules.md);
+decisiones y tablas completas en DECISIONS.md, prueba 4. El prompt del juez
+decía «Catalan» en CA y «Valencian» en VA. Aquí se vuelve a puntuar el mismo
+texto VA diciendo «Catalan»: lo único que cambia es el nombre de la lengua.
+XCOMET no se repite (no recibe ningún nombre de lengua). La tanda B está
+pendiente.
+
+**La nota casi no se mueve:**
+
+| Comparación | Diferencia | IC 95 % | Wilcoxon p |
+|---|---|---|---|
+| VA «Valencian» − VA «Catalan» (mismo texto) | −0,34 | [−1,12; 0,45] | 0,44 |
+| CA − VA, VA con «Valencian» (tanda A) | +0,97 | [0,12; 1,83] | 0,063 |
+| CA − VA, VA con «Catalan» | +0,64 | [−0,24; 1,51] | 0,23 |
+
+**Los trozos de error sí:**
+
+| | CA | VA «Valencian» | VA «Catalan» |
+|---|---|---|---|
+| Trozos que tocan una palabra cambiada | 27,1 % | 31,4 % | 35,2 % |
+| Cambios marcados con algún trozo «spelling» | 12 | 72 | 97 |
+| «aquesta → esta» marcada | 15 % | 38 % | 92 % |
+
+**Lectura:**
+
+1. **La etiqueta no explica la diferencia de nota.** Si la palabra
+   «Valencian» fuera lo que hunde la nota, al quitarla el valenciano subiría y
+   la diferencia con el catalán desaparecería. Sube 0,34 (no significativo) y
+   la diferencia pasa de 0,97 a 0,64, dentro del ruido.
+2. **La etiqueta sí cambia qué marca.** Diciendo que el texto es catalán,
+   marca todavía más las formas valencianas, y más como faltas de ortografía:
+   para un texto «catalán», «esta» o «seua» son errores. Incluso con la
+   etiqueta correcta ya las marcaba más que las catalanas.
+3. **El juez es muy sensible a cualquier cambio del prompt.** Con el mismo
+   texto, solo el 21 % de las frases saca la misma nota y el 46 % cambia
+   10 puntos o más. Esa variación (DE 12,6) es casi toda la que había entre CA
+   y VA (13,9): la nota de una frase suelta es poco más que ruido, y solo las
+   medias de muchas frases dicen algo.
+4. Nota y trozos van casi por separado: el juez puede marcar más errores sin
+   bajar la nota. Para medir el sesgo hacia el valenciano, los trozos son más
+   informativos que la nota.
+
 ## Referencias
 
 - Kocmi, T. y Federmann, C. (2023). GEMBA-MQM: Detecting Translation Quality

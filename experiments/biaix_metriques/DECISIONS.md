@@ -352,3 +352,79 @@ republicado con las dos tandas.
 | RB.2 | El análisis de las dos tandas juntas se da como orientativo, no como resultado principal | C | No estaba previsto antes de ver los datos (a posteriori) |
 | RB.3 | Los recuentos de «spelling» se dan por posición (cruce de `visor.py`); los 54/12 de la tanda A (RA.1) eran por palabra | C | Mismo criterio en las dos tandas |
 | RB.4 | Siguen pendientes los controles de RA.3 (placebo, etiqueta cruzada, revisión humana) | C | Sin ellos no se separa «castiga el valenciano» de «castiga cualquier cambio» ni el efecto de la etiqueta |
+
+## Prueba 4 — Control de la etiqueta del juez (30/11/2026)
+
+En las tandas A y B el prompt del juez dice «Catalan human reference / Catalan
+translation» en CA y «Valencian human reference / Valencian translation» en VA
+(RA.2: factor de confusión). Aquí se vuelve a puntuar VA con «Catalan» en el
+mismo sitio: el texto es el mismo y solo cambia el nombre de la lengua.
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P4.1 | Juez con la etiqueta «Catalan» también en VA (control (b) de RA.3, en la versión «solo Catalan») | U | Ver si la diferencia CA − VA del juez viene del nombre de la lengua o del texto |
+| P4.2 | Solo se vuelve a puntuar VA (`--condicions VA --etiqueta Catalan`). CA con «Catalan» es exactamente la petición ya hecha (mismos prompts, huella `7376c969`, temperatura 0) | C | Mitad de coste; CA no cambiaría |
+| P4.3 | Comparaciones: (1) CA − VA con las dos con «Catalan» (¿queda sesgo sin la etiqueta?); (2) VA «Valencian» − VA «Catalan», mismo texto (efecto de la etiqueta sola) | C | Separar texto y etiqueta |
+| P4.4 | XCOMET-XL no se repite | C | No recibe ningún nombre de lengua: su resultado sería el mismo |
+| P4.5 | Tandas A y B (1.000 peticiones cada una); mismo modelo, parámetros y huella; las salidas llevan el sufijo `_etiqueta-Catalan` | C | Réplica exacta salvo la etiqueta; no se mezcla con los ficheros de antes |
+| P4.6 | Además, tabla de las palabras que marca cada pasada (`paraules.py` → `resultats/paraules.{md,json}`): por pareja de formas CA → VA, cambios con algún trozo de error encima (por posición) en CA, VA «Valencian», VA «Catalan» y XCOMET, y cuántos de «spelling» | U | Ver qué palabras castiga el sistema actual (etiquetas diferenciadas) y compararlo con la etiqueta «Catalan» |
+
+Lanzada en caimán el 30/11/2026: **job 2990** (tanda A) y **job 2991** (tanda B),
+`CONDICIONS=VA ETIQUETA=Catalan`, con `--time=04:00:00` puesto después
+(`scontrol update`) para que el backfill los metiera antes del trainQwen de
+2 GPU. Análisis previsto (01/12, caimán reservado: solo análisis):
+`analitza.py --jutge-va <..._etiqueta-Catalan.jsonl> --sufix _etiqueta` (y con
+`--mostra ... --jutge ..._mostra_1000_b.jsonl --sufix _b_etiqueta` para la B),
+VA «Valencian» − VA «Catalan» emparejado, y `paraules.py` con la columna VA-cat.
+Antes de las etiquetas nuevas, `paraules.md` ya da la lista con el sistema
+actual: en A + B el juez marca el 46 % de los cambios en CA y el 51 % en VA
+(mismos cambios sin inserciones); 159 de los VA son «spelling» frente a 37 en CA.
+
+El 30/11 por la tarde el usuario canceló el **job 2991** (tanda B) para dejar
+libre la GPU. Queda pendiente (caimán no disponible el 01/12); se relanzará en caimán (no en Abaco:
+otra GPU, otro Ollama y el modelo repartido en 2 GPU de 11 GB pueden cambiar
+respuestas a temperatura 0, y se mezclaría con el efecto de la etiqueta).
+
+### Resultados de la tanda A (01/12/2026)
+
+Job 2990 acabado sin errores (1.000 peticiones VA, todas con nota y con
+`tgt` = «Catalan»; mismas 1.000 hipótesis que la pasada con «Valencian»).
+`analitza.py --jutge-va ..._etiqueta-Catalan.jsonl --sufix _etiqueta` →
+`resultats/analisi_etiqueta.{md,json}`; `paraules.py` regenerado con la columna
+VA-cat. La comparación emparejada (2) se calculó aparte (script del scratchpad,
+sin pasar todavía a `analitza.py`).
+
+**(2) Efecto de la etiqueta sola** (mismo texto VA; VA «Valencian» − VA «Catalan»;
+negativo = la etiqueta «Valencian» puntúa peor):
+
+| Grupo | n | Diferencia | IC 95 % | Wilcoxon p | DE | Notas iguales | Cambian ≥ 10 puntos |
+|---|---|---|---|---|---|---|---|
+| Todas (49,44 / 49,78) | 1000 | −0,34 | [−1,12; 0,45] | 0,44 | 12,6 | 21 % | 46 % |
+| 1 cambio | 500 | +0,24 | [−0,88; 1,35] | 0,78 | 12,7 | 22 % | 46 % |
+| ≥ 2 cambios | 500 | −0,91 | [−2,02; 0,16] | 0,18 | 12,5 | 21 % | 46 % |
+
+**(1) CA − VA con las dos con «Catalan»:**
+
+| Grupo | Con «Valencian» en VA (tanda A) | Con «Catalan» en VA |
+|---|---|---|
+| Todas | +0,97 [0,12; 1,83], p 0,063 | +0,64 [−0,24; 1,51], p 0,23 |
+| 1 cambio | +0,29 | +0,52 [−0,74; 1,78], p 0,47 |
+| ≥ 2 cambios | +1,66, p 0,023 | +0,75 [−0,48; 1,97], p 0,32 |
+
+**Trozos de error** sobre las palabras cambiadas por AVLizador:
+
+| | CA | VA «Valencian» | VA «Catalan» |
+|---|---|---|---|
+| Trozos que tocan una palabra cambiada (`analitza.py`, por palabra) | 27,1 % | 31,4 % | 35,2 % |
+| Cambios marcados (`paraules.py`, por posición; sin inserciones) | 47 % | 51 % | 55 % |
+| Cambios marcados con algún trozo «spelling» | 12 | 72 | 97 |
+| «aquesta → esta» marcada (13 casos) | 15 % | 38 % | 92 % (7 «spelling») |
+| «seva → seua» marcada (29 casos) | 45 % | 59 % | 79 % |
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| RE.1 | Lectura: la etiqueta no explica la diferencia de nota. Quitar «Valencian» no sube la nota de VA (−0,34, n.s.) y la diferencia CA − VA baja de 0,97 a 0,64, dentro del ruido; en ≥ 2 cambios la etiqueta «Valencian» puntúa algo peor (−0,91, n.s.) | C | Tablas de arriba |
+| RE.2 | Lectura: la etiqueta sí cambia los trozos. Con «Catalan» marca más las formas valencianas (35,2 % frente a 31,4 %) y más como «spelling» (97 frente a 72): si el texto «es catalán», «esta» o «seua» le parecen faltas. Con «Valencian» ya las marcaba más que las catalanas | C | Tabla de trozos |
+| RE.3 | Hallazgo: el juez es muy sensible a cualquier cambio del prompt. Con el mismo texto y solo otro nombre de lengua, el 46 % de las frases cambia ≥ 10 puntos y solo el 21 % da la misma nota; la DE (12,6) es casi la de CA − VA (13,9). Casi todo el ruido de CA − VA es del propio juez, no del texto | C | Tabla del efecto de la etiqueta |
+| RE.4 | Nota y trozos van casi por separado: los trozos reaccionan a la etiqueta y la nota casi no | C | RE.1 y RE.2 |
+| RE.5 | Pendiente: tanda B (por relanzar en caimán) y pasar la comparación emparejada a `analitza.py`; no se saca conclusión firme sin la B (como en RA.4) | C | Una sola muestra |

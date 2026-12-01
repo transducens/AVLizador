@@ -23,8 +23,13 @@ Eixida (fora de git; G8): `dades/biaix_metriques/resultats/jutge_<model>_<emprem
 una línia per frase i condició, amb les dues respostes completes. Es pot
 reprendre: les parelles (id, condició) ja fetes se salten.
 
+Control de l'etiqueta (prova 4, DECISIONS.md): `--etiqueta Catalan` posa
+eixe nom de llengua en totes les condicions (també en VA). Els prompts són els
+mateixos (mateixa empremta); l'eixida porta el sufix `_etiqueta-Catalan`.
+
 Ús (en caimán, amb `ollama serve` en marxa; vore jutge.sh):
     python jutge.py --model qwen3.6:35b-a3b --ollama-url http://127.0.0.1:11434 [--limit 10]
+    python jutge.py --condicions VA --etiqueta Catalan     # control de l'etiqueta
 """
 from __future__ import annotations
 
@@ -215,6 +220,15 @@ def sufix_mostra(fitxer: Path) -> str:
     return "" if fitxer.name == MOSTRA.name else f"_{fitxer.stem}"
 
 
+def sufix_etiqueta(etiqueta: str | None) -> str:
+    """Sufix del fitxer d'eixida quan l'etiqueta de la llengua és fixa.
+
+    >>> sufix_etiqueta(None), sufix_etiqueta("Catalan")
+    ('', '_etiqueta-Catalan')
+    """
+    return f"_etiqueta-{etiqueta}" if etiqueta else ""
+
+
 def carrega_mostra(fitxer: Path, limit: int | None) -> list[dict]:
     frases = [json.loads(l) for l in fitxer.read_text(encoding="utf-8").splitlines() if l.strip()]
     return frases[:limit] if limit else frases
@@ -227,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mostra", type=Path, default=MOSTRA)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--condicions", nargs="+", default=list(CONDICIONS), choices=list(CONDICIONS))
+    ap.add_argument("--etiqueta", help="nom de la llengua per a TOTES les condicions (control de l'etiqueta)")
     args = ap.parse_args(argv)
 
     frases = carrega_mostra(args.mostra, args.limit)
@@ -235,7 +250,8 @@ def main(argv: list[str] | None = None) -> int:
     # passada completa. Els paràmetres de lectura i de tokens també compten.
     # Una mostra distinta de la per defecte (p. ex. la segona tanda,
     # `mostra_1000_b.jsonl`) va al seu fitxer: el nom porta el de la mostra.
-    sufix = sufix_mostra(args.mostra) + (f"_limit{args.limit}" if args.limit else "")
+    sufix = (sufix_mostra(args.mostra) + sufix_etiqueta(args.etiqueta)
+             + (f"_limit{args.limit}" if args.limit else ""))
     eixida = (RESULTATS / f"jutge_{args.model.replace(':', '-').replace('/', '-')}_{EMPREMTA}"
                           f"_t{MAX_TOKENS_FASE2}{sufix}.jsonl")
     fets = set()
@@ -259,6 +275,7 @@ def main(argv: list[str] | None = None) -> int:
     with eixida.open("a", encoding="utf-8") as fo:
         for n, (f, cond) in enumerate(tasques, 1):
             camp_hyp, camp_ref, tgt = CONDICIONS[cond]
+            tgt = args.etiqueta or tgt
             dades = {"src": f["en"], "ref": f[camp_ref], "hyp": f[camp_hyp], "tgt": tgt}
             t = time.time()
             r1, fi1, tok1 = xat(args.ollama_url, args.model,

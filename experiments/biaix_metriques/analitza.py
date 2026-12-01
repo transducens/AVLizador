@@ -243,6 +243,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--mostra", type=Path, default=DADES / "mostra_1000.jsonl")
     ap.add_argument("--jutge", type=Path, default=RESULTATS / "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl")
     ap.add_argument("--xcomet", type=Path, default=RESULTATS / "xcomet_XCOMET-XL.jsonl")
+    ap.add_argument("--jutge-va", type=Path,
+                    help="Prova 4: les notes VA del jutge es prenen d'este fitxer (p. ex. el de "
+                         "l'etiqueta «Catalan»); les CA, de --jutge.")
     ap.add_argument("--sufix", default="", help="Sufix dels fitxers d'eixida (p. ex. _limit10).")
     args = ap.parse_args(argv)
 
@@ -254,6 +257,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"(no hi ha {fitxer}: se salta {nom})")
             continue
         notes = lector(llig_jsonl(fitxer))
+        if lector is notes_jutge and args.jutge_va:
+            va = {k: v for k, v in notes_jutge(llig_jsonl(args.jutge_va)).items() if k[1] == "VA"}
+            notes = {k: v for k, v in notes.items() if k[1] == "CA"} | va
+            nom += f" — VA de `{args.jutge_va.name}`"
         ids = {i for i, _ in notes}
         avaluades |= ids
         mostra = {f["id"]: f for f in mostra_l if f["id"] in ids}

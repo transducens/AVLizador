@@ -1,0 +1,562 @@
+{
+ "metriques": [
+  {
+   "metrica": "Jutge (Qwen 3.6, GEMBA-ESA amb referència) — VA de `jutge_qwen3.6-35b-a3b_7376c969_t4096_etiqueta-Catalan.jsonl`",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 50.418,
+    "mitjana_VA": 49.781,
+    "dif_mitjana": 0.637,
+    "ic95": [
+     -0.236,
+     1.513
+    ],
+    "dif_mediana": 0.0,
+    "wilcoxon_p": 0.22575471764679078,
+    "VA_menor": 0.415,
+    "iguals": 0.188,
+    "VA_major": 0.397
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 52.684,
+    "mitjana_VA": 52.162,
+    "dif_mitjana": 0.522,
+    "ic95": [
+     -0.744,
+     1.784
+    ],
+    "dif_mediana": 0.0,
+    "wilcoxon_p": 0.47280104188273175,
+    "VA_menor": 0.39,
+    "iguals": 0.206,
+    "VA_major": 0.404
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 48.152,
+    "mitjana_VA": 47.4,
+    "dif_mitjana": 0.752,
+    "ic95": [
+     -0.48,
+     1.974
+    ],
+    "dif_mediana": 0.0,
+    "wilcoxon_p": 0.3152299622952419,
+    "VA_menor": 0.44,
+    "iguals": 0.17,
+    "VA_major": 0.39
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.012050197060532087,
+    "p": 0.7035016340312003
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 3115,
+     "toquen_canvi": 844,
+     "proporcio": 0.2709470304975923,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": [
+      [
+       "us",
+       24
+      ],
+      [
+       "seva",
+       20
+      ],
+      [
+       "sigui",
+       15
+      ],
+      [
+       "de",
+       14
+      ],
+      [
+       "tenir",
+       12
+      ],
+      [
+       "petit",
+       10
+      ],
+      [
+       "meva",
+       9
+      ],
+      [
+       "aquest",
+       9
+      ],
+      [
+       "pardals",
+       9
+      ],
+      [
+       "hagi",
+       9
+      ],
+      [
+       "estat",
+       8
+      ],
+      [
+       "desenvolupament",
+       8
+      ],
+      [
+       "rentar",
+       8
+      ],
+      [
+       "parlo",
+       7
+      ],
+      [
+       "fos",
+       7
+      ],
+      [
+       "teva",
+       7
+      ],
+      [
+       "ordres",
+       7
+      ],
+      [
+       "facis",
+       6
+      ],
+      [
+       "vostè",
+       6
+      ],
+      [
+       "noies",
+       6
+      ],
+      [
+       "llangardaix",
+       6
+      ],
+      [
+       "aixecar",
+       6
+      ],
+      [
+       "vídua",
+       6
+      ],
+      [
+       "espero",
+       6
+      ],
+      [
+       "néixer",
+       6
+      ]
+     ]
+    },
+    "VA": {
+     "trossos": 3393,
+     "toquen_canvi": 1196,
+     "proporcio": 0.3524904214559387,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": [
+      [
+       "a",
+       122
+      ],
+      [
+       "vos",
+       43
+      ],
+      [
+       "seua",
+       32
+      ],
+      [
+       "tindre",
+       18
+      ],
+      [
+       "siga",
+       18
+      ],
+      [
+       "este",
+       16
+      ],
+      [
+       "esta",
+       16
+      ],
+      [
+       "haja",
+       14
+      ],
+      [
+       "sigut",
+       13
+      ],
+      [
+       "eixir",
+       13
+      ],
+      [
+       "seues",
+       13
+      ],
+      [
+       "meua",
+       12
+      ],
+      [
+       "parle",
+       12
+      ],
+      [
+       "fóra",
+       12
+      ],
+      [
+       "teuladins",
+       11
+      ],
+      [
+       "teua",
+       9
+      ],
+      [
+       "café",
+       9
+      ],
+      [
+       "xicotet",
+       8
+      ],
+      [
+       "alçar",
+       8
+      ],
+      [
+       "llavar",
+       8
+      ],
+      [
+       "publicau",
+       8
+      ],
+      [
+       "utilitze",
+       7
+      ],
+      [
+       "d",
+       7
+      ],
+      [
+       "agranar",
+       7
+      ],
+      [
+       "estiguera",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "metrica": "XCOMET-XL (amb referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 71.8844465,
+    "mitjana_VA": 70.5800488,
+    "dif_mitjana": 1.3043977000000002,
+    "ic95": [
+     1.0261461,
+     1.5876448
+    ],
+    "dif_mediana": 0.5617500000000035,
+    "wilcoxon_p": 7.9749123102083e-22,
+    "VA_menor": 0.631,
+    "iguals": 0.012,
+    "VA_major": 0.357
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 74.4250044,
+    "mitjana_VA": 73.8636176,
+    "dif_mitjana": 0.5613868000000001,
+    "ic95": [
+     0.23068460000000013,
+     0.8793324000000001
+    ],
+    "dif_mediana": 0.16579999999999728,
+    "wilcoxon_p": 9.906405394231542e-05,
+    "VA_menor": 0.568,
+    "iguals": 0.022,
+    "VA_major": 0.41
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 69.3438886,
+    "mitjana_VA": 67.29648,
+    "dif_mitjana": 2.0474086000000002,
+    "ic95": [
+     1.6068732000000003,
+     2.4984368000000003
+    ],
+    "dif_mediana": 1.2959999999999976,
+    "wilcoxon_p": 2.765822457641543e-20,
+    "VA_menor": 0.694,
+    "iguals": 0.002,
+    "VA_major": 0.304
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.18433470754428993,
+    "p": 4.298514281336207e-09
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 2881,
+     "toquen_canvi": 691,
+     "proporcio": 0.23984727525164873,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": [
+      [
+       "sigui",
+       16
+      ],
+      [
+       "de",
+       15
+      ],
+      [
+       "us",
+       14
+      ],
+      [
+       "seva",
+       13
+      ],
+      [
+       "fos",
+       12
+      ],
+      [
+       "tenir",
+       10
+      ],
+      [
+       "sortir",
+       9
+      ],
+      [
+       "seves",
+       8
+      ],
+      [
+       "estat",
+       8
+      ],
+      [
+       "pardals",
+       7
+      ],
+      [
+       "aixecar",
+       7
+      ],
+      [
+       "hagi",
+       7
+      ],
+      [
+       "meva",
+       6
+      ],
+      [
+       "noies",
+       6
+      ],
+      [
+       "teva",
+       6
+      ],
+      [
+       "estiguis",
+       6
+      ],
+      [
+       "rentar",
+       6
+      ],
+      [
+       "petit",
+       5
+      ],
+      [
+       "estigués",
+       5
+      ],
+      [
+       "aquests",
+       5
+      ],
+      [
+       "parlo",
+       5
+      ],
+      [
+       "obtenir",
+       5
+      ],
+      [
+       "mantenir",
+       5
+      ],
+      [
+       "fes",
+       5
+      ],
+      [
+       "aquest",
+       5
+      ]
+     ]
+    },
+    "VA": {
+     "trossos": 2948,
+     "toquen_canvi": 848,
+     "proporcio": 0.2876526458616011,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": [
+      [
+       "a",
+       96
+      ],
+      [
+       "vos",
+       21
+      ],
+      [
+       "seua",
+       16
+      ],
+      [
+       "siga",
+       16
+      ],
+      [
+       "fóra",
+       11
+      ],
+      [
+       "tindre",
+       10
+      ],
+      [
+       "d",
+       10
+      ],
+      [
+       "xiques",
+       9
+      ],
+      [
+       "eixir",
+       9
+      ],
+      [
+       "seues",
+       8
+      ],
+      [
+       "parle",
+       8
+      ],
+      [
+       "sigut",
+       8
+      ],
+      [
+       "haja",
+       8
+      ],
+      [
+       "fardatxo",
+       7
+      ],
+      [
+       "teuladins",
+       7
+      ],
+      [
+       "alçar",
+       7
+      ],
+      [
+       "meua",
+       6
+      ],
+      [
+       "confies",
+       6
+      ],
+      [
+       "estigues",
+       6
+      ],
+      [
+       "arena",
+       6
+      ],
+      [
+       "este",
+       6
+      ],
+      [
+       "llavar",
+       6
+      ],
+      [
+       "xicotet",
+       5
+      ],
+      [
+       "estiguera",
+       5
+      ],
+      [
+       "estos",
+       5
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "superficie": {
+  "CA": {
+   "BLEU": 38.429422470246905,
+   "chrF": 63.05837320018291,
+   "TER": 46.200197392343256
+  },
+  "VA": {
+   "BLEU": 38.37434612653845,
+   "chrF": 62.98087464023608,
+   "TER": 46.416523950386626
+  }
+ },
+ "fitxers": {
+  "Jutge (Qwen 3.6, GEMBA-ESA amb referència) — VA de `jutge_qwen3.6-35b-a3b_7376c969_t4096_etiqueta-Catalan.jsonl`": "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl",
+  "XCOMET-XL (amb referència)": "xcomet_XCOMET-XL.jsonl"
+ }
+}
