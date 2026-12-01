@@ -29,6 +29,9 @@
 # Ús (des de ~/scrapeo/AVLizador, en la branca kenlm-sintetic-obert):
 #   bash pipeline/03_seleccio_de_model/model_llengua/prova_sintetic_obert.sh
 #   NOMES_COMPARA=1 bash .../prova_sintetic_obert.sh     # ja estan entrenats
+#   LEMES=1 bash .../prova_sintetic_obert.sh   # (01/12/2026) l'opció amb lemes: lematitza el sintètic v2 x3,
+#       l'afig a valencia_net_dogv2_lemes.txt, entrena valencia_net_dogv2_lemes_sintv2_3 i compara amb la
+#       2.0.1 (kenlm_lemes_ref_dogv2_c1); taula de freqüències de lemes del sistema
 # Resultats: pipeline/03_seleccio_de_model/resultats/compara_models_<data>_sintetic_obert{,_detall}.{md,json}
 
 set -euo pipefail
@@ -44,6 +47,28 @@ SENTIT="$ARREL/$DIR_LM/sentit/sentit_dogv2_avl.json"
 declare -A SINT=([valencia_net_dogv2_sintb3]=dades/sintetic_homografs/sintetic_b_x3.txt
                  [valencia_net_dogv2_sintv2_3]=dades/sintetic_homografs_obert/sintetic_v2_x3.txt
                  [valencia_net_dogv2_sintv12_3]=dades/sintetic_homografs_obert/sintetic_v12_x3.txt)
+
+if [[ -n "${LEMES:-}" ]]; then
+    BASE_L="$DIR_LM/valencia_net_dogv2_lemes.txt"
+    SINT_L="dades/sintetic_homografs_obert/sintetic_v2_x3_lemes.txt"
+    NOM_L="valencia_net_dogv2_lemes_sintv2_3"
+    for f in "$BASE_L" "$DIR_LM/valencia_net_dogv2_lemes_freq.json" "$DIR_LM/valencia_net_dogv2_lemes_o5.binary" "$SENTIT"; do
+        [[ -s "$f" ]] || { echo "Falta $f (l'opció amb lemes de la 2.0.1)" >&2; exit 1; }
+    done
+    DEP_L=()
+    if [[ -z "${NOMES_COMPARA:-}" ]]; then
+        J1=$(cd "$DIR_KENLM" && ENTRADA=dades/sintetic_homografs_obert/sintetic_v2_x3.txt EIXIDA="$SINT_L"              sbatch --parsable --cpus-per-task=8 --mem=16G --time=01:00:00 lematitza_text.sh)
+        echo "1. lematitza el sintètic v2: job $J1"
+        J2=$(sbatch --parsable --dependency=afterok:$J1 --job-name=cat-lemes --time=00:20:00              --wrap "cat $BASE_L $SINT_L > $DIR_LM/$NOM_L.txt")
+        J3=$(cd "$DIR_KENLM" && TEXT="$DIR_LM/$NOM_L.txt" NOM="$NOM_L"              sbatch --parsable --dependency=afterok:$J2 --job-name="kenlm-$NOM_L" entrena_kenlm.sh)
+        echo "2. KenLM $NOM_L: job $J3 (després de $J2, que ajunta els textos)"
+        DEP_L=(--dependency=afterok:$J3)
+    fi
+    MODELS_L="kenlm_dogv2_c1 kenlm_dogv2_sintv2_3_fs_c1 kenlm_lemes_ref_dogv2_c1 kenlm_lemes_ref_dogv2_sintv2_3_fs_c1"
+    J4=$(cd "$MODEL_LL" && MODELS="$MODELS_L"          EXTRA="--benchmarks homografs homografs_v2 manual 151 --model-sentit $SENTIT --etiqueta sintetic_obert_lemes --marges 1 --per-defecte catala --lams 1.5 --lams-colisio 0.75 --lams-irresoluble 1.25 --desempats 2 --detall"          sbatch --parsable --time=06:00:00 --job-name="compara-sint-lemes" ${DEP_L[@]+"${DEP_L[@]}"} compara_models.sh)
+    echo "3. compara: $MODELS_L   job $J4"
+    exit 0
+fi
 
 for f in "$DIR_LM/valencia_net_dogv2_o5.binary" "$DIR_LM/valencia_net_dogv2_freq.json" "$SENTIT"; do
     [[ -s "$f" ]] || { echo "Falta $f (el sistema, per a comparar)" >&2; exit 1; }
