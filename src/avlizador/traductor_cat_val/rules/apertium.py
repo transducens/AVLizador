@@ -22,7 +22,7 @@ Dades: `AVLIZADOR_APERTIUM_DIR` (carpeta amb `cat.automorf.bin`,
 `cat.rlx.bin` i `cat.prob`), o `apertium/apertium-cat/` des del directori
 actual cap amunt o des del repositori (instal·lació editable). Si falten
 les dades o les eines, `disponible()` torna False i `pos_tagger` usa spaCy.
-`apertium-cat` és GPL-3: no va dins del paquet, es crida com a procés extern.
+`apertium-cat` és GPL 2.0: no va dins del paquet, es crida com a procés extern.
 
 Cada unitat d'Apertium es torna com una `Paraula` amb la mateixa interfície
 que un token d'spaCy (`text`, `idx`, `i`, `pos_`, `lemma_`, `morph.get()`),

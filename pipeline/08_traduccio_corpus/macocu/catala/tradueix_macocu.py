@@ -123,7 +123,7 @@ def registre(r: dict, valencia: str, punts: list | None = None) -> str:
         "canvis": canvis(r["text"], valencia),
         **gd_eixida(valencia),
         "punts": punts,
-        "revisar": any(p["decidit"] != "spacy" for p in punts),
+        "revisar": any(p["decidit"] != "etiqueta" for p in punts),
     }
     return json.dumps(eix, ensure_ascii=False)
 

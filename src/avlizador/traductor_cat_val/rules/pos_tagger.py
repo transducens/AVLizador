@@ -6,7 +6,9 @@ Des del 30/11/2026 l'etiquetatge (POS, morfologia, lema i `genere_de`) el
 fa Apertium (`apertium.py`) si està instal·lat; si no, o amb
 `AVLIZADOR_ETIQUETADOR=spacy`, spaCy com fins ara. spaCy continua fent el
 parser de dependències (`analitza(..., amb_parser=True)`, per a
-`concordanca_genere_sn.py`). Les mesures i els casos d'avall són d'spaCy.
+`concordanca_genere_sn.py` i `dependencia`) i els lemes dels models
+entrenats amb ell (`model_llengua/lemes.py`, `sentit.py`). Les mesures i els
+casos d'avall són d'spaCy.
 
 Per que fa falta (07/10/2026): `ConjugacionsDictRule` fa un lookup exacte
 forma_valenciana -> forma_catalana sobre `conjugacions_dialectals.json`.
@@ -330,7 +332,7 @@ def etiqueta(tokens: list[Token]) -> None:
 
 def dependencia(tokens: list[Token], i: int) -> str:
     """Relació de dependència d'spaCy (`dep_`) de la paraula del token `i`
-    (26/11/2026, vore `model_llengua.punts.decisio_spacy`). Executa el
+    (26/11/2026, vore `model_llengua.punts.decisio_etiqueta`). Executa el
     parser, que `etiqueta` no executa per a no perdre velocitat: només es
     crida per a les poques paraules ambigües que ho necessiten. "" si spaCy
     no hi és o no es troba la paraula.

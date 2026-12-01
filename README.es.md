@@ -11,7 +11,7 @@ Se instala como un paquete de Python, `avlizador`, con dos herramientas:
 
 | Herramienta | Qué hace | Importación |
 |---|---|---|
-| **Traductor catalán → valenciano** | Motor de reglas con los diccionarios del proyecto y spaCy, más un modelo de lenguaje de n-gramas (KenLM) y un clasificador de sentido que resuelven las palabras ambiguas ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Cuando un nombre cambia de género ("el préssec" → "la bresquilla"), hace concordar el determinante, los adjetivos y el atributo | `avlizador.traductor_cat_val` |
+| **Traductor catalán → valenciano** | Motor de reglas con los diccionarios del proyecto y el etiquetador de Apertium, más un modelo de lenguaje de n-gramas (KenLM) y un clasificador de sentido que resuelven las palabras ambiguas ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Cuando un nombre cambia de género ("el préssec" → "la bresquilla"), hace concordar el determinante, los adjetivos y el atributo | `avlizador.traductor_cat_val` |
 | **Grado Dialectal** (GD, GDV, GDC) | Índices de 0 a 1 que dicen si un texto es valenciano o catalán | `avlizador.grau_dialectal` |
 
 Funciona **solo con CPU**, sin GPU ni servicios externos: está pensado para
@@ -37,9 +37,41 @@ pip install ".[kenlm]"
 - Sin KenLM o sin sus ficheros funciona solo el motor de reglas: el
   traductor lo usa y avisa una vez de que falta el modelo
   (`AvisSenseModelLlengua`).
-- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo.
+- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo. Hace el
+  análisis sintáctico y los lemas de los modelos entrenados; el etiquetado
+  lo hace Apertium (ver [Etiquetador](#etiquetador-apertium)).
 - `[avaluacio]` añade `sacrebleu` para evaluar con los benchmarks; `[dev]`,
   `pytest`.
+
+### Etiquetador (Apertium)
+
+La categoría, el género, el tiempo verbal y el lema de cada palabra, que
+consultan las reglas, los da Apertium: el analizador morfológico de
+[`apertium-cat`](https://github.com/apertium/apertium-cat), su gramática de
+restricciones y su desambiguador estadístico. No van dentro del paquete
+(son programas en C++ y datos GPL 2.0): se instalan aparte y el paquete los
+llama como procesos externos. En Debian y Ubuntu, con el repositorio
+*nightly* de Apertium, desde la raíz del repositorio:
+
+```bash
+curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
+sudo apt-get install apertium-all-dev cg3
+git clone https://github.com/apertium/apertium-cat apertium/apertium-cat
+cd apertium/apertium-cat && git checkout e2df914 && ./autogen.sh && make
+```
+
+- Hacen falta `lt-proc`, `cg-proc` y `apertium-tagger` en el `PATH`, y los
+  ficheros compilados `cat.automorf.bin`, `cat.rlx.bin` y `cat.prob`. Se
+  buscan en `apertium/apertium-cat/` (desde la carpeta actual hacia arriba,
+  o la del repositorio en una instalación editable) o en la carpeta de la
+  variable `AVLIZADOR_APERTIUM_DIR`.
+- Probado con apertium 3.9.12, lttoolbox 3.8.3, cg3 1.7.0 y `apertium-cat`
+  en el commit `e2df914`.
+- Sin Apertium, el etiquetado lo hace spaCy y el traductor avisa una vez.
+  `AVLIZADOR_ETIQUETADOR=spacy` fuerza spaCy aunque Apertium esté. Las dos
+  opciones dan resultados casi iguales en los benchmarks; con Apertium la
+  traducción es más lenta (~15 ms por frase, frente a ~4 ms con spaCy) (ver
+  [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md)).
 
 ### Modelo de lenguaje
 

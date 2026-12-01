@@ -11,7 +11,7 @@ S'instal·la com un paquet de Python, `avlizador`, amb dues eines:
 
 | Eina | Què fa | Importació |
 |---|---|---|
-| **Traductor català → valencià** | Motor de regles amb els diccionaris del projecte i spaCy, més un model de llengua de n-grames (KenLM) i un classificador de sentit que resolen les paraules ambigües ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Quan un nom canvia de gènere ("el préssec" → "la bresquilla"), fa concordar el determinant, els adjectius i l'atribut | `avlizador.traductor_cat_val` |
+| **Traductor català → valencià** | Motor de regles amb els diccionaris del projecte i l'etiquetador d'Apertium, més un model de llengua de n-grames (KenLM) i un classificador de sentit que resolen les paraules ambigües ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Quan un nom canvia de gènere ("el préssec" → "la bresquilla"), fa concordar el determinant, els adjectius i l'atribut | `avlizador.traductor_cat_val` |
 | **Grau Dialectal** (GD, GDV, GDC) | Índexs de 0 a 1 que diuen si un text és valencià o català | `avlizador.grau_dialectal` |
 
 Funciona **només amb CPU**, sense GPU ni serveis externs: està pensat per
@@ -37,9 +37,42 @@ pip install ".[kenlm]"
 - Sense KenLM o sense els seus fitxers funciona només el motor de regles:
   el traductor l'usa i avisa una vegada que falta el model
   (`AvisSenseModelLlengua`).
-- El model català de spaCy (`ca_core_news_md`) s'instal·la sol.
+- El model català de spaCy (`ca_core_news_md`) s'instal·la sol. Fa
+  l'anàlisi sintàctica i els lemes dels models entrenats; l'etiquetatge el
+  fa Apertium (vegeu [Etiquetador](#etiquetador-apertium)).
 - `[avaluacio]` afig `sacrebleu` per a avaluar amb els benchmarks; `[dev]`,
   `pytest`.
+
+### Etiquetador (Apertium)
+
+La categoria, el gènere, el temps verbal i el lema de cada paraula, que
+consulten les regles, els dona Apertium: l'analitzador morfològic
+d'[`apertium-cat`](https://github.com/apertium/apertium-cat), la seua
+gramàtica de restriccions i el seu desambiguador estadístic. No van dins
+del paquet (són programes en C++ i dades GPL 2.0): s'instal·len a banda i
+el paquet els crida com a processos externs. En Debian i Ubuntu, amb el
+repositori *nightly* d'Apertium, des de l'arrel del repositori:
+
+```bash
+curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
+sudo apt-get install apertium-all-dev cg3
+git clone https://github.com/apertium/apertium-cat apertium/apertium-cat
+cd apertium/apertium-cat && git checkout e2df914 && ./autogen.sh && make
+```
+
+- Cal `lt-proc`, `cg-proc` i `apertium-tagger` en el `PATH`, i els fitxers
+  compilats `cat.automorf.bin`, `cat.rlx.bin` i `cat.prob`. Es busquen en
+  `apertium/apertium-cat/` (des de la carpeta actual cap amunt, o la del
+  repositori en una instal·lació editable) o en la carpeta de la variable
+  `AVLIZADOR_APERTIUM_DIR`.
+- Provat amb apertium 3.9.12, lttoolbox 3.8.3, cg3 1.7.0 i `apertium-cat`
+  en el commit `e2df914`.
+- Sense Apertium, l'etiquetatge el fa spaCy i el traductor avisa una
+  vegada. `AVLIZADOR_ETIQUETADOR=spacy` força spaCy encara que Apertium hi
+  siga. Les dos opcions donen resultats quasi iguals en els benchmarks;
+  amb Apertium la traducció és més lenta (~15 ms per frase, davant de ~4 ms
+  amb spaCy)
+  (vegeu [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md)).
 
 ### Model de llengua
 

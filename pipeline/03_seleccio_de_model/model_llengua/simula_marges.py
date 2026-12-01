@@ -41,7 +41,7 @@ def llig_criteri(text):
 
 
 def decidix(f, marge, defecte, lam_col, lam_hom):
-    if f["decidit"] == "spacy" or not f.get("brut"):
+    if f["decidit"] in ("etiqueta", "spacy") or not f.get("brut"):
         return f["tria"]
     lam = lam_col if f["tipus"] == "colisio" else lam_hom
     valors = {c: d["lp"] - lam * d["prior"] for c, d in f["brut"].items()}

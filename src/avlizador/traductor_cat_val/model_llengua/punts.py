@@ -116,25 +116,26 @@ class Punt:
     puntuacions: dict = field(default_factory=dict)  # candidat -> dades del model
     frases: dict = field(default_factory=dict)  # candidat -> frase valenciana completa (sense model)
     tria: str | None = None
-    pos: str = ""          # etiqueta d'spaCy de la paraula dins de la frase
+    pos: str = ""          # etiqueta POS de l'etiquetador (Apertium) de la paraula dins de la frase
     categoria: str | None = None   # categoria de la lectura dialectal (la de l'entrada)
     lectures: list = field(default_factory=list)  # categories de cada lectura (`lemas`)
-    decidit: str = ""      # "spacy", "model" o "motor": qui ha fet la tria
-    genere: str = ""       # Gender d'spaCy de la paraula ("Masc", "Fem" o "")
-    genere_det: str = ""   # Gender d'spaCy del determinant just d'abans (si n'hi ha)
+    decidit: str = ""      # "etiqueta", "model" o "motor": qui ha fet la tria
+    genere: str = ""       # Gender de l'etiquetador de la paraula ("Masc", "Fem" o "")
+    genere_det: str = ""   # Gender de l'etiquetador del determinant just d'abans (si n'hi ha)
     sentit: str | None = None  # candidat que tria un classificador de sentit (col·lisions; 11/11/2026)
     pronom_abans: bool = False  # la paraula d'abans és un pronom personal (13/11/2026)
     det_indefinit_fem_sg: bool = False  # just abans, "una" (DET indefinit, femení, singular; 13/11/2026)
     det_fem_sg: bool = False  # just abans, qualsevol DET femení singular ("la", "una"; 19/11/2026)
-    verb_form: str = ""    # VerbForm d'spaCy ("Part": el participi fa d'adjectiu; 19/11/2026)
+    verb_form: str = ""    # VerbForm de l'etiquetador ("Part": el participi fa d'adjectiu; 19/11/2026)
     generes_nom: frozenset = frozenset()  # gèneres de les lectures de nom de la forma catalana (19/11/2026)
     majuscula_mig: bool = False  # en majúscula i no a l'inici de frase: possible nom propi (24/11/2026)
-    dep: str = ""          # dependència d'spaCy, només si dona ADJ i la lectura dialectal és nom (26/11/2026)
+    # dependència del parser d'spaCy, només si l'etiqueta és ADJ i la lectura dialectal és nom (26/11/2026)
+    dep: str = ""
 
 
 _CATEGORIA_PER_POS = {pos: cat for cat, poss in _POS_PER_CATEGORIA.items() for pos in poss}
-# Relacions de dependència en què un "adjectiu" d'spaCy fa de nom (26/11/2026,
-# vore `decisio_spacy`): complement d'un nom ("un sac de nous") i aposició o
+# Relacions de dependència en què un "adjectiu" (etiqueta ADJ) fa de nom (26/11/2026,
+# vore `decisio_etiqueta`): complement d'un nom ("un sac de nous") i aposició o
 # enumeració ("gandules i para-sols"). NO subjecte ni objecte: en text real el
 # parser posa `obj` a adjectius de veritat ("construir aquest edifici nou",
 # "en crea de nous") i el model els canviava per "anou(s)" (4 greus en 2.643
@@ -142,13 +143,14 @@ _CATEGORIA_PER_POS = {pos: cat for cat, poss in _POS_PER_CATEGORIA.items() for p
 _DEP_NOMINALS = frozenset({"nmod", "appos"})
 
 
-def decisio_spacy(punt: Punt) -> str | None:
-    """Primera capa per als homògrafs irresolubles. Si spaCy dona a la
-    paraula una categoria distinta de la de la lectura dialectal (la de
-    l'entrada), eixa lectura és impossible i es deixa la paraula catalana:
+def decisio_etiqueta(punt: Punt) -> str | None:
+    """Primera capa per als homògrafs irresolubles. Si l'etiquetador
+    (Apertium; fins al 30/11/2026, spaCy) dona a la paraula una categoria
+    distinta de la de la lectura dialectal (la de l'entrada), eixa lectura
+    és impossible i es deixa la paraula catalana:
     "molt gandula" (ADJ; "hamaca" és nom), "un nou procés" (ADJ), "a les nou"
     (NUM), "la regió manca de..." (VERB, encara que el verb no estiga als
-    `lemas`). Si spaCy dona la categoria dialectal (NOUN), pot ser qualsevol
+    `lemas`). Si dona la categoria dialectal (NOUN), pot ser qualsevol
     de les dos lectures (un adjectiu també fa de nom: "el nou", "una
     gandula"): no decidix (`None`) i passa al model de llengua. Sense
     etiqueta coneguda, tampoc.
@@ -167,23 +169,23 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> p = Punt(0, "gandula", "", "irresoluble", ["hamaca", "gandula"], "hamaca",
     ...          categoria="n", lectures=[{"adj", "n"}, {"n"}])
-    >>> p.pos = "ADJ"; decisio_spacy(p)
+    >>> p.pos = "ADJ"; decisio_etiqueta(p)
     'gandula'
-    >>> p.pos = "NOUN"; decisio_spacy(p) is None
+    >>> p.pos = "NOUN"; decisio_etiqueta(p) is None
     True
-    >>> p.pos = "VERB"; decisio_spacy(p)
+    >>> p.pos = "VERB"; decisio_etiqueta(p)
     'gandula'
-    >>> p.pos = "PUNCT"; decisio_spacy(p) is None
+    >>> p.pos = "PUNCT"; decisio_etiqueta(p) is None
     True
 
     Determinant: adjectiu masculí darrere de determinant femení -> al model;
     amb el mateix gènere, o amb NUM, spaCy decidix igual que abans:
 
-    >>> p.pos, p.genere, p.genere_det = "ADJ", "Masc", "Fem"; decisio_spacy(p) is None
+    >>> p.pos, p.genere, p.genere_det = "ADJ", "Masc", "Fem"; decisio_etiqueta(p) is None
     True
-    >>> p.genere_det = "Masc"; decisio_spacy(p)
+    >>> p.genere_det = "Masc"; decisio_etiqueta(p)
     'gandula'
-    >>> p.pos, p.genere_det = "NUM", "Fem"; decisio_spacy(p)
+    >>> p.pos, p.genere_det = "NUM", "Fem"; decisio_etiqueta(p)
     'gandula'
 
     Pronom personal just abans (13/11/2026): darrere de "tu", "jo", "ens",
@@ -194,9 +196,9 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> q = Punt(0, "manques", "", "irresoluble", ["faltes", "manques"], "faltes",
     ...          pos="NOUN", categoria="n", pronom_abans=True)
-    >>> decisio_spacy(q)
+    >>> decisio_etiqueta(q)
     'manques'
-    >>> q.pronom_abans = False; decisio_spacy(q) is None
+    >>> q.pronom_abans = False; decisio_etiqueta(q) is None
     True
 
     Numeral darrere de "una" (13/11/2026): spaCy dona "nou" com a NUM quasi
@@ -206,9 +208,9 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> n = Punt(0, "nou", "", "irresoluble", ["anou", "nou"], "anou", pos="NUM", categoria="n",
     ...          det_indefinit_fem_sg=True)
-    >>> decisio_spacy(n) is None
+    >>> decisio_etiqueta(n) is None
     True
-    >>> n.det_indefinit_fem_sg = False; decisio_spacy(n)
+    >>> n.det_indefinit_fem_sg = False; decisio_etiqueta(n)
     'nou'
 
     Gènere del nom (19/11/2026, errors d'AINA): si el determinant d'abans
@@ -223,11 +225,11 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> n = Punt(0, "nou", "", "irresoluble", ["anou", "nou"], "anou", pos="NOUN", categoria="n",
     ...          genere_det="Masc", generes_nom=frozenset({"f"}))
-    >>> decisio_spacy(n)
+    >>> decisio_etiqueta(n)
     'nou'
-    >>> n.genere_det = "Fem"; decisio_spacy(n) is None
+    >>> n.genere_det = "Fem"; decisio_etiqueta(n) is None
     True
-    >>> n.genere_det, n.genere = "", "Masc"; decisio_spacy(n) is None
+    >>> n.genere_det, n.genere = "", "Masc"; decisio_etiqueta(n) is None
     True
 
     Els resolubles ("deu", "reeixida") també passen per ací des del
@@ -239,13 +241,13 @@ def decisio_spacy(punt: Punt) -> str | None:
     ser reeixides"):
 
     >>> d = Punt(0, "deu", "", "resoluble", ["brollador", "deu"], "deu", pos="NUM", categoria="n")
-    >>> decisio_spacy(d)
+    >>> decisio_etiqueta(d)
     'deu'
-    >>> d.det_fem_sg = True; decisio_spacy(d) is None
+    >>> d.det_fem_sg = True; decisio_etiqueta(d) is None
     True
     >>> r = Punt(0, "reeixides", "", "resoluble", ["exitoses", "reeixides"], "reeixides",
     ...          pos="VERB", verb_form="Part", categoria="adj")
-    >>> decisio_spacy(r) is None
+    >>> decisio_etiqueta(r) is None
     True
 
     Majúscula a mitja frase (24/11/2026): és quasi sempre un nom propi ("La
@@ -256,7 +258,7 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> g = Punt(0, "Gandula", "", "irresoluble", ["hamaca", "gandula"], "hamaca",
     ...          pos="PROPN", categoria="n", majuscula_mig=True)
-    >>> decisio_spacy(g)
+    >>> decisio_etiqueta(g)
     'gandula'
 
     Adjectiu en lloc de nom (26/11/2026): spaCy dona ADJ a "nous" o "manques"
@@ -270,9 +272,9 @@ def decisio_spacy(punt: Punt) -> str | None:
 
     >>> n = Punt(0, "nous", "", "irresoluble", ["anous", "nous"], "anous", pos="ADJ", categoria="n",
     ...          dep="nmod")
-    >>> decisio_spacy(n) is None
+    >>> decisio_etiqueta(n) is None
     True
-    >>> n.dep = "amod"; decisio_spacy(n)
+    >>> n.dep = "amod"; decisio_etiqueta(n)
     'nous'
     """
     catala = next(c for c in punt.candidats if c.lower() == punt.paraula.lower())
@@ -348,7 +350,7 @@ def detecta(tokens: list[Token], punts: dict[str, dict], tipus=TIPUS_PER_DEFECTE
         det_una = det_fem_sg and abans.pron_type == "Ind"
         majuscula_mig = (paraula[:1].isupper() and not paraula.isupper()
                          and not _inici_de_frase(tokens, i))  # "La Gandula", "Deu dirà" (24/11/2026)
-        # el parser, només quan pot canviar la decisió (26/11/2026, vore `decisio_spacy`)
+        # el parser, només quan pot canviar la decisió (26/11/2026, vore `decisio_etiqueta`)
         dep = dependencia(tokens, i) if tok.pos == "ADJ" and info["categoria"] == "n" else ""
         trobats.append(Punt(i, paraula, prefix, info["tipus"], list(info["candidats"]), motor,
                             pos=tok.pos, categoria=info["categoria"], lectures=info["lectures"],
@@ -555,5 +557,5 @@ def frases_candidates(base: list[Token], punt: Punt, concordanca: str = "motor")
     return {c: [aplica_candidat(base, punt, c)] for c in punt.candidats}
 
 
-__all__ = ["TIPUS", "TIPUS_PER_DEFECTE", "Punt", "carrega_punts", "decisio_spacy", "detecta", "base_neutra",
+__all__ = ["TIPUS", "TIPUS_PER_DEFECTE", "Punt", "carrega_punts", "decisio_etiqueta", "detecta", "base_neutra",
            "aplica_candidat", "variants_concordanca", "frases_candidates", "detokenize"]

@@ -37,7 +37,7 @@ from pathlib import Path
 
 from avlizador.avaluacio.avalua import BENCHMARKS, troba_dir_benchmarks
 from avlizador.traductor_cat_val.model_llengua import CONCORDANCA_PER_DEFECTE, Criteri, puntua_punts
-from avlizador.traductor_cat_val.model_llengua.punts import carrega_punts, decisio_spacy, detecta
+from avlizador.traductor_cat_val.model_llengua.punts import carrega_punts, decisio_etiqueta, detecta
 from avlizador.traductor_cat_val.rules import separa_prefix_elidit
 from avlizador.traductor_cat_val.rules.cat_val.engine import RuleEngineInvers
 
@@ -152,7 +152,7 @@ def ordre_puntua(args) -> int:
                 files.append({
                     "bench": bench, "id": x["id"], "paraula": p.paraula, "tipus": p.tipus,
                     "candidats": p.candidats, "motor": p.motor, "pos": p.pos,
-                    "spacy": decisio_spacy(p) if p.tipus == "irresoluble" else None,
+                    "etiqueta": decisio_etiqueta(p) if p.tipus == "irresoluble" else None,
                     "esperat": en_ref[0] if len(en_ref) == 1 else None,
                     "punts": {c: {"lp": d["lp"], "prior": d["prior"], "n": d["n"]} for c, d in p.puntuacions.items()},
                 })
@@ -179,8 +179,8 @@ def contrast(freq: dict, paraula: str) -> float:
 
 def tria(p: dict, lam: float, mu: float, marge: float, freq: dict | None) -> str | None:
     """La mateixa decisió que `model_llengua.tria`, amb el terme de freqüència."""
-    if p["spacy"] is not None:
-        return p["spacy"]
+    if p["etiqueta"] is not None:
+        return p["etiqueta"]
     if not p["punts"]:
         return p["motor"]
     sc = {c: d["lp"] - lam * d["prior"] + (mu * contrast(freq, c) if mu and freq else 0.0)

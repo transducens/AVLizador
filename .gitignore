@@ -89,7 +89,7 @@ docker/*.whl
 
 # Pla de migració a Apertium: document local de treball, no es versiona (24/11/2026)
 documentacio/hoja_de_ruta_apertium.md
-# Apertium: dades i eines de tercers (GPL-3), es clonen i compilen en local; vore documentacio/hoja_de_ruta_apertium.md (24/11/2026)
+# Apertium: dades i eines de tercers (GPL 2.0), es clonen i compilen en local; vore documentacio/hoja_de_ruta_apertium.md (24/11/2026)
 apertium/
 
 # Experiment de biaix de les mètriques: AINA ca-en amb OPUS-MT (dades de tercers, fora de git)
