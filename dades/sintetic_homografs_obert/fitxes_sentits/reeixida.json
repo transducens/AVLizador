@@ -1,0 +1,83 @@
+{
+  "grup": "reeixida",
+  "tipus": "resoluble",
+  "entrades_lexic": [
+    "E0141",
+    "E0142"
+  ],
+  "formes_cat": {
+    "reeixida": "sg",
+    "reeixides": "pl"
+  },
+  "nota": "Ací es tradueix l'adjectiu (la categoria de l'entrada és 'adj') i es queda el nom. Error greu conegut: 'La reeixida del projecte' -> 'La exitosa'. DNV: 'reeixida' f. 'acció o efecte de reeixir'; 'reeixit -ida' adj. 'que ha eixit bé'. L'adjectiu també és normatiu en valencià: traduir-lo per 'exitosa' és decisió del projecte.",
+  "sentits": [
+    {
+      "id": "reeixida.adj",
+      "tradueix": true,
+      "categoria": "adj",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {
+        "reeixida": "exitosa",
+        "reeixides": "exitoses"
+      },
+      "glossa_ca": "Femení de 'reeixit' (participi de 'reeixir' fet adjectiu): que ha tingut èxit, que ha sortit bé.",
+      "glossa_es": "exitosa",
+      "glossa_en": "successful (feminine)",
+      "contextos": [
+        "una campanya molt reeixida",
+        "una adaptació reeixida",
+        "les jornades van ser reeixides"
+      ],
+      "concordanca": "No canvia de gènere.",
+      "exemples": [
+        {
+          "ca": "La traducció al català de la novel·la ha estat força reeixida.",
+          "va": "La traducció al català de la novel·la ha estat força exitosa."
+        },
+        {
+          "ca": "Les últimes edicions del festival van ser molt reeixides.",
+          "va": "Les últimes edicions del festival van ser molt exitoses."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.5,
+      "instruccio": "Use it as an ADJECTIVE that qualifies a noun: after the noun ('una campanya reeixida') or after 'ser', 'resultar', 'molt', 'força' ('va ser molt reeixida'). Never 'una reeixida' or 'la reeixida' alone: that is the noun."
+    },
+    {
+      "id": "reeixida.nom",
+      "tradueix": false,
+      "categoria": "n",
+      "genere_cat": "f",
+      "formes": {
+        "reeixida": "reeixida",
+        "reeixides": "reeixides"
+      },
+      "glossa_ca": "Acció i efecte de reeixir; èxit.",
+      "glossa_es": "éxito",
+      "glossa_en": "success (noun)",
+      "contextos": [
+        "la reeixida del projecte",
+        "les reeixides de l'equip",
+        "una reeixida inesperada"
+      ],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {
+          "ca": "La reeixida de l'exposició va sorprendre els organitzadors.",
+          "va": "La reeixida de l'exposició va sorprendre els organitzadors."
+        },
+        {
+          "ca": "Recorda amb orgull les reeixides de la seva carrera.",
+          "va": "Recorda amb orgull les reeixides de la seua carrera."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "poc comuna",
+      "pes": 0.5,
+      "instruccio": "Use it as a NOUN meaning 'success' (like 'èxit'), with a determiner: 'la reeixida del projecte', 'una reeixida inesperada', 'les seves reeixides'.",
+      "verificar": false
+    }
+  ]
+}

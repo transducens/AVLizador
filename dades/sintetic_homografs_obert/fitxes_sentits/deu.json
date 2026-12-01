@@ -1,0 +1,78 @@
+{
+  "grup": "deu",
+  "tipus": "resoluble",
+  "entrades_lexic": ["E0528", "E0529"],
+  "formes_cat": {"deu": "sg", "deus": "pl"},
+  "nota": "Els 'lemas' del lèxic només recullen el nom i el numeral; el verb 'deure' és la lectura més freqüent en text real ('deu ser', 'deus'). El corpus anterior només tenia el brollador.",
+  "sentits": [
+    {
+      "id": "deu.brollador",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "m",
+      "formes": {"deu": "brollador", "deus": "brolladors"},
+      "glossa_ca": "Lloc on l'aigua surt de manera natural de sota terra; font natural.",
+      "glossa_es": "manantial",
+      "glossa_en": "spring (natural water source)",
+      "contextos": ["una deu d'aigua", "la deu del riu", "les deus termals", "beure de la deu"],
+      "concordanca": "CANVI DE GÈNERE (f -> m): 'la deu' -> 'el brollador', 'una deu freda' -> 'un brollador fred', 'aquesta deu' -> 'este brollador', 'les deus' -> 'els brolladors'. Els adjectius que van amb 'aigua' no canvien ('una deu d'aigua freda' -> 'un brollador d'aigua freda').",
+      "exemples": [
+        {"ca": "Els pastors abeuraven el ramat en una deu que no s'eixugava mai.", "va": "Els pastors abeuraven el ramat en un brollador que no s'eixugava mai."},
+        {"ca": "Les deus del riu neixen sota unes roques calcàries.", "va": "Els brolladors del riu naixen sota unes roques calcàries."}
+      ],
+      "evitar": ["sentit figurat ('una deu d'idees'): el DNV no dona a 'brollador' cap sentit figurat"],
+      "notes": "DNV (brollador): m., 1 'lloc on l'aigua brolla de la terra', 2 sortidor de jardí. Les definicions de 'deu' en el DNV no s'han pogut llegir.",
+      "frequencia": "poc comuna",
+      "pes": 0.4
+    },
+    {
+      "id": "deu.numeral",
+      "tradueix": false,
+      "categoria": "num",
+      "formes": {"deu": "deu"},
+      "glossa_ca": "Nombre cardinal 10.",
+      "glossa_es": "diez",
+      "glossa_en": "ten",
+      "contextos": ["deu persones, deu minuts", "a les deu", "un deu (nota)"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "L'autobús surt cada deu minuts des de la plaça major.", "va": "L'autobús ix cada deu minuts des de la plaça major."}
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.2
+    },
+    {
+      "id": "deu.verb",
+      "tradueix": false,
+      "categoria": "v",
+      "formes": {"deu": "deu", "deus": "deus"},
+      "glossa_ca": "Formes del verb 'deure' (ell deu, tu deus): tenir un deute, tenir l'obligació de fer una cosa o, en 'deure + infinitiu', expressar probabilitat.",
+      "glossa_es": "debe / debes",
+      "glossa_en": "owes / must / must be (probability)",
+      "contextos": ["deu ser tard", "deu haver acabat", "em deu diners", "tu deus saber-ho"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "La reunió deu haver acabat, perquè ja no se sent ningú.", "va": "La reunió deu haver acabat, perquè ja no se sent ningú."},
+        {"ca": "Encara li deus els diners del sopar?", "va": "Encara li deus els diners del sopar?"}
+      ],
+      "evitar": [],
+      "frequencia": "molt comuna",
+      "pes": 0.4
+    },
+    {
+      "id": "deu.deu_divinitat",
+      "tradueix": false,
+      "generar": false,
+      "categoria": "n",
+      "formes": {"deu": "deu", "deus": "deus"},
+      "glossa_ca": "'Déu' / 'déus' (divinitat). S'escriu amb accent i no és la mateixa paraula, però apareix sense accent en majúscules ('DEU') o per errada.",
+      "glossa_es": "Dios / dioses",
+      "glossa_en": "God / gods",
+      "notes": "No es genera: només s'apunta perquè ho tinga present qui revise.",
+      "frequencia": "rara (sense accent)",
+      "pes": 0
+    }
+  ]
+}

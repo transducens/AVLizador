@@ -1,0 +1,66 @@
+{
+  "grup": "rentadora",
+  "tipus": "irresoluble",
+  "entrades_lexic": ["E0386", "E0388"],
+  "formes_cat": {"rentadora": "sg", "rentadores": "pl"},
+  "nota": "El sentit de persona (bugadera) és rar: ja vas proposar traure'l del corpus sintètic. DNV (01/12/2026): 'rentador' NO hi és; 'rentadora' f. remet a 'llavadora'; 'llavador -a' adj. i m. i f. 'que llava'. És a dir, segons el DNV l'adjectiu i la persona també serien 'llavadora' en valencià, i cap lectura es quedaria igual. PER DECIDIR: si és així, els dos sentits 'es queda' sobren (o passen a 'tradueix').",
+  "sentits": [
+    {
+      "id": "rentadora.maquina",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {"rentadora": "llavadora", "rentadores": "llavadores"},
+      "glossa_ca": "Màquina elèctrica per a rentar la roba.",
+      "glossa_es": "lavadora",
+      "glossa_en": "washing machine",
+      "contextos": ["posar la rentadora", "la rentadora s'ha espatllat", "rentadores i assecadores", "programa de la rentadora"],
+      "concordanca": "No canvia de gènere.",
+      "exemples": [
+        {"ca": "Posa la rentadora abans de sortir de casa.", "va": "Posa la llavadora abans d'eixir de casa."},
+        {"ca": "El tècnic va dir que les rentadores antigues gasten molta aigua.", "va": "El tècnic va dir que les llavadores antigues gasten molta aigua."}
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.6
+    },
+    {
+      "id": "rentadora.adj",
+      "tradueix": false,
+      "categoria": "adj",
+      "genere_cat": "f",
+      "formes": {"rentadora": "rentadora", "rentadores": "rentadores"},
+      "glossa_ca": "Femení de 'rentador': que renta o serveix per a rentar.",
+      "glossa_es": "lavadora (adjetivo: que lava)",
+      "glossa_en": "washing, cleansing (adjective)",
+      "contextos": ["una solució rentadora", "una planta rentadora de minerals"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "Han aplicat una solució rentadora a les peces del motor.", "va": "Han aplicat una solució rentadora a les peces del motor."}
+      ],
+      "evitar": [],
+      "frequencia": "rara",
+      "pes": 0.25
+    },
+    {
+      "id": "rentadora.persona",
+      "tradueix": false,
+      "categoria": "n",
+      "genere_cat": "f",
+      "formes": {"rentadora": "rentadora", "rentadores": "rentadores"},
+      "glossa_ca": "Dona que té per ofici rentar la roba; bugadera.",
+      "glossa_es": "lavandera",
+      "glossa_en": "washerwoman",
+      "contextos": ["les rentadores del riu", "els safareigs i les rentadores"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "Les rentadores baixaven al riu amb les cistelles de roba.", "va": "Les rentadores baixaven al riu amb les cistelles de roba."}
+      ],
+      "evitar": [],
+      "notes": "REVISAR: en valencià normatiu potser també seria 'llavadora' (persona que llava); si és així, no és un 'es queda'.",
+      "frequencia": "rara",
+      "pes": 0.15
+    }
+  ]
+}

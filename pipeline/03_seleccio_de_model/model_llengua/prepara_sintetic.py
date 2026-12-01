@@ -6,7 +6,9 @@ panolla, gandula "vaga", anou, bragues/calces, llavadora, reeixida "èxit",
 manca verb/adjectiu, brollador, colp) milloren el KenLM. NO és el sistema.
 
 Entrada: `dades/sintetic_homografs/*.jsonl` (camp `valencia`; vore
-`INSTRUCCIONS_GENERACIO.md` en la mateixa carpeta). Eixida: una frase per
+`INSTRUCCIONS_GENERACIO.md` en la mateixa carpeta) o, amb `--directori` (una o
+més carpetes, 01/12/2026), qualsevol altra: el v2 és
+`dades/sintetic_homografs_obert/corpus/`. Eixida: una frase per
 línia, normalitzada amb la MATEIXA funció que el text d'entrenament i la
 puntuació (`model_llengua.kenlm.normalitza`), repetida `--repeticions`
 vegades (la poda de KenLM lleva els n-grames d'ordre >= 2 que només hi són
@@ -35,10 +37,10 @@ ARREL = Path(__file__).resolve().parents[3]
 DIR = ARREL / "dades" / "sintetic_homografs"
 
 
-def frases(directori: Path) -> list[str]:
+def frases(directoris: list[Path]) -> list[str]:
     """Les frases valencianes normalitzades de tots els `*.jsonl`, sense repetides."""
     vistes: dict[str, None] = {}
-    for f in sorted(directori.glob("*.jsonl")):
+    for f in (f for d in directoris for f in sorted(d.glob("*.jsonl"))):
         for linia in f.read_text(encoding="utf-8").splitlines():
             if linia.strip():
                 vistes.setdefault(normalitza(json.loads(linia)["valencia"]), None)
@@ -47,7 +49,7 @@ def frases(directori: Path) -> list[str]:
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("--directori", type=Path, default=DIR)
+    p.add_argument("--directori", type=Path, nargs="+", default=[DIR])
     p.add_argument("--repeticions", type=int, default=1)
     p.add_argument("--eixida", type=Path, default=DIR / "sintetic_net.txt")
     args = p.parse_args(argv)

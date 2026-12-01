@@ -1,0 +1,48 @@
+{
+  "grup": "panotxa",
+  "tipus": "irresoluble",
+  "entrades_lexic": ["E0605", "E0606"],
+  "formes_cat": {"panotxa": "sg", "panotxes": "pl"},
+  "nota": "El sentit murcià és rar: ja vas proposar traure'l del corpus sintètic.",
+  "sentits": [
+    {
+      "id": "panotxa.panolla",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {"panotxa": "panolla", "panotxes": "panolles"},
+      "glossa_ca": "Espiga del blat de moro, amb els grans arrenglerats al voltant d'un eix.",
+      "glossa_es": "mazorca",
+      "glossa_en": "corn cob, ear of maize",
+      "contextos": ["una panotxa de blat de moro", "torrar panotxes", "desgranar la panotxa", "els grans de la panotxa"],
+      "concordanca": "No canvia de gènere. El motor ja tradueix 'blat de moro' -> 'dacsa' en la mateixa frase.",
+      "exemples": [
+        {"ca": "Van torrar unes panotxes de blat de moro a la brasa.", "va": "Van torrar unes panolles de dacsa a la brasa."},
+        {"ca": "Les gallines picaven els grans de la panotxa.", "va": "Les gallines picaven els grans de la panolla."}
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.7
+    },
+    {
+      "id": "panotxa.murciana",
+      "tradueix": false,
+      "categoria": "adj, n",
+      "genere_cat": "f",
+      "formes": {"panotxa": "panotxa", "panotxes": "panotxes"},
+      "glossa_ca": "Femení de 'panotxo' (adjectiu i nom): de l'horta de Múrcia, o dona que hi viu.",
+      "glossa_es": "panocha (de la huerta murciana)",
+      "glossa_en": "from the Murcian huerta (feminine)",
+      "contextos": ["l'horta panotxa", "una dona panotxa"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "En aquell poble de l'horta murciana, la gent gran encara es considera panotxa.", "va": "En aquell poble de l'horta murciana, la gent gran encara es considera panotxa."}
+      ],
+      "evitar": [],
+      "notes": "DNV (panotxo -a): parla de l'horta de Múrcia i Oriola (m.); adj. d'esta parla; m. i f. habitant de l'horta de Múrcia; adj. de l'horta de Múrcia. DNV (panotxa): f. 'panolla' (també és normativa en valencià).",
+      "frequencia": "rara",
+      "pes": 0.3
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "grup": "nou",
+  "tipus": "irresoluble",
+  "entrades_lexic": [
+    "E0722",
+    "E0723"
+  ],
+  "formes_cat": {
+    "nou": "sg",
+    "nous": "pl"
+  },
+  "nota": "El corpus anterior només tenia el fruit. 'nous' no pot ser numeral.",
+  "sentits": [
+    {
+      "id": "nou.fruit",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {
+        "nou": "anou",
+        "nous": "anous"
+      },
+      "glossa_ca": "Fruit del noguer, de closca dura i llavor comestible.",
+      "glossa_es": "nuez",
+      "glossa_en": "walnut",
+      "contextos": [
+        "collir, trencar, pelar nous",
+        "pastís o amanida amb nous",
+        "una nou, la nou, les nous",
+        "nous del noguer",
+        "nou moscada -> anou moscada (DNV, sentit 13)",
+        "nou del coll -> anou del coll (DNV, sentit 12)"
+      ],
+      "concordanca": "Mateix gènere, però l'article s'apostrofa: 'la nou' -> 'l'anou', 'aquesta nou' -> 'esta anou', 'de nous' -> 'd'anous'; 'una nou' -> 'una anou'.",
+      "exemples": [
+        {
+          "ca": "Hem collit un cistell de nous al mas.",
+          "va": "Hem collit un cistell d'anous al mas."
+        },
+        {
+          "ca": "Trenca la nou amb el martell.",
+          "va": "Trenca l'anou amb el martell."
+        }
+      ],
+      "evitar": [],
+      "notes": "DNV (anou): femení; 'anou moscada' i 'anou del coll' hi són; 'nou moscada' i 'nou del coll', no. El DNV no dona a 'nou' el sentit de fruit.",
+      "frequencia": "comuna",
+      "pes": 0.4,
+      "instruccio": "The fruit is feminine: 'la nou', 'una nou', 'aquesta nou', 'les nous'."
+    },
+    {
+      "id": "nou.adj",
+      "tradueix": false,
+      "categoria": "adj",
+      "genere_cat": "m",
+      "formes": {
+        "nou": "nou",
+        "nous": "nous"
+      },
+      "glossa_ca": "Que fa poc que existeix, que s'ha fet o adquirit, o que no s'ha fet servir; també, en 'de nou', una altra vegada.",
+      "glossa_es": "nuevo",
+      "glossa_en": "new",
+      "contextos": [
+        "un cotxe nou, uns veïns nous",
+        "el nou director",
+        "de nou (una altra vegada)",
+        "què hi ha de nou?"
+      ],
+      "concordanca": "No canvia. Les formes femenines 'nova/noves' no són ambigües.",
+      "exemples": [
+        {
+          "ca": "Ens hem comprat un sofà nou per al menjador.",
+          "va": "Ens hem comprat un sofà nou per al menjador."
+        },
+        {
+          "ca": "Els uniformes nous de l'equip arribaran la setmana que ve.",
+          "va": "Els uniformes nous de l'equip arribaran la setmana que ve."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "molt comuna",
+      "pes": 0.4
+    },
+    {
+      "id": "nou.numeral",
+      "tradueix": false,
+      "categoria": "num",
+      "formes": {
+        "nou": "nou"
+      },
+      "glossa_ca": "Nombre cardinal 9.",
+      "glossa_es": "nueve",
+      "glossa_en": "nine",
+      "contextos": [
+        "nou anys, nou persones",
+        "a les nou",
+        "el número nou"
+      ],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {
+          "ca": "Fa nou anys que viuen en aquest poble.",
+          "va": "Fa nou anys que viuen en este poble."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.2
+    }
+  ]
+}
