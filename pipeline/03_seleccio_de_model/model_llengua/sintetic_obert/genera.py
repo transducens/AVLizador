@@ -421,6 +421,7 @@ def cmd_verifica(args) -> None:
 
 def cmd_valencia(args) -> None:
     from avlizador.traductor_cat_val.model_llengua import _motor
+    from avlizador.traductor_cat_val.rules import separa_prefix_elidit
     from avlizador.traductor_cat_val.model_llengua.punts import (TIPUS, aplica_candidat, base_neutra, detecta,
                                                                detokenize)
 
@@ -430,6 +431,7 @@ def cmd_valencia(args) -> None:
     for grup in args.grups or list(fitxes):
         fitxa = fitxes[grup]
         sentits = {s["id"]: s for s in fitxa["sentits"]}
+        adj_tradueix = any(s["categoria"] == "adj" and s["tradueix"] for s in fitxa["sentits"])
         files, motius = [], Counter()
         comptador = Counter()
         for fila in llig_jsonl(args.dades / "verificades" / f"{grup}.jsonl"):
@@ -451,9 +453,17 @@ def cmd_valencia(args) -> None:
             abans = next((t for t in reversed(tokens[:punt.index]) if not t.surface.isspace()), None)
             despres = next((t for t in tokens[punt.index + 1:] if not t.surface.isspace()), None)
             det_abans = bool(punt.prefix) or (abans is not None and abans.pos == "DET")
-            anteposat = despres is not None and despres.pos in ("NOUN", "PROPN")  # "el nou director"
+            # "el nou director"; però no "cop d'estat" ("d'estat" és un sol token NOUN)
+            anteposat = (despres is not None and despres.pos in ("NOUN", "PROPN")
+                         and separa_prefix_elidit(despres.surface) is None)
             if sentit["categoria"] == "adj" and det_abans and not anteposat:
                 motius["adjectiu darrere de determinant"] += 1
+                continue
+            # "la reeixida presentació" és l'adjectiu, que es tradueix. Només als grups amb un
+            # adjectiu que es tradueix (reeixida): spaCy dona NOUN a molts adjectius posposats
+            # ("deu subterrània", "nous picades") i es perdrien frases bones.
+            if sentit["categoria"] == "n" and anteposat and adj_tradueix:
+                motius["nom davant d'un altre nom"] += 1
                 continue
             genere_det = {"Masc": "m", "Fem": "f"}.get(punt.genere_det, "")
             if sentit["categoria"] == "n" and genere_det and genere_det != sentit.get("genere_cat", genere_det):

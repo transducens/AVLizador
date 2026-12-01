@@ -1,0 +1,104 @@
+{
+  "calces": {
+    "corpus": 387,
+    "per_sentit": {
+      "calces.bragues": 185,
+      "calces.calca": 202
+    },
+    "descarts": {
+      "determinant d'un altre gènere": 1
+    }
+  },
+  "cop": {
+    "corpus": 287,
+    "per_sentit": {
+      "cop.colp": 175,
+      "cop.vegada": 112
+    },
+    "descarts": {
+      "punts detectats: 0": 10,
+      "verificació": 11,
+      "determinant d'un altre gènere": 12
+    }
+  },
+  "deu": {
+    "corpus": 298,
+    "per_sentit": {
+      "deu.brollador": 129,
+      "deu.numeral": 63,
+      "deu.verb": 106
+    },
+    "descarts": {
+      "verificació": 10
+    }
+  },
+  "fartanera": {
+    "corpus": 327,
+    "per_sentit": {
+      "fartanera.fartada": 159,
+      "fartanera.adj": 168
+    },
+    "descarts": {
+      "verificació": 31,
+      "adjectiu darrere de determinant": 9
+    }
+  },
+  "manca": {
+    "corpus": 310,
+    "per_sentit": {
+      "manca.carencia": 187,
+      "manca.verb": 81,
+      "manca.adj": 42
+    },
+    "descarts": {
+      "determinant d'un altre gènere": 1,
+      "verificació": 23,
+      "adjectiu darrere de determinant": 1
+    }
+  },
+  "nou": {
+    "corpus": 267,
+    "per_sentit": {
+      "nou.fruit": 138,
+      "nou.adj": 77,
+      "nou.numeral": 52
+    },
+    "descarts": {
+      "verificació": 13
+    }
+  },
+  "panotxa": {
+    "corpus": 281,
+    "per_sentit": {
+      "panotxa.panolla": 237,
+      "panotxa.murciana": 44
+    },
+    "descarts": {
+      "verificació": 63
+    }
+  },
+  "reeixida": {
+    "corpus": 298,
+    "per_sentit": {
+      "reeixida.adj": 152,
+      "reeixida.nom": 146
+    },
+    "descarts": {
+      "adjectiu darrere de determinant": 10,
+      "punts detectats: 2": 1,
+      "nom davant d'un altre nom": 18,
+      "determinant d'un altre gènere": 1
+    }
+  },
+  "rentadora": {
+    "corpus": 327,
+    "per_sentit": {
+      "rentadora.maquina": 225,
+      "rentadora.adj": 58,
+      "rentadora.persona": 44
+    },
+    "descarts": {
+      "verificació": 19
+    }
+  }
+}

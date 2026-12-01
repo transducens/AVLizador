@@ -1,0 +1,12 @@
+{
+  "rentadora": {
+    "brutes": 403,
+    "filtrades": 346,
+    "descarts": {
+      "quasi repetida": 6,
+      "prohibida": 6,
+      "aparicions": 44,
+      "llargària": 1
+    }
+  }
+}

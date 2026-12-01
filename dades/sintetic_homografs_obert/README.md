@@ -1,7 +1,27 @@
-# Corpus sintètic d'homògrafs amb un model obert
+# Corpus sintètic d'homògrafs amb un model obert (sintètic v2)
 
-Substituirà el corpus de `dades/sintetic_homografs/` (rama `kenlm-sintetic`),
-que es va generar amb Claude i que de moment no es fa servir.
+## Noms i origen
+
+En les taules de resultats els dos corpus sintètics es diuen així:
+
+| Nom | Carpeta | Frases | Origen |
+|---|---|---|---|
+| sintètic v1 (25/11) | `dades/sintetic_homografs/` | 820 | escrit amb Claude (Anthropic) a partir de `INSTRUCCIONS_GENERACIO.md` |
+| sintètic v2 (01/12, Qwen 3.6) | `dades/sintetic_homografs_obert/corpus/` | 2.782 | català generat i verificat amb Qwen 3.6 35B-A3B (Ollama, Q4_K_M) en Abaco; valencià fet per AVLizador |
+
+Textos per a KenLM (normalitzats, x3; `prepara_sintetic.py`):
+`sintetic_v2_x3.txt` (v2) i `sintetic_v12_x3.txt` (v1 + v2, 3.602 frases
+sense repetides). Prova: `prova_sintetic_obert.sh`.
+
+## Generació (01/12/2026)
+
+400 frases brutes per grup (3.600), job 3585 d'Abaco (2 tasques de 3 GPU,
+~1 h 45 min). Frases per sentit en `corpus/` i descarts de cada pas en
+`estadistiques_filtra.json` i `estadistiques_valencia.json`. Les de
+`calces.bragues` i `reeixida.nom` porten `verificada: false` (cap model obert
+coneix eixos sentits): cal revisar-ne una mostra a mà.
+
+Prova prèvia (30 frases per grup): `prova_20261201/` (fora de git).
 
 ## Com es genera
 
