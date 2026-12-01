@@ -2156,6 +2156,45 @@ equipo si un modelo con texto sintético puede ir al sistema publicado; (3) la
 regla de spaCy (`spacy-dep`) puede ir sola al sistema; (4) léxico de
 «reeixida» adjetivo y «manca» nombre con el compañero.
 
+### 4.32 Corpus sintético v2 con un modelo abierto (01/12, petición del usuario; rama `kenlm-sintetic-obert`, Abaco)
+
+Corpus nuevo de los 9 grupos que decide KenLM (`dades/sintetic_homografs_obert/`,
+README con el método). Fichas de sentidos con todas las lecturas (también el
+verbo de «deu» y «manca», que no están en `lemas`), contrastadas con el DNV;
+**Qwen 3.6 35B-A3B** (Ollama, Abaco, 3 GPU por tarea) escribe solo la frase
+catalana; filtro de formato y de parecido con los benchmarks (Jaccard < 0,7);
+verificación del sentido con el mismo modelo (sin razonamiento y, en las que no
+coinciden, con razonamiento); el valenciano lo hace AVLizador poniendo la forma
+del sentido (`punts.aplica_candidat`), con comprobaciones de spaCy (adjetivo tras
+determinante, determinante de otro género, «reeixida» nombre + nombre).
+**2.782 frases** de 3.600 brutas. Ni Qwen 3.6 ni gemma3 12B reconocen «calces»
+= bragas ni «reeixida» nombre: esas 331 frases no se verifican
+(`verificada: false`). Nombres en las tablas: **sintètic v1 (25/11)** = el de
+4.29-4.31 (820 frases, escrito con Claude); **sintètic v2 (01/12, Qwen 3.6)**.
+
+KenLM del sistema + sintético ×3, tabla de frecuencias del sistema, regla de
+spaCy `nmod`/`appos`, léxico de `main` (incoativos, sin «gandula»; benchmarks
+sin sus frases: **207 decisiones**, no comparable con 4.29-4.31). Jobs 3594-3597,
+`compara_models_20261201_1225_sintetic_obert*`.
+
+| KenLM (tabla del sistema) | Aciertos /207 | Graves | Sin traducir | v1 exactas /235 | v2 exactas /128 | manual | 151 |
+|---|---|---|---|---|---|---|---|
+| sistema 2.0.1 | 172 | 0 | 35 | 217 | 100 | 232 | 144 |
+| + sintètic v1 | 183 | 0 | 24 | 219 | 109 | 232 | 144 |
+| + sintètic v2 | 193 | 0 | 14 | 223 | 116 | 232 | 145 |
+| + v1 + v2 | **194** | **0** | **13** | 223 | 116 | 232 | 144 |
+
+Manual idéntico en las cuatro (TER 5,59, GD 1,0000). v2 frente a v1: calces
+13 → 17 (v1+v2: 18), manca(es) 25 → 30 (las frases de carencia), panotxes 6 →
+7; pierde HG2-113 (panotxa, la recupera v1+v2). Ningún grave en ninguna fila.
+
+Cautelas: (1) los benchmarks no son del todo independientes: un 12,7 % de las
+frases de v2 (14,5 % en v1) comparte un trigrama alrededor de la palabra
+ambigua con algún benchmark (colocaciones: «calces de seda/cotó», «manca de
+pluja», «cops de vent»); (2) falta el texto real (`prova_marge_text_real.py
+--alt`), que en 4.29 fue lo que mostró los leves nuevos; (3) el catalán de Qwen
+tiene erratas y algún castellanismo (no filtrados).
+
 ## 5. Cautelas
 - Los márgenes y los λ se ajustan **sobre los mismos homógrafos** con los que
   se evalúa: las cifras son optimistas. Hay que confirmarlas en el 151, el
