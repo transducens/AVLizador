@@ -93,6 +93,7 @@ no per etiqueta, perquè la web de Hugging Face no permet crear etiquetes.
 |---|---|---|
 | 2.0.0 | [`db4a1f1`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/db4a1f10d55bbc30ad54728e1639d17d32526ef7) (`db4a1f10d55bbc30ad54728e1639d17d32526ef7`, 17/11/2026) | KenLM `valencia_net_dogv2` (MaCoCu + DOGV 2025-2026) + classificador `sentit_dogv2_avl` (+ AVL) |
 | 2.0.1 | [`684993c`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/684993c83721bb000d424bbeb7286247c40e9154) (`684993c83721bb000d424bbeb7286247c40e9154`, 23/11/2026) | El mateix KenLM i classificador; la taula de freqüències nova (amb «brolladors», que hi faltava des del lèxic del 18/11) i el KenLM de lemes de l'opció `kenlm-lemes` |
+| pròxima (`main`) | [`1aee462`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/1aee462203dc2c48b29d83d3550cebff1431a0f4) (`1aee462203dc2c48b29d83d3550cebff1431a0f4`, 01/12/2026) | KenLM i KenLM de lemes reentrenats amb el corpus sintètic d'homògrafs v2 ([dataset](https://huggingface.co/datasets/transducens/avlizador-synthetic-homographs-ca-va)); la mateixa taula de freqüències i el mateix classificador |
 
 Pujar a Hugging Face un altre fitxer (per exemple, la fitxa `README.md`)
 crea un commit nou, però no canvia res per a les versions ja publicades.
