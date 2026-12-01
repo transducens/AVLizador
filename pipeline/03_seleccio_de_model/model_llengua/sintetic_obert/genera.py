@@ -346,8 +346,10 @@ def cmd_filtra(args) -> None:
         path.write_text("".join(json.dumps(f, ensure_ascii=False) + "\n" for f in bones), encoding="utf-8")
         estad[grup] = {"brutes": len(brutes), "filtrades": len(bones), "descarts": dict(motius)}
         print(f"{grup}: {len(bones)}/{len(brutes)} {dict(motius)}")
-    (args.dades / "estadistiques_filtra.json").write_text(json.dumps(estad, ensure_ascii=False, indent=2),
-                                                         encoding="utf-8")
+    # S'actualitza (no es reescriu): a Abaco cada tasca filtra un sol grup.
+    path_estad = args.dades / "estadistiques_filtra.json"
+    anteriors = json.loads(path_estad.read_text(encoding="utf-8")) if path_estad.exists() else {}
+    path_estad.write_text(json.dumps({**anteriors, **estad}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 # --- verifica -------------------------------------------------------------

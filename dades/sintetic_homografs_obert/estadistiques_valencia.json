@@ -1,12 +1,14 @@
 {
   "calces": {
-    "corpus": 387,
+    "corpus": 355,
     "per_sentit": {
-      "calces.bragues": 185,
-      "calces.calca": 202
+      "calces.bragues": 187,
+      "calces.calca": 86,
+      "calces.pantalons": 82
     },
     "descarts": {
-      "determinant d'un altre gènere": 1
+      "determinant d'un altre gènere": 3,
+      "verificació": 21
     }
   },
   "cop": {
@@ -78,16 +80,15 @@
     }
   },
   "reeixida": {
-    "corpus": 298,
+    "corpus": 296,
     "per_sentit": {
-      "reeixida.adj": 152,
-      "reeixida.nom": 146
+      "reeixida.adj": 210,
+      "reeixida.nom": 86
     },
     "descarts": {
-      "adjectiu darrere de determinant": 10,
+      "adjectiu darrere de determinant": 19,
       "punts detectats: 2": 1,
-      "nom davant d'un altre nom": 18,
-      "determinant d'un altre gènere": 1
+      "nom davant d'un altre nom": 14
     }
   },
   "rentadora": {

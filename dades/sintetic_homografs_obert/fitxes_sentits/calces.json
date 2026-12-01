@@ -63,11 +63,43 @@
         }
       ],
       "evitar": [
-        "'portar les calces': no és al DNV"
+        "'calces' com a pantalons d'ara o en frases fetes (és el sentit calces.pantalons)"
       ],
       "notes": "DNV (calça): 1 peça que cobrix el peu i la cama fins al genoll o més amunt; 2 pl. dos calces unides com uns calçons fins a la cintura; 3 pantaló; 4 pl. 'bragues'. És a dir, en valencià 'calces' també vol dir 'bragues': traduir-ho per 'bragues' és decisió del projecte.",
       "frequencia": "poc comuna",
-      "pes": 0.5
+      "pes": 0.25
+    },
+    {
+      "id": "calces.pantalons",
+      "tradueix": false,
+      "categoria": "n",
+      "genere_cat": "f",
+      "formes": {
+        "calces": "calces"
+      },
+      "glossa_ca": "Pantalons, sobretot d'home o de nen, i en frases fetes: 'cordar-se les calces', 'cagar-se (o pixar-se) a les calces' (tenir molta por), 'baixar-se les calces' (rendir-se, humiliar-se), 'portar les calces' (manar a casa), 'calces curtes'.",
+      "glossa_es": "pantalones; en frases hechas ('cagarse encima', 'bajarse los pantalones', 'llevar los pantalones')",
+      "glossa_en": "trousers (especially men's or boys'), and in idioms ('to wet oneself with fear', 'to give in', 'to wear the trousers')",
+      "contextos": [
+        "cordar-se les calces",
+        "cagar-se a les calces de por",
+        "baixar-se les calces davant de",
+        "portar les calces a casa",
+        "un nen amb calces curtes",
+        "l'home es va arremangar les calces"
+      ],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {
+          "ca": "Quan va sentir el tro, el pastor gairebé es caga a les calces de la por.",
+          "va": "Quan va sentir el tro, el pastor quasi es caga a les calces de la por."
+        }
+      ],
+      "evitar": [],
+      "instruccio": "Use it only as trousers worn by a man or a boy, or inside one of these idioms. Never women's underwear, never tights or stockings.",
+      "notes": "DNV (calça): 3 'pantaló' (normalment en plural). Afegit l'01/12/2026: en text real, la majoria dels errors greus de v2 eren 'calces' = pantalons o frases fetes.",
+      "frequencia": "comuna",
+      "pes": 0.25
     }
   ]
 }

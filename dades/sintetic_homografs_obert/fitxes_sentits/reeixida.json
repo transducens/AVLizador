@@ -9,7 +9,7 @@
     "reeixida": "sg",
     "reeixides": "pl"
   },
-  "nota": "Ací es tradueix l'adjectiu (la categoria de l'entrada és 'adj') i es queda el nom. Error greu conegut: 'La reeixida del projecte' -> 'La exitosa'. DNV: 'reeixida' f. 'acció o efecte de reeixir'; 'reeixit -ida' adj. 'que ha eixit bé'. L'adjectiu també és normatiu en valencià: traduir-lo per 'exitosa' és decisió del projecte.",
+  "nota": "Ací es tradueix l'adjectiu (la categoria de l'entrada és 'adj') i es queda el nom. Error greu conegut: 'La reeixida del projecte' -> 'La exitosa'. DNV: 'reeixida' f. 'acció o efecte de reeixir'; 'reeixit -ida' adj. 'que ha eixit bé'. L'adjectiu també és normatiu en valencià: traduir-lo per 'exitosa' és decisió del projecte. 01/12/2026: pes del nom 0,5 -> 0,3 (en text real, les frases del nom feien que es quedara l'adjectiu).",
   "sentits": [
     {
       "id": "reeixida.adj",
@@ -42,7 +42,7 @@
       ],
       "evitar": [],
       "frequencia": "comuna",
-      "pes": 0.5,
+      "pes": 0.7,
       "instruccio": "Use it as an ADJECTIVE that qualifies a noun: after the noun ('una campanya reeixida') or after 'ser', 'resultar', 'molt', 'força' ('va ser molt reeixida'). Never 'una reeixida' or 'la reeixida' alone: that is the noun."
     },
     {
@@ -75,7 +75,7 @@
       ],
       "evitar": [],
       "frequencia": "poc comuna",
-      "pes": 0.5,
+      "pes": 0.3,
       "instruccio": "Use it as a NOUN meaning 'success' (like 'èxit'), with a determiner: 'la reeixida del projecte', 'una reeixida inesperada', 'les seves reeixides'.",
       "verificar": false
     }
