@@ -95,6 +95,7 @@ etiquetas.
 |---|---|---|
 | 2.0.0 | [`db4a1f1`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/db4a1f10d55bbc30ad54728e1639d17d32526ef7) (`db4a1f10d55bbc30ad54728e1639d17d32526ef7`, 17/11/2026) | KenLM `valencia_net_dogv2` (MaCoCu + DOGV 2025-2026) + clasificador `sentit_dogv2_avl` (+ AVL) |
 | 2.0.1 | [`684993c`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/684993c83721bb000d424bbeb7286247c40e9154) (`684993c83721bb000d424bbeb7286247c40e9154`, 23/11/2026) | El mismo KenLM y clasificador; la tabla de frecuencias nueva (con «brolladors», que faltaba desde el léxico del 18/11) y el KenLM de lemas de la opción `kenlm-lemes` |
+| próxima (`main`) | [`1aee462`](https://huggingface.co/transducens/avlizador-kenlm-va/tree/1aee462203dc2c48b29d83d3550cebff1431a0f4) (`1aee462203dc2c48b29d83d3550cebff1431a0f4`, 01/12/2026) | KenLM y KenLM de lemas reentrenados con el corpus sintético de homógrafos v2 ([dataset](https://huggingface.co/datasets/transducens/avlizador-synthetic-homographs-ca-va)); la misma tabla de frecuencias y el mismo clasificador |
 
 Subir a Hugging Face otro fichero (por ejemplo, la ficha `README.md`) crea
 un commit nuevo, pero no cambia nada para las versiones ya publicadas.

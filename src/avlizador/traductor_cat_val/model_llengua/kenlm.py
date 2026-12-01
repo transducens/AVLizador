@@ -70,8 +70,10 @@ REPO_HF = "transducens/avlizador-kenlm-va"
 # Revisió del model que correspon a cada versió del paquet: el commit de Hugging Face
 # (no es pot crear una etiqueta des de la web). 2.0.0: commit db4a1f1, 17/11/2026.
 # 2.0.1: commit 684993c, 23/11/2026 (la taula de freqüències nova, amb «brolladors»,
-# del commit ea87f3f, i els dos fitxers de l'opció amb lemes).
-REVISIO_HF = "684993c83721bb000d424bbeb7286247c40e9154"
+# del commit ea87f3f, i els dos fitxers de l'opció amb lemes). Pròxima versió: commit 1aee462,
+# 01/12/2026 (KenLM i KenLM de lemes amb el sintètic v2 x3; la mateixa taula de freqüències i el
+# mateix classificador; document viu, 4.32).
+REVISIO_HF = "1aee462203dc2c48b29d83d3550cebff1431a0f4"
 VAR_REVISIO = "AVLIZADOR_KENLM_REVISIO"
 VAR_DESCARREGA = "AVLIZADOR_KENLM_DESCARREGA"
 
