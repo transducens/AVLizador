@@ -68,6 +68,16 @@ FONTS = {
             "evaluation sets. Texts © Acadèmia Valenciana de la Llengua.",
             "Texts from the website of the Acadèmia Valenciana de la Llengua (https://www.avl.gva.es), "
             "© Acadèmia Valenciana de la Llengua."),
+    # 01/12/2026: el sintètic v2 (Qwen 3.6), x3 en el text del KenLM; NO en la taula de freqüències
+    # (el prior és el del text real: document viu, 4.29 i 4.32).
+    "sintv2": ("**Synthetic sentences for the ambiguous words** "
+               "([`transducens/avlizador-synthetic-homographs-ca-va`]"
+               "(https://huggingface.co/datasets/transducens/avlizador-synthetic-homographs-ca-va), CC BY 4.0): "
+               "2,780 Valencian sentences, Catalan written by the open-weights model Qwen 3.6 35B-A3B and "
+               "adapted by AVLizador, appended **three times** to the KenLM training text. They are **not** in "
+               "the frequency table, which comes from the real text only.",
+               "AVLizador synthetic homograph sentences (https://huggingface.co/datasets/transducens/"
+               "avlizador-synthetic-homographs-ca-va), CC BY 4.0; Catalan generated with Qwen 3.6 35B-A3B."),
 }
 
 # Xifres del sistema amb este model (vore documentacio/resultats_model_llengua_kenlm.md, 4.19).
