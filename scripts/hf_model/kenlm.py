@@ -80,28 +80,33 @@ FONTS = {
                "avlizador-synthetic-homographs-ca-va), CC BY 4.0; Catalan generated with Qwen 3.6 35B-A3B."),
 }
 
-# Xifres del sistema amb este model (vore documentacio/resultats_model_llengua_kenlm.md, 4.19).
+# Xifres del sistema amb este model (vore documentacio/resultats_model_llengua_kenlm.md, 4.19 i 4.32).
+# 01/12/2026: el model amb el sintètic v2 (taula de freqüències del sistema) i l'opció amb lemes
+# amb el sintètic v2; les xifres de la 2.0.1 estan en l'historial de git.
 # 17/11/2026: KenLM valencia_net_dogv2 + sentit_dogv2_avl (comparador del 16/11); FLOR i
 # el motor sol, de l'avaluació del 13/11. S'actualitzen amb l'avaluació de la versió 2.0.0.
 # 23/11/2026, versió 2.0.1 (marge 1, taula de freqüències nova; homògrafs corregits per
 # l'usuari, sense «recuita»): KenLM i motor sol, `avlizador avalua` (resultats_release_2.0.1);
 # FLOR no s'ha mesurat en els homògrafs corregits. Document viu, 4.24.
 RESULTATS = {
-    "data": "KenLM and rules only: AVLizador 2.0.1, 2026-11-23 (homograph sets as corrected that day); "
-            "FLOR-760M: 2026-11-13, not measured on the corrected homograph sets",
+    "data": "KenLM and rules only: AVLizador with the synthetic-v2 model, 2026-12-01 (`avlizador avalua`; "
+            "homograph sets without «gandula», removed from the lexicon on 2026-11-26); "
+            "FLOR-760M not measured on these sets",
     "files": [
-        ("Homographs v1 (249)", "228", "—", "179"),
-        ("Homographs v2 (144)", "113", "—", "75"),
-        ("Manual benchmark (458)", "232", "231", "218"),
-        ("151 sentences (154)", "144", "145", "142"),
+        ("Homographs v1 (235)", "223", "—", "172"),
+        ("Homographs v2 (128)", "116", "—", "67"),
+        ("Manual benchmark (458)", "232", "—", "218"),
+        ("151 sentences (154)", "145", "—", "142"),
     ],
-    "decisions": "196 correct and no serious error (a wrong meaning) out of 237 decisions in the homograph sets",
+    "decisions": "193 correct and no serious error (a wrong meaning) out of 207 decisions in the homograph "
+                 "sets (the previous model, without synthetic sentences: 172 and no serious error)",
 }
-# L'opció amb lemes (23/11/2026; avlizador avalua --model kenlm-lemes, Abaco, job 3383).
+# L'opció amb lemes amb el sintètic v2 (01/12/2026; comparador, job 3610, i `avlizador avalua --model
+# kenlm-lemes`, job 3617). Document viu, 4.32.
 RESULTATS_LEMES = {
-    "files": {"Homographs v1 (249)": "229", "Homographs v2 (144)": "114",
-              "Manual benchmark (458)": "232", "151 sentences (154)": "144"},
-    "decisions": "198 correct choices and 1 serious error out of the same 237 decisions",
+    "files": {"Homographs v1 (235)": "222", "Homographs v2 (128)": "114",
+              "Manual benchmark (458)": "232", "151 sentences (154)": "145"},
+    "decisions": "190 correct choices and 1 serious error out of the same 207 decisions",
 }
 
 
