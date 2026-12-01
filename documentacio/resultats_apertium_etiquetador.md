@@ -1,6 +1,6 @@
 # Apertium como etiquetador morfológico: resultados (01/12/2026)
 
-Rama `apertium-etiquetador`, sobre `main` (`062b1a7`). Apertium (`apertium-cat`,
+Rama `apertium-etiquetador`, sobre `main` (`ffcfd27`, KenLM de la revisión `1aee462`). Apertium (`apertium-cat`,
 commit `e2df914`) sustituye a spaCy (`ca_core_news_md`) en el etiquetado del motor:
 análisis (`lt-proc`) y desambiguación (`cg-proc` + `apertium-tagger`), que dan POS,
 morfología y lema a `pos_tagger.etiqueta`, `es_participi` y `es_pronom_personal`. El
@@ -29,9 +29,9 @@ al revés.
 | Manual BOE+AVL (458) | 232 (50,7 %) | 230 (50,2 %) | -2 | 0 / 2 | 90,98 → 90,91 | 95,92 → 95,88 | 5,59 → 5,61 |
 | Manual BOE (246) | 35 (14,2 %) | 35 (14,2 %) | +0 | 0 / 0 | 83,98 → 83,96 | 92,82 → 92,80 | 9,22 → 9,24 |
 | Manual AVL (212) | 197 (92,9 %) | 195 (92,0 %) | -2 | 0 / 2 | 99,10 → 98,98 | 99,53 → 99,46 | 0,41 → 0,45 |
-| 151 curado (154) | 144 (93,5 %) | 145 (94,2 %) | +1 | 1 / 0 | 99,28 → 99,37 | 99,60 → 99,63 | 0,30 → 0,27 |
-| 151 + homógrafos (235) | 217 (92,3 %) | 218 (92,8 %) | +1 | 1 / 0 | 98,09 → 98,15 | 99,05 → 99,07 | 0,42 → 0,40 |
-| Homógrafos v2 (128) | 100 (78,1 %) | 98 (76,6 %) | -2 | 0 / 2 | 91,46 → 90,94 | 95,77 → 95,52 | 3,16 → 3,37 |
+| 151 curado (154) | 145 (94,2 %) | 146 (94,8 %) | +1 | 1 / 0 | 99,38 → 99,46 | 99,67 → 99,70 | 0,27 → 0,25 |
+| 151 + homógrafos (235) | 223 (94,9 %) | 224 (95,3 %) | +1 | 1 / 0 | 98,95 → 99,01 | 99,51 → 99,53 | 0,30 → 0,28 |
+| Homógrafos v2 (128) | 116 (90,6 %) | 114 (89,1 %) | -2 | 0 / 2 | 95,90 → 95,38 | 98,08 → 97,83 | 1,43 → 1,63 |
 | BOE estricto (2.000) | 1894 (94,7 %) | 1895 (94,8 %) | +1 | 8 / 7 | 99,08 → 99,12 | 99,60 → 99,61 | 0,29 → 0,29 |
 | BOE amplio (2.000) | 1217 (60,9 %) | 1219 (61,0 %) | +2 | 2 / 0 | 88,44 → 88,44 | 94,84 → 94,84 | 3,63 → 3,62 |
 | gplsi (1.958) | 1551 (79,2 %) | 1553 (79,3 %) | +2 | 3 / 1 | 93,60 → 93,61 | 96,87 → 96,87 | 2,77 → 2,76 |
@@ -55,7 +55,7 @@ al revés.
 | Género complejo (113) | 61 (54,0 %) | 61 (54,0 %) | +0 | 0 / 0 | 83,69 → 83,69 | 92,97 → 92,97 | 7,43 → 7,43 |
 
 Total sin solapamientos (manual = manual_boe + manual_avl; homografs incluye 151):
-6.786 frases. Motor + KenLM: 5.180 → 5.182 (+2). Motor solo: 4.963 → 4.969 (+6).
+6.786 frases. Motor + KenLM: 5.201 → 5.203 (+2). Motor solo: 4.963 → 4.969 (+6).
 
 ## Coste
 
@@ -65,7 +65,7 @@ Total sin solapamientos (manual = manual_boe + manual_avl; homografs incluye 151
 |---|---|---|
 | Etiquetado por frase (media / mediana) | 4,6 / 3,9 ms | 12,9 / 12,8 ms |
 | Traducción completa por frase (motor + KenLM) | 3,6 / 2,9 ms | 14,8 / 13,3 ms |
-| Evaluación completa (14.000 traducciones) | 80 s | 245 s |
+| Evaluación completa (14.000 traducciones) | 80 s | 271 s |
 | Memoria del proceso | ~1.010 MB | ~1.010 MB |
 
 Unos 8 ms por frase son de arrancar `apertium-tagger` (vore arriba); el resto,

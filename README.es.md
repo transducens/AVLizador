@@ -240,6 +240,10 @@ de antes, ya no incluido) y el motor solo, del 13/11/2026:
 | Motor + FLOR-760M (hasta la 1.2.0) | 231/458 (50,4 %) | 90,98 | 96,33 | 5,59 | 5,97 |
 | Motor solo | 218/458 (47,6 %) | 90,49 | 96,08 | 5,90 | 6,27 |
 
+Con Apertium como etiquetador (01/12/2026, KenLM de la revisión `1aee462`):
+motor + KenLM 230/458 (TER 5,61), motor solo 216/458; detalle en
+[`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md).
+
 Por partes (2.0.1): BOE 35/246 (BLEU 84,01, TER 9,21) y AVL 197/212
 (BLEU 99,10, TER 0,41). La versión 1.2.0 (FLOR) sacaba 33 y 195
 (228/458).

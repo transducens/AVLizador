@@ -12,6 +12,9 @@ paso tiene los comandos de los tres sistemas.
 - Un **compilador de C++** para KenLM, el modelo de lenguaje por defecto
   (se compila al instalarlo). En Windows normalmente no se instala: ver
   el paso 3.
+- **Apertium** (`lt-proc`, `cg-proc`, `apertium-tagger` y los datos de
+  `apertium-cat`), el etiquetador morfológico (ver el paso 3). Sin
+  Apertium el traductor funciona igual con spaCy, y avisa.
 - No hace falta tarjeta gráfica: todo funciona con CPU.
 - Conexión a internet en la instalación y la primera vez que se traduce
   (se descargan de Hugging Face los tres ficheros del modelo KenLM, unos
@@ -69,7 +72,8 @@ avlizador --version        # -> avlizador 2.0.1
   desde el 13/11/2026; sin él (o sin los ficheros de abajo), el traductor
   usa solo el motor y avisa.
 - `[avaluacio]`: sacrebleu, para `avlizador avalua`. `[dev]`: pytest.
-- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo.
+- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo. Hace el
+  análisis sintáctico; el etiquetado lo hace Apertium (abajo).
 - `-e` (editable): el paquete usa los ficheros de la carpeta; si se
   cambia algo (por ejemplo el léxico), no hay que reinstalar.
 
@@ -107,6 +111,34 @@ Dos opciones: (1) la imagen Docker de la interfaz web
 funciona, pero no resuelve las palabras ambiguas y avisa. FLOR-760M, el
 modelo hasta la versión 1.2.0, ya no está en el paquete.
 
+**Etiquetador (Apertium).** La categoría, el género y el lema de cada
+palabra los da Apertium. No va en el paquete (programas en C++ y datos GPL
+2.0): se instala aparte, una vez. En **Linux (Debian/Ubuntu)**, desde la
+carpeta `AVLizador`:
+
+```bash
+curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
+sudo apt-get install apertium-all-dev cg3
+git clone https://github.com/apertium/apertium-cat apertium/apertium-cat
+cd apertium/apertium-cat && git checkout e2df914 && ./autogen.sh && make && cd ../..
+```
+
+Probado con apertium 3.9.12, lttoolbox 3.8.3 y cg3 1.7.0. El paquete busca
+los datos compilados en `apertium/apertium-cat/` o en la carpeta de la
+variable `AVLIZADOR_APERTIUM_DIR`. Para comprobarlo:
+
+```bash
+python -c "from avlizador.traductor_cat_val.rules import apertium; print(apertium.disponible())"   # -> True
+```
+
+- **macOS y Fedora**: Apertium también publica paquetes
+  (https://wiki.apertium.org/wiki/Installation); no lo hemos probado.
+- **Windows**: no hay paquetes de Apertium. El traductor usa spaCy como
+  etiquetador y avisa una vez; los resultados son casi iguales (ver
+  `documentacio/resultats_apertium_etiquetador.md`). También se puede
+  instalar todo dentro de WSL (Ubuntu) con los pasos de Linux.
+- `AVLIZADOR_ETIQUETADOR=spacy` usa spaCy aunque Apertium esté instalado.
+
 ## 4. Traducir
 
 Igual en los tres sistemas:
@@ -124,8 +156,8 @@ avlizador tradueix --motor "Un cop acabada la reunió, marxarem."
 avlizador tradueix --fitxer entrada.txt > salida.txt   # una frase o párrafo por línea
 ```
 
-Con `--motor`, unas 250 frases por segundo; KenLM añade muy poco (~0,1
-ms por frase candidata). La **primera** traducción tarda unos segundos
+Unas 70 frases por segundo (con spaCy como etiquetador, unas 250); KenLM
+añade muy poco (~0,1 ms por frase candidata). La **primera** traducción tarda unos segundos
 más: se descargan los ficheros del modelo (unos 83 MB, una sola vez) en la
 caché de Hugging Face (se cambia con la variable `HF_HOME`).
 
@@ -160,8 +192,9 @@ avlizador avalua --benchmarks manual      # el de evaluación: 458 frases, unos 
 pytest                                    # pruebas: tienen que pasar todas
 ```
 
-Si todo está bien instalado, `avalua --benchmarks manual` da **232/458,
-TER 5,58** (versión 2.0.1, 23/11/2026, en las máquinas del proyecto).
+Si todo está bien instalado, `avalua --benchmarks manual` da **230/458,
+TER 5,61** con Apertium (**232/458, TER 5,59** con spaCy; 01/12/2026, en las máquinas
+del proyecto).
 Los resultados se guardan en
 `resultats_avaluacio/`.
 
@@ -173,7 +206,7 @@ Se editan **solo** los ficheros de `dades/lexic/`. Después:
 python scripts/sync_data.py            # copia el léxico al paquete
 python scripts/sync_data.py --check    # tiene que decir "Tot sincronitzat"
 pytest
-avlizador avalua --benchmarks manual   # comparar con 232/458
+avlizador avalua --benchmarks manual   # comparar con 230/458 (232 con spaCy)
 ```
 
 ## Problemas habituales
@@ -183,6 +216,7 @@ avlizador avalua --benchmarks manual   # comparar con 232/458
 | `avlizador: command not found` / no se reconoce | El entorno no está activado: paso 2 |
 | Aviso `AvisSenseModelLlengua` | Falta el extra `[kenlm]`, o no se han podido descargar los ficheros del modelo (sin internet la primera vez) y no hay `AVLIZADOR_KENLM_DIR`: paso 3 |
 | Error `FaltaKenLM` (con `model="kenlm"` o `--model kenlm`) | La misma causa; el mensaje dice qué falta |
+| Aviso "Apertium (apertium-cat) no està disponible" | Faltan las herramientas de Apertium en el `PATH` o los datos compilados de `apertium-cat`, o no están en `apertium/apertium-cat/` ni en `AVLIZADOR_APERTIUM_DIR`: paso 3. Mientras tanto el traductor usa spaCy |
 | `pip` falla al compilar `kenlm` | Falta el compilador de C++ (paso 0); en Windows, Docker o el motor solo (paso 3) |
 | Linux: "ensurepip is not available" | `sudo apt install python3-venv` |
 | Windows: no deja ejecutar `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |

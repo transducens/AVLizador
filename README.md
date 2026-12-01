@@ -239,6 +239,10 @@ inclòs) i el motor sol, del 13/11/2026:
 | Motor + FLOR-760M (fins a la 1.2.0) | 231/458 (50,4 %) | 90,98 | 96,33 | 5,59 | 5,97 |
 | Motor sol | 218/458 (47,6 %) | 90,49 | 96,08 | 5,90 | 6,27 |
 
+Amb Apertium com a etiquetador (01/12/2026, KenLM de la revisió `1aee462`):
+motor + KenLM 230/458 (TER 5,61), motor sol 216/458; detall en
+[`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md).
+
 Per parts (2.0.1): BOE 35/246 (BLEU 84,01, TER 9,21) i AVL 197/212 (BLEU
 99,10, TER 0,41). La versió 1.2.0 (FLOR) en traia 33 i 195 (228/458).
 
