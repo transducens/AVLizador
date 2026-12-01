@@ -2250,6 +2250,37 @@ correctas, 7 graves del sistema arreglados, 12 graves nuevos (8 de calces),
 buenas, +5 graves netos (casi todos «calces» masculino, histórico o en frases
 hechas; el usuario lo considera asumible).
 
+**Evaluación de release con el paquete** (01/12; jobs 3612-3614, `avlizador avalua`,
+código de esta rama, carpetas `~/kenlm_2.0.0` y `~/kenlm_v2` en Abaco): coincide con
+el comparador. Exactas, modelo 2.0.1 / v2 / motor solo: manual 232 / 232 / 218;
+«151 + homógrafos» (235) 217 / 223 / 172; homógrafos v2 (128) 100 / 116 / 67; 151
+— / 145 / 142.
+
+**Opción con lemas + v2** (petición del usuario; `LEMES=1 prova_sintetic_obert.sh`,
+jobs 3607-3610: `sintetic_v2_x3.txt` lematizado con `LematitzadorLM` y añadido a
+`valencia_net_dogv2_lemes.txt`; KenLM `valencia_net_dogv2_lemes_sintv2_3` con la
+tabla de lemas del sistema, clave `kenlm_lemes_ref_dogv2_sintv2_3_fs_c1`;
+`compara_models_20261201_1349_sintetic_obert_lemes*`):
+
+| KenLM | Aciertos /207 | Graves | Sin traducir | v1 /235 | v2 /128 | manual | 151 | ms/frase (v2) |
+|---|---|---|---|---|---|---|---|---|
+| formas 2.0.1 | 172 | 0 | 35 | 217 | 100 | 232 | 144 | 0,09 |
+| formas + v2 | **193** | **0** | 14 | 223 | 116 | 232 | 145 | 0,08 |
+| lemas 2.0.1 (`kenlm-lemes`) | 173 | 1 | 33 | 217 | 101 | 232 | 144 | 5,86 |
+| lemas + v2 | 190 | 1 | 16 | 222 | 114 | 232 | 145 | 5,64 |
+
+El grave de las dos de lemas es el mismo, HG2-093 «qui porta les calces és la mare»
+→ bragues. Texto real (jobs 3615-3616, misma muestra): lemas + v2 cambia 224
+decisiones frente al sistema (formas + v2: 205); de las 91 en que lemas + v2 y
+formas + v2 no coinciden, revisadas a mano (Claude): acierta lemas 49 (rentadora(es)
+18, manca 9, calces 7, reeixida 6…), formas 38 (reeixides 13, manca 7, reeixida 5…),
+4 dudosas; graves: lemas añade 2 («un cop va desaparèixer» → colp, «les deus tenir»
+verbo → brolladors) y evita 3 de formas («D'aquestes calces han sorgit...», «Et poso
+un deu» → brollador, «el 1r cop» → colp). Lectura: lemas + v2 mejora mucho la
+opción de lemas, en texto real queda un poco por delante de formas + v2 y en los
+benchmarks un poco por detrás, y es ~70 veces más lento: formas + v2 sigue siendo
+la opción por defecto.
+
 ## 5. Cautelas
 - Los márgenes y los λ se ajustan **sobre los mismos homógrafos** con los que
   se evalúa: las cifras son optimistas. Hay que confirmarlas en el 151, el
