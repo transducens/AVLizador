@@ -2219,6 +2219,37 @@ nuevas) son el efecto de 4.29: las 146 frases del nombre enseñan que «reeixida
 se queda. Posibles arreglos (sin probar): sentido «pantalones / frases hechas»
 en la ficha de calces y menos peso al nombre de reeixida.
 
+**Regeneración de calces y reeixida** (01/12, petición del usuario; jobs 3599,
+3601-3606). Fichas: calces con un tercer sentido que se queda («pantalones y
+frases hechas»: «cordar-se les calces», «cagar-se a les calces», calces de
+hombre; reparto 0,5 / 0,25 / 0,25) y reeixida con el nombre a 0,3 (antes 0,5).
+Revisadas a mano (Claude) las frases de texto real que cambian:
+
+| Versión de v2 | calces: buenas / graves nuevos / graves arreglados | reeixida(es): buenas / leves |
+|---|---|---|
+| primera (v2a) | 18 / 8 / 5 | 23 / 20 |
+| regenerada (v2b) | 27 / **15** / 1 | **39** / 16 |
+
+El sentido «pantalones» no ayuda: con v2b KenLM traduce más «calces» a
+«bragues» (calces de hombre, «les calces d'un capellà», «anar de calces», el
+verbo «les botes que calces»). Reeixida sí mejora. **Queda v2 = calces de v2a +
+reeixida de v2b** (2.780 frases; ficha de calces como estaba; KenLM anteriores
+guardados en Abaco como `valencia_net_dogv2_sintv2a_3` y `_sintv2b_3`; v2b
+calces en `~/sintetic_obert/dades/`, v2a reeixida en `dades_v2a/`).
+
+| KenLM (tabla del sistema) | Aciertos /207 | Graves | Sin traducir | v1 exactas /235 | v2 exactas /128 | manual | 151 |
+|---|---|---|---|---|---|---|---|
+| sistema 2.0.1 | 172 | 0 | 35 | 217 | 100 | 232 | 144 |
+| + sintètic v2 (final) | **193** | **0** | 14 | 223 | 116 | 232 | 145 |
+
+Texto real (job 3606, `prova_marge_text_real_20261201_1330_*`; las 205 frases
+que cambian coinciden decisión a decisión con v2a en calces y con v2b en
+reeixida, así que la revisión de arriba vale): **120 traducciones nuevas
+correctas, 7 graves del sistema arreglados, 12 graves nuevos (8 de calces),
+50 leves nuevos y 16 dudosas**. Frente al sistema: muchas más traducciones
+buenas, +5 graves netos (casi todos «calces» masculino, histórico o en frases
+hechas; el usuario lo considera asumible).
+
 ## 5. Cautelas
 - Los márgenes y los λ se ajustan **sobre los mismos homógrafos** con los que
   se evalúa: las cifras son optimistas. Hay que confirmarlas en el 151, el
