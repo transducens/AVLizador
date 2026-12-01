@@ -2195,6 +2195,30 @@ pluja», «cops de vent»); (2) falta el texto real (`prova_marge_text_real.py
 --alt`), que en 4.29 fue lo que mostró los leves nuevos; (3) el catalán de Qwen
 tiene erratas y algún castellanismo (no filtrados).
 
+**Texto real** (job 3598, `prova_marge_text_real.py --marges 1 --alt
+kenlm_dogv2_sintv2_3_fs_c1 --mostra-de ..._20261126_0844_...json`, misma muestra
+de 2.643 frases de MaCoCu que en 4.29; `prova_marge_text_real_20261201_1237_*`;
+solo v2, decisión del usuario: «me quedaría con v2 solo»). Cambian 193 frases,
+revisadas a mano (por Claude, sin revisión del usuario):
+
+| | Frases |
+|---|---|
+| Traducción nueva correcta | 104 (rentadora → llavadora 34, calces → bragues 18, reeixides → exitoses 17, rentadores → llavadores 16, reeixida 6, panotxes 5, manques 4, deus, fartaneres, manca, panotxa) |
+| Grave del sistema que v2 arregla | 7 (calces = pantalones o frase hecha 5: «cordar-se les calces», «calces curtes», «es cagarien/mullar les calces»; «oblidant-se de les reeixides»; «grup de rentadores, planxadores i cosidores») |
+| Grave nuevo | 12 (calces 8: hombres o prendas históricas —«l'home i les seves calces blaves», La Celestina, Sagarra, «D'aquestes calces han sorgit noms...»—, «En rossellonès les calces són els pantalons», «es caga a les calces», «baixar-se les calces» = rendirse, el título «Les calces al sol»; «Aquestes deus dones»; «la petita panotxa» = apodo; «les rentadores, tan de riu com de bassa» y «Cançó de les rentadores» = lavanderas) |
+| Leve nuevo (se queda la catalana donde el sistema traducía bien) | 54 (reeixida adjetivo 15, rentadores máquina 15, rentadora 7, reeixides adjetivo 5, calces 4, deus manantial 2, manca nombre 2, panotxa 2, manques, panotxes) |
+| Dudosas | 16 (calces 8, rentadores 5, deus «dues deus més de creativitat», «Manca una feina» → «Falta», «els de les panotxes») |
+
+Lectura: muchas más traducciones buenas que el sistema (+104 y 7 graves
+arreglados frente a 54 leves y 12 graves nuevos; en 4.29, con v1: +57, 2
+arreglados, 34 leves, 3 graves). Los graves nuevos se concentran en «calces»
+masculino, histórico o en frases hechas: la ficha de `calces.calca` no cubre
+«calces» = pantalones (DNV, sentido 3) ni las frases hechas, y «portar les
+calces» estaba en `evitar`. Las pérdidas en «reeixida» singular (15 leves, 6
+nuevas) son el efecto de 4.29: las 146 frases del nombre enseñan que «reeixida»
+se queda. Posibles arreglos (sin probar): sentido «pantalones / frases hechas»
+en la ficha de calces y menos peso al nombre de reeixida.
+
 ## 5. Cautelas
 - Los márgenes y los λ se ajustan **sobre los mismos homógrafos** con los que
   se evalúa: las cifras son optimistas. Hay que confirmarlas en el 151, el
