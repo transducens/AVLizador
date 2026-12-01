@@ -205,6 +205,69 @@ def analitza_metrica(nom: str, notes: dict, mostra: dict[str, dict]) -> dict:
     return eix
 
 
+def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict]) -> dict:
+    """Prova 4, comparació (2): el mateix text VA puntuat amb l'etiqueta
+    «Valencian» (`val`) i amb «Catalan» (`cat`). Diferència aparellada
+    VA «Valencian» − VA «Catalan» (negativa = l'etiqueta «Valencian» puntua
+    pitjor), per a totes i per estrat, amb la desviació típica, les notes
+    iguals i les que canvien 10 punts o més (01/12/2026; abans, script a banda).
+
+    >>> m = {"a": {"estrat": "un"}, "b": {"estrat": "varis"}, "c": {"estrat": "un"}}
+    >>> v = {("a", "VA"): {"nota": 80}, ("b", "VA"): {"nota": 50}, ("c", "VA"): {"nota": 70}}
+    >>> c = {("a", "VA"): {"nota": 80}, ("b", "VA"): {"nota": 65}, ("c", "VA"): {"nota": None}}
+    >>> r = efecte_etiqueta(v, c, m)
+    >>> r["tot"]["n"], r["tot"]["dif_mitjana"], r["tot"]["iguals"], r["tot"]["canvien_10"], r["sense_nota"]
+    (2, -7.5, 0.5, 0.5, 1)
+    """
+    grups: dict[str, list[tuple[float, float]]] = {"tot": [], "un": [], "varis": []}
+    sense_nota = 0
+    for id_, f in mostra.items():
+        a, b = val.get((id_, "VA")), cat.get((id_, "VA"))
+        if not a or not b:
+            continue
+        if a["nota"] is None or b["nota"] is None:
+            sense_nota += 1
+            continue
+        grups["tot"].append((a["nota"], b["nota"]))
+        if f.get("estrat") in grups:
+            grups[f["estrat"]].append((a["nota"], b["nota"]))
+    eix: dict = {"sense_nota": sense_nota}
+    for g, parells in grups.items():
+        if not parells:
+            continue
+        dif = [x - y for x, y in parells]
+        n = len(dif)
+        eix[g] = {
+            "n": n, "mitjana_val": statistics.mean(x for x, _ in parells),
+            "mitjana_cat": statistics.mean(y for _, y in parells),
+            "dif_mitjana": statistics.mean(dif), "ic95": bootstrap_ic(dif) if n > 1 else (dif[0], dif[0]),
+            "wilcoxon_p": wilcoxon(dif) if n > 1 else None,
+            "de": statistics.stdev(dif) if n > 1 else 0.0,
+            "iguals": sum(d == 0 for d in dif) / n, "canvien_10": sum(abs(d) >= 10 for d in dif) / n,
+        }
+    return eix
+
+
+def taula_etiqueta(res: dict, fitxer_cat: str) -> list[str]:
+    def f(x, d=2):
+        return "—" if x is None else f"{x:.{d}f}"
+
+    L = ["### Efecte de l'etiqueta sola (prova 4): VA «Valencian» − VA «Catalan»", "",
+         f"Mateix text VA; «Catalan» de `{fitxer_cat}`. Negatiu = l'etiqueta «Valencian» puntua pitjor.", "",
+         "| Grup | n | VA «Valencian» | VA «Catalan» | Diferència | IC 95 % | Wilcoxon p | DE | Notes iguals | "
+         "Canvien ≥ 10 punts |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for g in ("tot", "un", "varis"):
+        c = res.get(g)
+        if not c:
+            continue
+        L.append(f"| {g} | {c['n']} | {f(c['mitjana_val'])} | {f(c['mitjana_cat'])} | {f(c['dif_mitjana'])} | "
+                 f"[{f(c['ic95'][0])}, {f(c['ic95'][1])}] | {f(c['wilcoxon_p'], 4)} | {f(c['de'], 1)} | "
+                 f"{c['iguals']:.0%} | {c['canvien_10']:.0%} |")
+    if res.get("sense_nota"):
+        L.append(f"\nFrases sense nota en alguna de les dues passades: {res['sense_nota']}.")
+    return L + [""]
+
+
 def taula(res: dict) -> list[str]:
     def f(x, d=2):
         return "—" if x is None else f"{x:.{d}f}"
@@ -251,6 +314,7 @@ def main(argv: list[str] | None = None) -> int:
 
     mostra_l = llig_jsonl(args.mostra)
     resultats, fitxers, avaluades = [], {}, set()
+    etiqueta = None
     for nom, fitxer, lector in (("Jutge (Qwen 3.6, GEMBA-ESA amb referència)", args.jutge, notes_jutge),
                                 ("XCOMET-XL (amb referència)", args.xcomet, notes_xcomet)):
         if not fitxer.exists():
@@ -259,6 +323,8 @@ def main(argv: list[str] | None = None) -> int:
         notes = lector(llig_jsonl(fitxer))
         if lector is notes_jutge and args.jutge_va:
             va = {k: v for k, v in notes_jutge(llig_jsonl(args.jutge_va)).items() if k[1] == "VA"}
+            mostra_ids = {f["id"]: f for f in mostra_l}
+            etiqueta = efecte_etiqueta(notes, va, mostra_ids)  # (2) abans de canviar les VA de `notes`
             notes = {k: v for k, v in notes.items() if k[1] == "CA"} | va
             nom += f" — VA de `{args.jutge_va.name}`"
         ids = {i for i, _ in notes}
@@ -275,6 +341,8 @@ def main(argv: list[str] | None = None) -> int:
          "", "CA − VA positiu = la mètrica puntua pitjor el valencià. IC: bootstrap de 10.000 remostrejos.", ""]
     for r in resultats:
         L += taula(r)
+    if etiqueta:
+        L += taula_etiqueta(etiqueta, args.jutge_va.name)
     L += ["### Control: mètriques de superfície (corpus)", "", "| Condició | BLEU | chrF | TER |", "|---|---|---|---|"]
     for c, v in sup.items():
         L.append(f"| {c} | {v['BLEU']:.2f} | {v['chrF']:.2f} | {v['TER']:.2f} |")
@@ -282,7 +350,8 @@ def main(argv: list[str] | None = None) -> int:
     sortida.mkdir(exist_ok=True)
     (sortida / f"analisi{args.sufix}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     (sortida / f"analisi{args.sufix}.json").write_text(
-        json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers}, ensure_ascii=False, indent=1),
+        json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers,
+                    **({"efecte_etiqueta": etiqueta} if etiqueta else {})}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     print("\n".join(L))
 

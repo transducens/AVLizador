@@ -428,3 +428,24 @@ negativo = la etiqueta «Valencian» puntúa peor):
 | RE.3 | Hallazgo: el juez es muy sensible a cualquier cambio del prompt. Con el mismo texto y solo otro nombre de lengua, el 46 % de las frases cambia ≥ 10 puntos y solo el 21 % da la misma nota; la DE (12,6) es casi la de CA − VA (13,9). Casi todo el ruido de CA − VA es del propio juez, no del texto | C | Tabla del efecto de la etiqueta |
 | RE.4 | Nota y trozos van casi por separado: los trozos reaccionan a la etiqueta y la nota casi no | C | RE.1 y RE.2 |
 | RE.5 | Pendiente: tanda B (por relanzar en caimán) y pasar la comparación emparejada a `analitza.py`; no se saca conclusión firme sin la B (como en RA.4) | C | Una sola muestra |
+| RE.6 | Comparación emparejada (2) pasada a `analitza.py` (01/12/2026): con `--jutge-va`, tabla «Efecte de l'etiqueta sola» en el `.md` y `efecte_etiqueta` en el `.json`. Con la tanda A reproduce la tabla de arriba (−0,34, p 0,44, DE 12,6, 21 %, 46 %); los IC cambian en una centésima ([−1,12; 0,46] frente a [−1,12; 0,45]) porque el script del scratchpad remuestreaba con otra semilla. El resto de `analisi_etiqueta.md` no cambia | C | Analizar las dos tandas con el mismo código |
+
+### Criterio de replicación para la tanda B (escrito el 01/12/2026, antes de los resultados)
+
+La tanda B (job 3147 en caimán, lanzado por el usuario el 01/12: `CONDICIONS=VA
+ETIQUETA=Catalan MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl`; mismos
+`jutge.py` y `jutge.sh` que el commit `839b26c` y la misma muestra B, MD5
+`379a64ae…`) se analiza con el mismo código que la A:
+`analitza.py --mostra dades/biaix_metriques/mostra_1000_b.jsonl --jutge
+..._t4096_mostra_1000_b.jsonl --jutge-va ..._t4096_mostra_1000_b_etiqueta-Catalan.jsonl
+--sufix _b_etiqueta` y `paraules.py`. Qué contará como «se replica»:
+
+| # | Criterio | Valor en la tanda A |
+|---|---|---|
+| C1 | **La nota no depende de la etiqueta**: la diferencia VA «Valencian» − VA «Catalan» (todas las frases) tiene un IC 95 % que incluye el 0 | −0,34 [−1,12; 0,46] |
+| C2 | **Llamarlo «Catalan» hace que marque más el valenciano**: el porcentaje de trozos de error que tocan una palabra cambiada por AVLizador es mayor en VA «Catalan» que en VA «Valencian», y también los cambios marcados con algún trozo «spelling» | 35,2 % frente a 31,4 %; 97 frente a 72 |
+| C3 | **La nota es inestable** (descriptivo, sin umbral): parte grande de las frases cambia ≥ 10 puntos con solo otra etiqueta | 46 % |
+
+Si se cumplen C1 y C2, se replica. Si no, se dice tal cual y se mira por qué,
+sin cambiar el criterio. Las dos tandas juntas solo se darán como análisis a
+posteriori (como RB.2).

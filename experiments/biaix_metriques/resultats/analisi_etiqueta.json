@@ -558,5 +558,50 @@
  "fitxers": {
   "Jutge (Qwen 3.6, GEMBA-ESA amb referència) — VA de `jutge_qwen3.6-35b-a3b_7376c969_t4096_etiqueta-Catalan.jsonl`": "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl",
   "XCOMET-XL (amb referència)": "xcomet_XCOMET-XL.jsonl"
+ },
+ "efecte_etiqueta": {
+  "sense_nota": 0,
+  "tot": {
+   "n": 1000,
+   "mitjana_val": 49.443,
+   "mitjana_cat": 49.781,
+   "dif_mitjana": -0.338,
+   "ic95": [
+    -1.119,
+    0.456
+   ],
+   "wilcoxon_p": 0.4381475078633099,
+   "de": 12.614550443154242,
+   "iguals": 0.213,
+   "canvien_10": 0.461
+  },
+  "un": {
+   "n": 500,
+   "mitjana_val": 52.398,
+   "mitjana_cat": 52.162,
+   "dif_mitjana": 0.236,
+   "ic95": [
+    -0.888,
+    1.358
+   ],
+   "wilcoxon_p": 0.7806253285768123,
+   "de": 12.72116189346868,
+   "iguals": 0.218,
+   "canvien_10": 0.46
+  },
+  "varis": {
+   "n": 500,
+   "mitjana_val": 46.488,
+   "mitjana_cat": 47.4,
+   "dif_mitjana": -0.912,
+   "ic95": [
+    -2.012,
+    0.176
+   ],
+   "wilcoxon_p": 0.1763809184291869,
+   "de": 12.493375238489373,
+   "iguals": 0.208,
+   "canvien_10": 0.462
+  }
  }
 }
