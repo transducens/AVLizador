@@ -2156,6 +2156,100 @@ equipo si un modelo con texto sintético puede ir al sistema publicado; (3) la
 regla de spaCy (`spacy-dep`) puede ir sola al sistema; (4) léxico de
 «reeixida» adjetivo y «manca» nombre con el compañero.
 
+### 4.32 Corpus sintético v2 con un modelo abierto (01/12, petición del usuario; rama `kenlm-sintetic-obert`, Abaco)
+
+Corpus nuevo de los 9 grupos que decide KenLM (`dades/sintetic_homografs_obert/`,
+README con el método). Fichas de sentidos con todas las lecturas (también el
+verbo de «deu» y «manca», que no están en `lemas`), contrastadas con el DNV;
+**Qwen 3.6 35B-A3B** (Ollama, Abaco, 3 GPU por tarea) escribe solo la frase
+catalana; filtro de formato y de parecido con los benchmarks (Jaccard < 0,7);
+verificación del sentido con el mismo modelo (sin razonamiento y, en las que no
+coinciden, con razonamiento); el valenciano lo hace AVLizador poniendo la forma
+del sentido (`punts.aplica_candidat`), con comprobaciones de spaCy (adjetivo tras
+determinante, determinante de otro género, «reeixida» nombre + nombre).
+**2.782 frases** de 3.600 brutas. Ni Qwen 3.6 ni gemma3 12B reconocen «calces»
+= bragas ni «reeixida» nombre: esas 331 frases no se verifican
+(`verificada: false`). Nombres en las tablas: **sintètic v1 (25/11)** = el de
+4.29-4.31 (820 frases, escrito con Claude); **sintètic v2 (01/12, Qwen 3.6)**.
+
+KenLM del sistema + sintético ×3, tabla de frecuencias del sistema, regla de
+spaCy `nmod`/`appos`, léxico de `main` (incoativos, sin «gandula»; benchmarks
+sin sus frases: **207 decisiones**, no comparable con 4.29-4.31). Jobs 3594-3597,
+`compara_models_20261201_1225_sintetic_obert*`.
+
+| KenLM (tabla del sistema) | Aciertos /207 | Graves | Sin traducir | v1 exactas /235 | v2 exactas /128 | manual | 151 |
+|---|---|---|---|---|---|---|---|
+| sistema 2.0.1 | 172 | 0 | 35 | 217 | 100 | 232 | 144 |
+| + sintètic v1 | 183 | 0 | 24 | 219 | 109 | 232 | 144 |
+| + sintètic v2 | 193 | 0 | 14 | 223 | 116 | 232 | 145 |
+| + v1 + v2 | **194** | **0** | **13** | 223 | 116 | 232 | 144 |
+
+Manual idéntico en las cuatro (TER 5,59, GD 1,0000). v2 frente a v1: calces
+13 → 17 (v1+v2: 18), manca(es) 25 → 30 (las frases de carencia), panotxes 6 →
+7; pierde HG2-113 (panotxa, la recupera v1+v2). Ningún grave en ninguna fila.
+
+Cautelas: (1) los benchmarks no son del todo independientes: un 12,7 % de las
+frases de v2 (14,5 % en v1) comparte un trigrama alrededor de la palabra
+ambigua con algún benchmark (colocaciones: «calces de seda/cotó», «manca de
+pluja», «cops de vent»); (2) falta el texto real (`prova_marge_text_real.py
+--alt`), que en 4.29 fue lo que mostró los leves nuevos; (3) el catalán de Qwen
+tiene erratas y algún castellanismo (no filtrados).
+
+**Texto real** (job 3598, `prova_marge_text_real.py --marges 1 --alt
+kenlm_dogv2_sintv2_3_fs_c1 --mostra-de ..._20261126_0844_...json`, misma muestra
+de 2.643 frases de MaCoCu que en 4.29; `prova_marge_text_real_20261201_1237_*`;
+solo v2, decisión del usuario: «me quedaría con v2 solo»). Cambian 193 frases,
+revisadas a mano (por Claude, sin revisión del usuario):
+
+| | Frases |
+|---|---|
+| Traducción nueva correcta | 104 (rentadora → llavadora 34, calces → bragues 18, reeixides → exitoses 17, rentadores → llavadores 16, reeixida 6, panotxes 5, manques 4, deus, fartaneres, manca, panotxa) |
+| Grave del sistema que v2 arregla | 7 (calces = pantalones o frase hecha 5: «cordar-se les calces», «calces curtes», «es cagarien/mullar les calces»; «oblidant-se de les reeixides»; «grup de rentadores, planxadores i cosidores») |
+| Grave nuevo | 12 (calces 8: hombres o prendas históricas —«l'home i les seves calces blaves», La Celestina, Sagarra, «D'aquestes calces han sorgit noms...»—, «En rossellonès les calces són els pantalons», «es caga a les calces», «baixar-se les calces» = rendirse, el título «Les calces al sol»; «Aquestes deus dones»; «la petita panotxa» = apodo; «les rentadores, tan de riu com de bassa» y «Cançó de les rentadores» = lavanderas) |
+| Leve nuevo (se queda la catalana donde el sistema traducía bien) | 54 (reeixida adjetivo 15, rentadores máquina 15, rentadora 7, reeixides adjetivo 5, calces 4, deus manantial 2, manca nombre 2, panotxa 2, manques, panotxes) |
+| Dudosas | 16 (calces 8, rentadores 5, deus «dues deus més de creativitat», «Manca una feina» → «Falta», «els de les panotxes») |
+
+Lectura: muchas más traducciones buenas que el sistema (+104 y 7 graves
+arreglados frente a 54 leves y 12 graves nuevos; en 4.29, con v1: +57, 2
+arreglados, 34 leves, 3 graves). Los graves nuevos se concentran en «calces»
+masculino, histórico o en frases hechas: la ficha de `calces.calca` no cubre
+«calces» = pantalones (DNV, sentido 3) ni las frases hechas, y «portar les
+calces» estaba en `evitar`. Las pérdidas en «reeixida» singular (15 leves, 6
+nuevas) son el efecto de 4.29: las 146 frases del nombre enseñan que «reeixida»
+se queda. Posibles arreglos (sin probar): sentido «pantalones / frases hechas»
+en la ficha de calces y menos peso al nombre de reeixida.
+
+**Regeneración de calces y reeixida** (01/12, petición del usuario; jobs 3599,
+3601-3606). Fichas: calces con un tercer sentido que se queda («pantalones y
+frases hechas»: «cordar-se les calces», «cagar-se a les calces», calces de
+hombre; reparto 0,5 / 0,25 / 0,25) y reeixida con el nombre a 0,3 (antes 0,5).
+Revisadas a mano (Claude) las frases de texto real que cambian:
+
+| Versión de v2 | calces: buenas / graves nuevos / graves arreglados | reeixida(es): buenas / leves |
+|---|---|---|
+| primera (v2a) | 18 / 8 / 5 | 23 / 20 |
+| regenerada (v2b) | 27 / **15** / 1 | **39** / 16 |
+
+El sentido «pantalones» no ayuda: con v2b KenLM traduce más «calces» a
+«bragues» (calces de hombre, «les calces d'un capellà», «anar de calces», el
+verbo «les botes que calces»). Reeixida sí mejora. **Queda v2 = calces de v2a +
+reeixida de v2b** (2.780 frases; ficha de calces como estaba; KenLM anteriores
+guardados en Abaco como `valencia_net_dogv2_sintv2a_3` y `_sintv2b_3`; v2b
+calces en `~/sintetic_obert/dades/`, v2a reeixida en `dades_v2a/`).
+
+| KenLM (tabla del sistema) | Aciertos /207 | Graves | Sin traducir | v1 exactas /235 | v2 exactas /128 | manual | 151 |
+|---|---|---|---|---|---|---|---|
+| sistema 2.0.1 | 172 | 0 | 35 | 217 | 100 | 232 | 144 |
+| + sintètic v2 (final) | **193** | **0** | 14 | 223 | 116 | 232 | 145 |
+
+Texto real (job 3606, `prova_marge_text_real_20261201_1330_*`; las 205 frases
+que cambian coinciden decisión a decisión con v2a en calces y con v2b en
+reeixida, así que la revisión de arriba vale): **120 traducciones nuevas
+correctas, 7 graves del sistema arreglados, 12 graves nuevos (8 de calces),
+50 leves nuevos y 16 dudosas**. Frente al sistema: muchas más traducciones
+buenas, +5 graves netos (casi todos «calces» masculino, histórico o en frases
+hechas; el usuario lo considera asumible).
+
 ## 5. Cautelas
 - Los márgenes y los λ se ajustan **sobre los mismos homógrafos** con los que
   se evalúa: las cifras son optimistas. Hay que confirmarlas en el 151, el

@@ -1,0 +1,76 @@
+{
+  "grup": "fartanera",
+  "tipus": "irresoluble",
+  "entrades_lexic": [
+    "E0614",
+    "E0615"
+  ],
+  "formes_cat": {
+    "fartanera": "sg",
+    "fartaneres": "pl"
+  },
+  "nota": "DNV: 'fartanera' f. 'fartada'; 'fartaner -a' adj. i m. i f. 'fartó' (que menja molt). Les dues lectures existixen.",
+  "sentits": [
+    {
+      "id": "fartanera.fartada",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {
+        "fartanera": "fartada",
+        "fartaneres": "fartades"
+      },
+      "glossa_ca": "Acció de menjar molt, fins a quedar ple; tiberi.",
+      "glossa_es": "atracón, comilona",
+      "glossa_en": "binge, feast (eating a lot)",
+      "contextos": [
+        "fer-se una fartanera de + menjar",
+        "les fartaneres de Nadal",
+        "quina fartanera!"
+      ],
+      "concordanca": "No canvia de gènere.",
+      "exemples": [
+        {
+          "ca": "Després d'aquella fartanera de calçots, ningú no va voler postres.",
+          "va": "Després d'aquella fartada de calçots, ningú no va voler postres."
+        },
+        {
+          "ca": "Després de les fartaneres de Nadal, toca menjar verdura.",
+          "va": "Després de les fartades de Nadal, toca menjar verdura."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "poc comuna",
+      "pes": 0.5,
+      "instruccio": "It is the act of eating far too much (a binge, 'fer-se una fartanera de cireres', 'quina fartanera!'). It is not a dish, a menu, a banquet, a party or a person."
+    },
+    {
+      "id": "fartanera.adj",
+      "tradueix": false,
+      "categoria": "adj",
+      "genere_cat": "f",
+      "formes": {
+        "fartanera": "fartanera",
+        "fartaneres": "fartaneres"
+      },
+      "glossa_ca": "Femení de 'fartaner': que menja molt; golafre.",
+      "glossa_es": "glotona, tragona",
+      "glossa_en": "gluttonous, greedy eater (feminine)",
+      "contextos": [
+        "ser molt fartanera",
+        "una criatura fartanera"
+      ],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {
+          "ca": "La gossa és tan fartanera que s'acaba el menjar del gat.",
+          "va": "La gossa és tan fartanera que s'acaba el menjar del gat."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "poc comuna",
+      "pes": 0.5
+    }
+  ]
+}

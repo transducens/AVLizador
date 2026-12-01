@@ -1,0 +1,73 @@
+{
+  "grup": "calces",
+  "tipus": "irresoluble",
+  "entrades_lexic": [
+    "E0574"
+  ],
+  "formes_cat": {
+    "calces": "pl"
+  },
+  "nota": "Les dues lectures són noms femenins en plural: spaCy no les pot separar.",
+  "sentits": [
+    {
+      "id": "calces.bragues",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {
+        "calces": "bragues"
+      },
+      "glossa_ca": "Peça de roba interior femenina que cobreix la part de baix del tronc.",
+      "glossa_es": "bragas",
+      "glossa_en": "panties, knickers",
+      "contextos": [
+        "unes calces de cotó",
+        "calces i sostenidors",
+        "la roba interior"
+      ],
+      "concordanca": "No canvia: 'unes calces' -> 'unes bragues'.",
+      "exemples": [
+        {
+          "ca": "La botiga de roba interior ha rebaixat les calces de cotó fins a final de mes.",
+          "va": "La botiga de roba interior ha rebaixat les bragues de cotó fins a final de mes."
+        }
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.5,
+      "instruccio": "The context must show beyond doubt that they are women's underwear (knickers): for example together with a bra, in a lingerie shop or section, in the underwear drawer, a pack of knickers. Never stockings, tights, socks or trousers.",
+      "verificar": false
+    },
+    {
+      "id": "calces.calca",
+      "tradueix": false,
+      "categoria": "n",
+      "genere_cat": "f",
+      "formes": {
+        "calces": "calces"
+      },
+      "glossa_ca": "Plural de 'calça': peça de vestir que cobreix la cama o, antigament, de la cintura als peus (calces medievals); també mitges. En la frase feta 'portar les calces', manar a casa.",
+      "glossa_es": "calzas, medias; 'llevar los pantalones' (mandar)",
+      "glossa_en": "hose, breeches (historical); stockings; 'to wear the trousers' (idiom)",
+      "contextos": [
+        "calces de llana dels cavallers",
+        "vestit d'època amb calces i jupó",
+        "calces de seda o de niló fins al genoll"
+      ],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {
+          "ca": "Els cavallers medievals duien calces ajustades de llana.",
+          "va": "Els cavallers medievals duien calces ajustades de llana."
+        }
+      ],
+      "evitar": [
+        "'portar les calces': no és al DNV"
+      ],
+      "notes": "DNV (calça): 1 peça que cobrix el peu i la cama fins al genoll o més amunt; 2 pl. dos calces unides com uns calçons fins a la cintura; 3 pantaló; 4 pl. 'bragues'. És a dir, en valencià 'calces' també vol dir 'bragues': traduir-ho per 'bragues' és decisió del projecte.",
+      "frequencia": "poc comuna",
+      "pes": 0.5
+    }
+  ]
+}

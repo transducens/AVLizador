@@ -1,0 +1,50 @@
+{
+  "grup": "cop",
+  "tipus": "colisio",
+  "entrades_lexic": ["E0667", "E0668", "E1656", "E1659"],
+  "formes_cat": {"cop": "sg", "cops": "pl"},
+  "nota": "Les dues lectures es tradueixen, cadascuna per una paraula distinta: no hi ha cap sentit que es quede igual. El corpus anterior només tenia frases de 'colp'.",
+  "sentits": [
+    {
+      "id": "cop.colp",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "m",
+      "genere_val": "m",
+      "formes": {"cop": "colp", "cops": "colps"},
+      "glossa_ca": "Xoc violent d'un cos contra un altre; també, en sentit figurat, desgràcia sobtada o acció ràpida i decidida.",
+      "glossa_es": "golpe",
+      "glossa_en": "blow, hit, knock",
+      "contextos": ["rebre o donar un cop", "un cop al cap / al genoll", "cop de puny, cop de porta, cop de vent", "cop d'estat, cop de mà", "de cop (sobtadament)", "cop dur (desgràcia)"],
+      "concordanca": "Sense canvi de gènere: 'un cop fort' -> 'un colp fort'.",
+      "exemples": [
+        {"ca": "L'ampolla va rebre un cop i es va esquerdar pel coll.", "va": "L'ampolla va rebre un colp i es va esquerdar pel coll."},
+        {"ca": "Un cop de vent va tombar les cadires de la terrassa.", "va": "Un colp de vent va tombar les cadires de la terrassa."}
+      ],
+      "evitar": ["'cop d'ull' (té una entrada pròpia al lèxic: 'ullada')"],
+      "frequencia": "comuna",
+      "pes": 0.5
+    },
+    {
+      "id": "cop.vegada",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "m",
+      "genere_val": "f",
+      "formes": {"cop": "vegada", "cops": "vegades"},
+      "glossa_ca": "Cada una de les ocasions en què passa una cosa que es repeteix o es pot repetir.",
+      "glossa_es": "vez",
+      "glossa_en": "time, occasion (as in 'three times', 'this time')",
+      "contextos": ["un cop + participi ('un cop acabat')", "aquest cop, l'últim cop, el primer cop", "un altre cop", "molts cops, tres cops", "cada cop més"],
+      "concordanca": "CANVI DE GÈNERE (m -> f): 'un cop' -> 'una vegada', 'aquest cop' -> 'esta vegada', 'un altre cop' -> 'una altra vegada', 'molts cops' -> 'moltes vegades', 'l'últim cop' -> 'l'última vegada', 'dos cops' -> 'dos vegades' ('dos' invariable en el valencià del projecte).",
+      "exemples": [
+        {"ca": "Aquest cop arribarem a l'hora.", "va": "Esta vegada arribarem a l'hora."},
+        {"ca": "L'he vista tres cops aquesta setmana.", "va": "L'he vista tres vegades esta setmana."}
+      ],
+      "evitar": [],
+      "notes": "El DNV no dona a 'colp' el sentit de 'vegada' (té 'de colp' = de sobte): 'vez' -> 'vegada' (gplsi usa 'colp' també per a 'vez', però no és normatiu).",
+      "frequencia": "comuna",
+      "pes": 0.5
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "grup": "manca",
+  "tipus": "irresoluble",
+  "entrades_lexic": ["E0247", "E0248"],
+  "formes_cat": {"manca": "sg", "manques": "pl"},
+  "nota": "Els 'lemas' del lèxic no recullen el verb 'mancar' (manca, manques), però en text real és freqüent.",
+  "sentits": [
+    {
+      "id": "manca.carencia",
+      "tradueix": true,
+      "categoria": "n",
+      "genere_cat": "f",
+      "genere_val": "f",
+      "formes": {"manca": "falta", "manques": "faltes"},
+      "glossa_ca": "Fet de no tenir una cosa que es necessita o que caldria tenir; carència. En plural, deficiències.",
+      "glossa_es": "falta, carencia (en plural: deficiencias)",
+      "glossa_en": "lack, shortage (plural: shortcomings)",
+      "contextos": ["la manca de + nom ('manca de temps, de recursos, de pluja')", "per manca de", "les manques del sistema"],
+      "concordanca": "No canvia de gènere.",
+      "exemples": [
+        {"ca": "La manca de personal obliga a tancar la biblioteca els dissabtes.", "va": "La falta de personal obliga a tancar la biblioteca els dissabtes."},
+        {"ca": "El tribunal va observar manques greus en la documentació presentada.", "va": "El tribunal va observar faltes greus en la documentació presentada."}
+      ],
+      "evitar": [],
+      "notes": "'manques' -> 'faltes' segueix E0248 (abans 'carències').",
+      "frequencia": "comuna",
+      "pes": 0.5
+    },
+    {
+      "id": "manca.verb",
+      "tradueix": false,
+      "categoria": "v",
+      "formes": {"manca": "manca", "manques": "manques"},
+      "glossa_ca": "Formes del verb 'mancar' (ell manca, tu manques; imperatiu 'manca'): faltar, no ser-hi, o no acudir.",
+      "glossa_es": "falta / faltas (verbo faltar)",
+      "glossa_en": "is missing / you are missing (verb)",
+      "contextos": ["hi manca sal", "encara manca una setmana", "no hi manca res", "tu manques sovint a classe"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "Al guisat encara hi manca una mica de sal.", "va": "Al guisat encara hi manca una mica de sal."},
+        {"ca": "Sempre manques a les reunions dels dilluns.", "va": "Sempre manques a les reunions dels dilluns."}
+      ],
+      "evitar": [],
+      "frequencia": "comuna",
+      "pes": 0.3
+    },
+    {
+      "id": "manca.adj",
+      "tradueix": false,
+      "categoria": "adj",
+      "genere_cat": "f",
+      "formes": {"manca": "manca", "manques": "manques"},
+      "glossa_ca": "Femení de 'manc': que no té una mà o un braç, o que no el pot fer servir.",
+      "glossa_es": "manca (sin una mano o un brazo)",
+      "glossa_en": "one-handed, missing a hand or arm (feminine)",
+      "contextos": ["quedar manca", "manca de la mà esquerra"],
+      "concordanca": "No canvia.",
+      "exemples": [
+        {"ca": "Després de l'accident va quedar manca de la mà dreta.", "va": "Després de l'accident va quedar manca de la mà dreta."}
+      ],
+      "evitar": [],
+      "frequencia": "rara",
+      "pes": 0.2
+    }
+  ]
+}

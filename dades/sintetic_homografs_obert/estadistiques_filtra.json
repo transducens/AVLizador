@@ -1,0 +1,38 @@
+{
+  "calces": {
+    "brutes": 412,
+    "filtrades": 388
+  },
+  "cop": {
+    "brutes": 408,
+    "filtrades": 320
+  },
+  "deu": {
+    "brutes": 400,
+    "filtrades": 308
+  },
+  "fartanera": {
+    "brutes": 400,
+    "filtrades": 367
+  },
+  "manca": {
+    "brutes": 412,
+    "filtrades": 335
+  },
+  "nou": {
+    "brutes": 400,
+    "filtrades": 280
+  },
+  "panotxa": {
+    "brutes": 400,
+    "filtrades": 344
+  },
+  "reeixida": {
+    "brutes": 400,
+    "filtrades": 330
+  },
+  "rentadora": {
+    "brutes": 403,
+    "filtrades": 346
+  }
+}
