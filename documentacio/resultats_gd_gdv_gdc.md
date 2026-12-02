@@ -921,3 +921,104 @@ un umbral (casos frontera: «troben» 1.320 / 130, «superen» 253 / 32), el
 registro del BOE, y las colisiones de nombre y verbo («mesures»/«mesuris»)
 también saldrían. Valdría la pena si el GD se usa como recompensa de
 entrenamiento o en textos cortos.
+
+## 11. Apertium como etiquetador del GD (02/12/2026)
+
+Desde el PR #53 (30/11-02/12) el etiquetador del motor es Apertium
+(`apertium-cat`, datos dentro del paquete; `rules/apertium.py`). El GD no
+llama a spaCy directamente: etiqueta con `pos_tagger.etiqueta` y
+`es_participi`, así que **ya usa Apertium** cuando está instalado (spaCy
+solo si falta, con un aviso, o con `AVLIZADOR_ETIQUETADOR=spacy`). Lo que
+cambia: los filtros que la documentación atribuía a spaCy (formas
+verbales, homógrafos declarados, nombres que hacen de participio) los
+decide ahora Apertium. GDV y GDC usan los mismos marcadores.
+
+**Medido en WSL** (Ubuntu 26.04; apertium 3.9.12, lttoolbox 3.8.3, cg3
+1.7.0; spaCy 3.8.18 con `ca_core_news_md`), los dos etiquetadores en el
+mismo proceso, GD global (suma de marcadores); script en el scratchpad de
+la sesión (`compara_gd.py`):
+
+| Corpus | Lado | spaCy occ / or | GD spaCy | Apertium occ / or | GD Apertium | Frases que cambian |
+|---|---|---|---|---|---|---|
+| 151 (154) | val | 277 / 2 | 0,9928 | 294 / 4 | 0,9866 | 18 |
+| 151 (154) | cat | 18 / 275 | 0,0614 | 31 / 280 | **0,0997** | 16 |
+| Manual BOE (246) | val | 646 / 4 | 0,9938 | 657 / 7 | 0,9895 | 18 |
+| Manual BOE (246) | cat | 2 / 786 | 0,0025 | 2 / 791 | 0,0025 | 7 |
+| Manual AVL (212) | val | 473 / 0 | 1,0000 | 485 / 0 | 1,0000 | 16 |
+| Manual AVL (212) | cat | 13 / 472 | 0,0268 | 20 / 473 | 0,0406 | 12 |
+
+**Mejora** (marcadores que spaCy perdía):
+
+- Incoativos valencianos que spaCy no daba como verbo: «establix» ×2,
+  «assumix», «consistix», «excedix», «constituïx», «prosseguix»,
+  «interferix», «insistix», «envellix», «transcendix», «abellix».
+- Subjuntivos valencianos: «vinga», «siga», «haja», «provinga»,
+  «instruïsca», «cessara», «fóra»; y catalanes que spaCy tomaba por nombre
+  propio (el fallo del 28/10): «importin», «afirmin», «arrendin»,
+  «inspeccionin», «sigui» ×4 («o sigui», «Sigui com sigui»), «alterés».
+- «persisteix» en el valenciano de BM-BOE-233: está de verdad en la
+  referencia (forma catalana).
+
+**Empeora**:
+
+- **«després» adverbio cuenta como marcador valenciano: error conocido de
+  Apertium, ACEPTADO** (decisión del usuario, 02/12: el GD se fía de
+  Apertium, «si falla, falla»; E0977 y sus `lemas` son correctos y no se
+  tocan; spaCy queda como opción, `AVLIZADOR_ETIQUETADOR=spacy`). 21 veces
+  en los textos valencianos y 18 en los catalanes; en el catalán del 151
+  cuentan **13 de los 16** «després» en minúscula (el GD pasa de 0,061 a
+  0,100; sin ellos daría 0,060), y en el catalán del manual, 5 de 6.
+
+  *Por qué.* El diccionario de `apertium-cat` tiene «després» como
+  adverbio, como adjetivo (el paradigma `afgan/ès__adj` de «desprès» genera
+  también la variante valenciana con acento agudo) y como participio de
+  «desprendre». El desambiguador elige mal en los contextos más
+  frecuentes:
+  - Detrás de un nombre («quatre anys després,»): la regla 799 de
+    `apertium-cat.cat.rlx`, `REMOVE Adv (-1C N) (0 A LINK 0 Adv) (NOT 1 A)
+    (NOT 1 Verb) (NOT 1 Prep)`, quita el adverbio. Es una regla general
+    para palabras que son adjetivo y adverbio («un cotxe ràpid», «un vent
+    fort»); «després» cae en ella solo por la variante del adjetivo.
+  - Delante de «de» («després de la reunió»): `cg-proc` deja las tres
+    lecturas y el HMM (`apertium-tagger`, que solo ve secuencias de
+    etiquetas) elige el participio («participio + de» es muy probable:
+    «acompanyat de»).
+  - A principio de frase sale como apellido (nombre propio) y no cuenta.
+
+  La lectura dialectal de E0977 es el adjetivo (el participio es la misma
+  palabra), así que el GD la cuenta. Con spaCy era siempre ADV y no contaba
+  nunca. Cambiar los `lemas` para que no cuente obligaría a decir que el
+  adverbio también es adjetivo (falso): no se hace. Posible más adelante:
+  avisar a Apertium (incidencia en `apertium-cat` con los dos ejemplos) y
+  tomar el arreglo al actualizar `apertium-cat`.
+- «establida»/«establerta» con «ser» («va ser establida», «siga
+  establida»): Apertium da adjetivo (participio que no va detrás de
+  «haver»), y las formas verbales exigen VERB/AUX. 3 marcadores
+  valencianos y 2 catalanes menos.
+- «estat» nombre («el seu estat físic») como participio de «ser»: cuenta
+  como catalán en los dos lados de BM-BOE-196 (fallo ya visto en el
+  traductor, `resultats_apertium_etiquetador.md`).
+- «tancada» (BM-AVL-119, «o tancada»), «tancats», «closos», «fes»,
+  «reeixides», «arbres» (BM-AVL-004, «dels l’arbres», errata de la
+  referencia), «confinis»/«finis» (latín, como verbo): casos sueltos.
+
+**Etiqueta vacía**: con spaCy solo salía si spaCy no estaba instalado; con
+Apertium sale en cada palabra que su diccionario no conoce, y una forma
+verbal del léxico con la etiqueta vacía cuenta sin filtro
+(`es_verb_segur`). En estos benchmarks, 0 casos.
+
+**Coste**: en WSL (repositorio en `/mnt/c`), unos 65-100 ms por frase con
+Apertium frente a unos 5-8 ms con spaCy (en el texto valenciano del 151,
+14,3 s frente a 11,0 s, que incluye cargar spaCy; en el catalán, 15,0 s
+frente a 1,1 s). Medir un corpus grande (BOE, 268.000 líneas) costaría
+horas.
+
+**`filtra_valencia.py`** (MaCoCu): con Apertium ya no carga spaCy ni
+calcula los Doc con `nlp.pipe` (no servían para nada). De paso se arregla
+un fallo de `_gd_lot` (desde el 13/11): no etiquetaba las frases cuyo único
+candidato era un nombre del léxico, y entonces la regla del participio no
+actuaba («l’havia rebuda» contaba «rebuda»). Ahora `_gd_lot` da lo mismo
+que `calcula_gd` en las 308 frases del 151, con los dos etiquetadores (antes, 1
+diferencia).
+
+Doctests de `grau_dialectal` y `tests/test_apertium.py` con Apertium: 15/15.

@@ -144,6 +144,31 @@ de les dades, no d'este fitxer). "afecte"/"carinyo"
 sembla un error de dades del lexicó (el mateix patró que "vesprada"/"tard"),
 pendent de confirmar -- cap dels dos es toca ací.
 
+ETIQUETADOR: APERTIUM (02/12/2026). L'etiqueta de cada paraula (categoria,
+`VerbForm`...) la dona `pos_tagger.etiqueta`, la mateixa que el traductor:
+des del 30/11/2026 és Apertium (`apertium-cat`, dades dins del paquet,
+`rules/apertium.py`) i, si no està instal·lat, spaCy amb un avís
+(`AVLIZADOR_ETIQUETADOR=spacy` força spaCy). Les mesures i els casos d'este
+docstring anteriors al 02/12/2026 són amb spaCy; quan diu "spaCy" en un
+filtre (formes verbals, homògrafs, participis), hui és "l'etiquetador".
+Comparat amb spaCy (151, manual BOE i AVL, els dos costats; detall en
+`documentacio/resultats_gd_gdv_gdc.md`, secció 11): compta els incoatius
+valencians que spaCy no donava com a verb ("establix", "assumix") i els
+subjuntius catalans que donava com a nom propi ("importin", "afirmin",
+"sigui"); perd "establida"/"establerta" amb "ser" (Apertium: adjectiu, no
+verb). ERROR CONEGUT D'APERTIUM, ACCEPTAT (decisió de l'usuari, 02/12/2026:
+el GD es fia d'Apertium; E0977 i els seus `lemas` són correctes i no es
+toquen): "després" adverbi compta com a marcador valencià. El diccionari
+d'`apertium-cat` té "després" també com a adjectiu (variant valenciana de
+"desprès", la lectura dialectal d'E0977) i com a participi de
+"desprendre", i el desambiguador tria malament: darrere d'un nom ("anys
+després,") la regla 799 de `apertium-cat.cat.rlx` (REMOVE Adv darrere d'un
+nom segur) lleva l'adverbi; davant de "de" el HMM tria el participi. En el
+català del 151, 13 de 16 "després" compten (GD 0,061 -> 0,100).
+Amb Apertium, una paraula que el diccionari no coneix té l'etiqueta buida
+i, si és una forma verbal del lèxic, compta sense filtre (`es_verb_segur`):
+0 casos en els benchmarks de dalt.
+
 ÚS des de la línia d'ordres (paquet `avlizador` instal·lat; abans,
 `python gd.py` des de `pipeline/09_grau_dialectal/`):
 
@@ -450,8 +475,8 @@ def carrega_formes_dialectals(forcar_recarrega: bool = False) -> Formes:
     orr -= _MARCADORS_NO_FIABLES_REGISTRE
 
     # Homògrafs declarats pel proveïdor (vore `_carrega_homografs`): els
-    # irresolubles no compten mai; els resolubles els decidix spaCy a
-    # `_classifica_token`.
+    # irresolubles no compten mai; els resolubles els decidix l'etiquetador
+    # a `_classifica_token`.
     homografs, irresolubles = _carrega_homografs()
     occ -= irresolubles
     orr -= irresolubles
@@ -467,7 +492,8 @@ def carrega_formes_dialectals(forcar_recarrega: bool = False) -> Formes:
 
 def _tokenitza_amb_pos(text: str) -> list[Token]:
     """Tokenitza `text` amb el tokenitzador de veres del motor (no el
-    `WORD_RE` simple) i, si spaCy esta instal·lat, omple `tok.pos` --
+    `WORD_RE` simple) i omple `tok.pos` amb l'etiquetador del motor
+    (Apertium; spaCy si Apertium no hi és; vore "ETIQUETADOR") --
     necessari per a poder confiar en `Formes.occ_verbal`/`or_verbal`
     (vore "BUG REAL" al docstring del mòdul). Marca noms propis perquè
     tampoc compten com a marcador (una majúscula capturada per casualitat
@@ -514,7 +540,7 @@ def _classifica_token(tok: Token, formes: Formes, tokens: list[Token] | None = N
     seguretat trobats mesurant contra el benchmark real (vore
     `_paraula_per_lookup` per al prefix elidit, i baix per al filtre de
     POS dels marcadors verbals). Amb `tokens` i `i` (la frase i la posició
-    del token), un nom del lèxic que spaCy dona com a participi no compta
+    del token), un nom del lèxic que l'etiquetador dona com a participi no compta
     (13/11/2026, vore `Formes.noms`).
 
     >>> def marques(text):
@@ -533,9 +559,9 @@ def _classifica_token(tok: Token, formes: Formes, tokens: list[Token] | None = N
     es_verb_segur = not tok.pos or tok.pos in ("VERB", "AUX")
 
     # Homògraf declarat pel proveïdor (vore "HOMÒGRAFS ENTRE CATEGORIES" al
-    # docstring del mòdul): només compta si spaCy li dona la categoria de
-    # la lectura dialectal ("manca" NOUN = falta; "manca" VERB/ADJ no).
-    # Sense etiqueta d'spaCy, no compta (preferix fals negatiu).
+    # docstring del mòdul): només compta si l'etiquetador (Apertium o spaCy)
+    # li dona la categoria de la lectura dialectal ("manca" NOUN = falta;
+    # "manca" VERB/ADJ no). Sense etiqueta, no compta (preferix fals negatiu).
     lectura_dialectal = formes.homografs.get(baix)
     if lectura_dialectal is not None and tok.pos not in lectura_dialectal:
         return None

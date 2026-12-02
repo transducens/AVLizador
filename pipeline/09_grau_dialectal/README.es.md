@@ -293,6 +293,36 @@ compartido) y "tancat" siguen contando como marcador falso porque los
 datos no los declaran como homógrafos: se resuelve marcándolos en origen.
 Detalle en el docstring de `gd.py` ("HOMÒGRAFS ENTRE CATEGORIES").
 
+## Etiquetador: Apertium (02/12/2026)
+
+El GD etiqueta con el mismo etiquetador que el traductor
+(`pos_tagger.etiqueta`). Desde el 30/11/2026 es **Apertium**
+(`apertium-cat`, los datos van dentro del paquete); si las herramientas de
+Apertium (`lt-proc`, `cg-proc`, `apertium-tagger`) no están instaladas,
+spaCy, con un aviso (en Windows no hay paquetes: se puede usar WSL; ver la
+guía de instalación). `AVLIZADOR_ETIQUETADOR=spacy` fuerza spaCy. Donde
+este README dice "spaCy" en un filtro (formas verbales, homógrafos), hoy
+es el etiquetador; las medidas de antes del 02/12/2026 son con spaCy.
+
+| Corpus | Lado valenciano (spaCy → Apertium) | Lado catalán (spaCy → Apertium) |
+|---|---|---|
+| Benchmark 151 | 0,9928 → 0,9866 | 0,0614 → 0,0997 |
+| Manual BOE | 0,9938 → 0,9895 | 0,0025 → 0,0025 |
+| Manual AVL | 1,0000 → 1,0000 | 0,0268 → 0,0406 |
+
+Gana los incoativos valencianos ("establix", "assumix") y los subjuntivos
+catalanes que spaCy tomaba por nombre propio ("importin", "sigui").
+
+**Error conocido de Apertium, aceptado** (decisión del usuario, 02/12/2026:
+el GD se fía de Apertium; E0977 y sus `lemas` son correctos y no se
+tocan): "després" adverbio cuenta como marcador valenciano. Apertium tiene
+"després" también como adjetivo (variante valenciana de "desprès", la
+lectura dialectal de E0977) y como participio de "desprendre", y elige mal
+(regla 799 de `apertium-cat.cat.rlx` detrás de un nombre; el HMM delante
+de "de"). En el catalán del 151, 13 de 16 "després" cuentan: casi toda la
+subida del lado catalán viene de ahí. Detalle en
+`documentacio/resultats_gd_gdv_gdc.md`, sección 11.
+
 ## Relación con el resto del proyecto
 
 Pendiente documentado en `CLAUDE.md` (sección "Pendiente") y detallado en

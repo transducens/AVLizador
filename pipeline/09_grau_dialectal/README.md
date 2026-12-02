@@ -292,6 +292,36 @@ formes valencianes ("hui", "faena") i n'inventa l'etiqueta.
 declaren com a homògrafs: es resol marcant-los a l'origen. Detall al
 docstring d'`gd.py` ("HOMÒGRAFS ENTRE CATEGORIES").
 
+## Etiquetador: Apertium (02/12/2026)
+
+El GD etiqueta amb el mateix etiquetador que el traductor
+(`pos_tagger.etiqueta`). Des del 30/11/2026 és **Apertium**
+(`apertium-cat`, les dades van dins del paquet); si les eines d'Apertium
+(`lt-proc`, `cg-proc`, `apertium-tagger`) no estan instal·lades, spaCy, amb
+un avís (en Windows no n'hi ha paquets: es pot fer servir WSL; vore la guia
+d'instal·lació). `AVLIZADOR_ETIQUETADOR=spacy` força spaCy. On este README
+diu "spaCy" en un filtre (formes verbals, homògrafs), hui és
+l'etiquetador; les mesures d'abans del 02/12/2026 són amb spaCy.
+
+| Corpus | Costat valencià (spaCy → Apertium) | Costat català (spaCy → Apertium) |
+|---|---|---|
+| Benchmark 151 | 0,9928 → 0,9866 | 0,0614 → 0,0997 |
+| Manual BOE | 0,9938 → 0,9895 | 0,0025 → 0,0025 |
+| Manual AVL | 1,0000 → 1,0000 | 0,0268 → 0,0406 |
+
+Guanya els incoatius valencians ("establix", "assumix") i els subjuntius
+catalans que spaCy prenia per nom propi ("importin", "sigui").
+
+**Error conegut d'Apertium, acceptat** (decisió de l'usuari, 02/12/2026: el
+GD es fia d'Apertium; E0977 i els seus `lemas` són correctes i no es
+toquen): "després" adverbi compta com a marcador valencià. Apertium té
+"després" també com a adjectiu (variant valenciana de "desprès", la lectura
+dialectal d'E0977) i com a participi de "desprendre", i tria malament
+(regla 799 d'`apertium-cat.cat.rlx` darrere d'un nom; el HMM davant de
+"de"). En el català del 151, 13 de 16 "després" compten: quasi tota la
+pujada del costat català ve d'ací. Detall en
+`documentacio/resultats_gd_gdv_gdc.md`, secció 11.
+
 ## Relació amb la resta del projecte
 
 Pendent documentat a `CLAUDE.md` (secció "Pendiente") i detallat a
