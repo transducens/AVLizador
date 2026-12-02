@@ -37,6 +37,13 @@ Dos passos (vore README.es.md d'esta carpeta):
    i `total_paraules`. Des del 10/11/2026 no crida `calcula_gd` frase a
    frase sinó `_gd_lot` (mateix resultat, ~3 vegades més ràpid).
 
+   Etiquetador (02/12/2026): on diu "spaCy", hui és l'etiquetador del
+   motor, Apertium si està instal·lat (vore `rules/apertium.py`). Amb
+   Apertium no es carrega spaCy ni hi ha lots (`nlp.pipe`): només es
+   manté que s'etiqueten únicament les frases que ho necessiten. Comprovat
+   en les 308 frases del 151: `_gd_lot` = `calcula_gd` amb els dos
+   etiquetadors.
+
 Ús (des de l'arrel del repositori):
     python pipeline/08_traduccio_corpus/macocu/valencia/filtra_valencia.py extreu
     python pipeline/08_traduccio_corpus/macocu/valencia/filtra_valencia.py extreu --limit-mb 200   # prova
@@ -237,10 +244,16 @@ def _inicia_treballador(min_gd: float, min_marcadors: int) -> None:
 
     _MIN_GD, _MIN_MARCADORS = min_gd, min_marcadors
     _FORMES = gd.carrega_formes_dialectals()
-    # spaCy només canvia el resultat de `_classifica_token` en les formes
-    # verbals i els homògrafs; la resta de paraules no el miren.
-    _NECESSITA_SPACY = frozenset(_FORMES.occ_verbal | _FORMES.or_verbal | set(_FORMES.homografs))
-    pos_tagger._carrega_spacy()
+    # L'etiqueta només canvia el resultat de `_classifica_token` en les
+    # formes verbals, els homògrafs i els noms del lèxic (que no compten si
+    # fan de participi: "l'havia rebuda"; faltaven, 02/12/2026); la resta de
+    # paraules no la miren.
+    _NECESSITA_SPACY = frozenset(_FORMES.occ_verbal | _FORMES.or_verbal | set(_FORMES.homografs)
+                                 | _FORMES.noms)
+    # Des del 30/11/2026 l'etiquetador és Apertium (si hi és): spaCy només
+    # es carrega si és ell qui etiqueta (02/12/2026).
+    if not pos_tagger._usa_apertium():
+        pos_tagger._carrega_spacy()
 
 
 class _DocsPrecalculats:
@@ -286,7 +299,9 @@ def _gd_lot(linies: list[str]) -> list[str | None]:
         if cal:  # el mateix text que construïx `pos_tagger.etiqueta`
             pendents.append("".join(t.surface for t in toks).replace("ʼ", "’"))
 
-    nlp = pos_tagger._carrega_spacy()
+    # Amb Apertium (02/12/2026) no hi ha lots: `etiqueta` el crida frase a
+    # frase; només es manté (1). Els Doc d'spaCy, només si etiqueta spaCy.
+    nlp = None if pos_tagger._usa_apertium() else pos_tagger._carrega_spacy()
     if nlp is not None and pendents:
         pos_tagger._NLP = _DocsPrecalculats(nlp, dict(zip(pendents, nlp.pipe(pendents, batch_size=256))))
     try:
@@ -316,7 +331,8 @@ def _gd_lot(linies: list[str]) -> list[str | None]:
             eixida.append(json.dumps(r, ensure_ascii=False))
         return eixida
     finally:
-        pos_tagger._NLP = nlp
+        if nlp is not None:
+            pos_tagger._NLP = nlp
 
 
 def gd(args: argparse.Namespace) -> None:
