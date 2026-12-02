@@ -3,7 +3,7 @@
 > paquet és `src/avlizador/traductor_cat_val/data/` (abans
 > `traductor/data/`). `sync_data.py` és ara `scripts/sync_data.py`. On
 > baix diu `diccionarios/X`, llegiu `dades/lexic/X`. Ací es queden
-> `palabras_traducidas.json` i el seu script.
+> `palabras_traducidas.json`.
 
 # Fonts de dades del traductor — estat 19/10/2026
 
@@ -139,14 +139,6 @@ retirats -- `diccionarios/` és ara, de veres, l'única font de
   castellà) que usa directament `pipeline/05_corpus_boe/analizar_corpus.py`
   per a comptar aparicions al corpus del BOE (informe de puresa
   dialectal del corpus, NO traducció). Sense relació amb `traductor/`.
-  **Regenerat el 19/10/2026** amb `regenera_palabras_traducidas.py`: les
-  entrades `categoria: "palabra"` (1.348, abans 1.261) ara vénen de
-  `diccionarios/lexico_general.json` (font oficial); les 115 entrades
-  `categoria: "toponimo"/"nombre"` es mantenen tal qual del fitxer vell
-  perquè `lexico_general.json` no en porta cap (0 entrades
-  `tipo: "v:top_gva"` en esta entrega) -- decisió explícita de l'usuari,
-  no una llacuna oblidada. Tornar a executar l'script si
-  `lexico_general.json` canvia.
 
 ## Pendent (19/10/2026)
 

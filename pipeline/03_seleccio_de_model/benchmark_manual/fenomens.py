@@ -7,8 +7,7 @@ servir (traductor/data/lexic_general.json i conjugacions_dialectals.json),
 classificada pel seu propi camp:
 
 - lèxic, per `categoria`: LEX_NOM (n), LEX_ADJ (adj), LEX_ADV (adv),
-  LEX_ALTRES (prn, cnjadv, pr, ij...), DEM (det), POS (det de
-  `fuente: "avl_equip"`), NUM (`fuente: "numerales"` o `categoria: "num"`);
+  LEX_ALTRES (prn, cnjadv, pr, ij...), DEM (det), POS (det_pos), NUM (`fuente: "numerales"` o `categoria: "num"`);
 - conjugacions, per `morfologia`: CONJ_IND (pri, pii, fut, cni...),
   CONJ_SUBJ (prs, pis), CONJ_IMP (imp), CONJ_INF (inf), CONJ_PART (pp),
   CONJ_ALTRES (sense morfologia), CONJ_ARREL (verbs d'arrel distinta,
@@ -46,8 +45,8 @@ def _fenomen_lexic(e: dict) -> str:
     cat = e.get("categoria")
     if e.get("fuente") == "numerales" or cat == "num":
         return "NUM"
-    if cat == "det":
-        return "POS" if e.get("fuente") == "avl_equip" else "DEM"
+    if cat in ("det", "det_pos"):
+        return "POS" if cat == "det_pos" else "DEM"
     return {"n": "LEX_NOM", "adj": "LEX_ADJ", "adv": "LEX_ADV"}.get(cat, "LEX_ALTRES")
 
 

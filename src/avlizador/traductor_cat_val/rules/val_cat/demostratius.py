@@ -4,7 +4,7 @@ eixe -> aqueix (i les formes de femení i plural).
 
 **Font: el lèxic del proveïdor (22/10/2026)**, igual que `possessius.py`:
 es lligen les entrades de `traductor/data/lexic_general.json` amb
-`categoria: "det"` que no són possessius (`fuente: "avl_equip"`, vore
+`categoria: "det"` que no són possessius (`categoria: "det_pos"`, vore
 `possessius.py`). Substituïx `demostratius_avl.json`, un paradigma fet a
 mà (30/09/2026) que col·lapsava este/eixe/aqueix cap a "aquest" i
 convertia el neutre "açò" -> "això". Amb el lèxic, "eixe" passa a
@@ -34,7 +34,7 @@ def carrega_demostratius(path: Path = LEXIC_GENERAL_PATH) -> dict[str, str]:
     dades = json.loads(Path(path).read_text(encoding="utf-8"))
     lookup: dict[str, str] = {}
     for entrada in dades:
-        if entrada.get("categoria") != "det" or entrada.get("fuente") == "avl_equip":
+        if entrada.get("categoria") != "det":
             continue
         valenciano = (entrada.get("valenciano") or "").strip().lower()
         catalan = (entrada.get("catalan") or "").strip().lower()
