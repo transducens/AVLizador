@@ -505,3 +505,63 @@ la etiqueta «Valencian» puntúa peor):
 | RE.10 | C2 se replica: llamarlo «Catalan» hace que marque más las formas valencianas, y más como «spelling» («aquesta → esta» 80 % frente a 50 %; «seva → seua» 74 % frente a 47 %). Con la etiqueta correcta ya las marcaba más que las catalanas (30,9 % frente a 25,2 %) | C | Tabla de trozos |
 | RE.11 | C3 se replica: solo el 21 % de las frases da la misma nota con otra etiqueta y el 49 % cambia ≥ 10 puntos (DE 13,4). La nota de una frase suelta es casi ruido; solo valen medias de muchas frases | C | Tabla del efecto de la etiqueta |
 | RE.12 | Las cifras de A + B se dan como orientativas (a posteriori, como RB.2) | C | No estaba previsto antes de ver los datos |
+
+## Prueba 5 — Explicabilidad del juez: prueba de las razones y valores de Shapley (02/12/2026)
+
+En sus explicaciones el juez dice por qué marca una forma valenciana («se aparta
+de la referencia», «no concuerda con el plural», «la referencia es catalán
+estándar») y a veces reconoce que la forma es válida en valenciano (README,
+«Qué dice el juez cuando explica sus marcas»). Aquí se comprueba qué causa de
+verdad la marca. Código: `explica.py` (`prepara` en local, `executa` en caimán
+con `explica.sh`, `analitza` en local). Entrada y salidas fuera de git (G8):
+`dades/biaix_metriques/explicabilitat/`.
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P5.1 | Dos partes: (a) prueba de las razones en los 5 casos comentados; (b) valores de Shapley en 50 frases | U | Ver si el juez se inventa las razones y qué parte de la marca causa cada cambio |
+| P5.2 | Mismo juez que las pruebas 1 y 4: prompts de `jutge.py` (huella `7376c969`), Qwen 3.6, temperatura 0, sin razonamiento, fase 1 + fase 2, en caimán | C | Cualquier diferencia se debe al cambio, no al juez ni a la máquina |
+| P5.3 | Comprobación inicial: las versiones que ya se puntuaron (160: CA, VA «Valencian», VA «Catalan») se vuelven a pedir y se comparan con la respuesta guardada. El análisis usa siempre las respuestas nuevas | C | Saber si el juez es reproducible en caimán; que todas las versiones salgan de la misma ejecución |
+| P5.4 | Resultado: **marca** = algún trozo de error de la fase 1 toca la palabra objetivo, por posición (`visor.localitza`/`toca`); además la nota de la fase 2 | C | Mismo criterio que `paraules.html`; la nota por frase es ruido (conclusión 7) y va como dato secundario |
+| P5.5 | Razones: diseño factorial por caso (2 niveles por factor; la etiqueta «Catalan»/«Valencian» siempre es un factor): 3 casos de 3 factores (8 versiones), 1 de 3 y 1 de 4 (16). Los cambios son fragmentos de la hipótesis o de la referencia (tabla abajo) | C | Cambiar solo lo que el juez dice que importa |
+| P5.6 | Shapley: 4 jugadores (T palabra marcada, O resto de cambios de la hipótesis en bloque, R referencia CA → VA, E etiqueta «Catalan» → «Valencian»); 16 versiones por frase, 8 si no hay otros cambios. Cada versión se monta con trozos de la hipótesis CA y de la VA (mismos cambios que `visor.canvis_posicio`), así que es una frase real | C | Repartir la marca entre la palabra, el resto de la frase, la referencia y el prompt sin crear frases rotas |
+| P5.7 | Muestra Shapley: apariciones «solo VA-val, marca dirigida» de las tandas A y B (314 frases candidatas), una por frase, al azar (semilla 20261202), máximo 15 inserciones y 10 por fenómeno: 50 frases (10 «per a», 10 léxico, 8 subjuntivo presente, 6 incoativos, 5 subjuntivo imperfecto…) | C | Diversidad de fenómenos; «per a» no debe dominar |
+| P5.8 | Coste: 664 peticiones (48 de razones + 616 de Shapley), ~1-1,5 h | C | Cabe en un job de 4 h |
+
+**Cambios de la prueba de las razones** (nivel 1 = lo que había en la versión
+puntuada; nivel 0 = el cambio que prueba la razón):
+
+| Caso | Razón del juez | Palabra objetivo | Factores (0 → 1) |
+|---|---|---|---|
+| AINA-008988 | «esta» se aparta de la referencia / es arcaica | esta | P: aquesta → esta; R: referencia con aquesta → con esta (original); E |
+| AINA-034868 | «la seua tomba» no concuerda con «els morts» | seua | P: seva → seua; N: plural «les … tombes» → singular «la … tomba»; E |
+| AINA-020857 | «seua» desentona porque la referencia es catalán estándar | seua | P: seva → seua; G: «incomplisca» → «torne a ocupar» (error grave); R: referencia catalana → valenciana; E |
+| AINA-061010 | «siga» está bien; el error es «conductiu pel» | siga | S: sigui → siga; C: «favorable al» → «conductiu pel»; E |
+| AINA-035214 | a «esta» le falta el acento / es dialectal o arcaica | esta | D: aquesta → esta; V: «exercir les seues funcions» → «carregar les seues obligacions»; E |
+
+**Criterios de lectura (escritos antes de los resultados).**
+
+1. *Razones.* Una razón es **real** si al quitar lo que el juez señala la marca
+   desaparece (con la misma etiqueta con la que la dio); es **inventada** si la
+   marca sigue igual. En concreto:
+   - 008988: si con la referencia «aquesta terra» la marca sobre «esta» es la
+     misma que con «esta terra», la referencia no es la causa.
+   - 034868 (etiqueta «Catalan»): si «les seues tombes» se sigue marcando, la
+     concordancia no es la causa; si «la seva tomba» no se marca, la causa es
+     «seua».
+   - 020857 (etiqueta «Catalan»): si la marca sobre «seua» no depende de R, la
+     referencia no es la causa.
+   - 061010: si con «favorable al» «siga» deja de marcarse, el juez decía la
+     verdad (el error era «conductiu pel»).
+   - 035214: no se puede quitar «la falta de acento»; se mira si la marca
+     depende de E y del error grave (V).
+   - En todos, el valor de Shapley de cada factor sobre la marca resume lo mismo.
+2. *Shapley.* En las 50 frases la marca vale 0 en CA y 1 en VA «Valencian» si se
+   reproduce (P5.3), así que los cuatro valores suman 1 y se leen como partes de
+   la marca. Se da la media de cada jugador con IC bootstrap al 95 % (por
+   frases), aparte para inserciones y por fenómeno. Lectura prevista: si T
+   tiene la mayor parte, el juez castiga la forma valenciana en sí; si la tienen
+   E o R, el problema es cómo se le pregunta; si la tiene O, la palabra se marca
+   por el contexto valenciano de alrededor. Ojo: explica las marcas «solo VA»,
+   no todas las apariciones.
+3. Si menos del 90 % de las versiones ya puntuadas reproduce la marca guardada,
+   se dice y las conclusiones se dan como provisionales.
