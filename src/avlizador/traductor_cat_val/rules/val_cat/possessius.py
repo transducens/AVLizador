@@ -5,9 +5,9 @@ possessius.py -- Possessius àtons febles i femenins: meua/teua/seua
 Font de dades (19/10/2026): `traductor/data/lexic_general.json` (còpia
 de `lexico_general.json`), el MATEIX fitxer que fa servir `lexic.py` --
 l'usuari va enganxar les 12 files de l'antic `posesivos_cat_val.json`
-dins de `lexico_general.json` directament (`categoria: "det"`,
-`tipo: "v:lexic_val_avl"`, `fuente: "avl_equip"`). **Esta regla filtra
-expressament per `fuente == "avl_equip"`**, no només per `categoria ==
+dins de `lexico_general.json` directament (`categoria: "det_pos"`,
+`fuente: "avlizador_equip"`). **Esta regla filtra
+expressament per `categoria == "det_pos"`**, no només per `categoria ==
 "det"`: la categoria "det" també la fan servir els demostratius dins del
 mateix fitxer, i `lexic.py` els deixa fora expressament (cada un amb el
 seu propi mòdul) -- confondre'ls ací tornaria a barrejar les dos coses.
@@ -42,7 +42,7 @@ def _carrega_possessius(path: Path = LEXIC_GENERAL_PATH) -> dict[str, str]:
     dades = json.loads(Path(path).read_text(encoding="utf-8"))
     lookup: dict[str, str] = {}
     for entrada in dades:
-        if entrada.get("fuente") != "avl_equip":
+        if entrada.get("categoria") != "det_pos":
             continue
         valenciano = entrada["valenciano"].strip().lower()
         catalan = entrada["catalan"].strip()

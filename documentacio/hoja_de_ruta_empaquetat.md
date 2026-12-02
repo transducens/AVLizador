@@ -80,8 +80,7 @@ tests/                    test_doctests.py (todos los módulos) + test_api_cli.p
   `avlizador.grau_dialectal.gd`.
 - Rutas: `ARREL / "traductor" / "data"` → `src/avlizador/traductor_cat_val/data`
   (`fenomens.py`, `construeix_boe_dialectal.py`); `DIR_ML` de
-  `construeix_benchmark_sistema_final.py` → `pipeline/03_seleccio_de_model/model_llengua/`;
-  `regenera_palabras_traducidas.py` → `dades/lexic/`.
+  `construeix_benchmark_sistema_final.py` → `pipeline/03_seleccio_de_model/model_llengua/`.
 - `evalua_models.py` importa las métricas de `avlizador.avaluacio.metriques`
   (ya no las define).
 - `avalua_sistema_final.py` es ahora una llamada a `avlizador avalua` con

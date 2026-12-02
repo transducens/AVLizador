@@ -4,7 +4,7 @@ aqueix -> eixe (i les formes de femení i plural).
 
 **Font: el lèxic del proveïdor (22/10/2026)**, igual que `possessius.py`:
 es lligen les entrades de `traductor/data/lexic_general.json` amb
-`categoria: "det"` que no són possessius (`fuente: "avl_equip"`, vore
+`categoria: "det"` que no són possessius (`categoria: "det_pos"`, vore
 `possessius.py`) -- E1619-E1626 a l'entrega del 21/10/2026. Substituïx
 `demostratius_avl.json`, un paradigma fet a mà (30/09/2026).
 
@@ -37,7 +37,7 @@ def carrega_demostratius_invers(path: Path = LEXIC_GENERAL_PATH) -> dict[str, st
     dades = json.loads(Path(path).read_text(encoding="utf-8"))
     lookup: dict[str, str] = {}
     for entrada in dades:
-        if entrada.get("categoria") != "det" or entrada.get("fuente") == "avl_equip":
+        if entrada.get("categoria") != "det":
             continue
         catalan = (entrada.get("catalan") or "").strip().lower()
         valenciano = (entrada.get("valenciano") or "").strip().lower()

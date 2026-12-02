@@ -4,7 +4,7 @@ meva/teva/seva (oriental) -> meua/teua/seua (occidental). Mateix fitxer
 font que `rules/val_cat/possessius.py` (`traductor/data/lexic_general.json`,
 còpia de `lexico_general.json` -- l'usuari va enganxar les 12 files de
 l'antic `posesivos_cat_val.json` ací dins el 19/10/2026), sense copiar-lo
--- nomes indexat per `catalan`. **Filtra per `fuente == "avl_equip"`**
+-- nomes indexat per `catalan`. **Filtra per `categoria == "det_pos"`**
 (no només `categoria == "det"`, que també fan servir els demostratius
 dins del mateix fitxer -- vore docstring de `rules/val_cat/possessius.py`),
 amb el mateix filtre de número (`_mateix_nombre`) que ja evitava el
@@ -40,7 +40,7 @@ def carrega_possessius_invers(path: Path = LEXIC_GENERAL_PATH) -> dict[str, str]
     dades = json.loads(path.read_text(encoding="utf-8"))
     lookup: dict[str, str] = {}
     for entrada in dades:
-        if entrada.get("fuente") != "avl_equip":
+        if entrada.get("categoria") != "det_pos":
             continue
         valenciano = entrada["valenciano"].strip().lower()
         catalan = entrada["catalan"].strip().lower()
