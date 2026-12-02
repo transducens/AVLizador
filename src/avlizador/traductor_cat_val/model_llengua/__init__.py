@@ -23,9 +23,9 @@ es pregunta res al model ni genera text: només puntua frases.
 
 Sistema per tipus de punt (decisió de l'usuari, 23/10/2026):
 - `colisio` ("cop", "cops"): el model de llengua.
-- `irresoluble` ("calces", "gandula", "gandules"): dos capes. (1) spaCy, si
-  dona una categoria que només té l'altra lectura ("molt gandula": ADJ ->
-  no es tradueix; `punts.decisio_spacy`); (2) si no, el model, que només
+- `irresoluble` ("calces", "gandula", "gandules"): dos capes. (1) l'etiqueta
+  (Apertium; fins al 30/11/2026, spaCy), si dona una categoria que només té l'altra lectura ("molt gandula": ADJ ->
+  no es tradueix; `punts.decisio_etiqueta`); (2) si no, el model, que només
   canvia el motor si guanya per més de `marge` (5; des del 05/11/2026, vore
   `per_defecte` més avall). Primer es va descartar
   el model ací (no separava "gandules" tumbona/persona), però la causa era
@@ -70,8 +70,8 @@ Criteri (`Criteri`); el valor per defecte és el millor de l'avaluació del
   que ve DESPRÉS de la paraula, condicionat a la paraula; deixa fora el
   terme "com de freqüent és la paraula ací", on hi ha el biaix del model
   cap a la forma catalana).
-- `spacy_irresolubles`: la capa 1 d'spaCy per als irresolubles.
-- `model_irresolubles`: el model també per als irresolubles quan spaCy no
+- `etiqueta_irresolubles`: la capa 1 (etiqueta) per als irresolubles.
+- `model_irresolubles`: el model també per als irresolubles quan l'etiqueta no
   decidix (per defecte `True`; amb `False` es queda el motor i el model ni
   es crida).
 """
@@ -81,7 +81,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 
 from ..rules import detokenize
-from .punts import TIPUS_PER_DEFECTE, Punt, base_neutra, carrega_punts, decisio_spacy, detecta, frases_candidates
+from .punts import TIPUS_PER_DEFECTE, Punt, base_neutra, carrega_punts, decisio_etiqueta, detecta, frases_candidates
 
 # Concordança dels candidats: "motor" = la frase de cada candidat la fa
 # `aplica_candidat` amb la regla de concordança (spaCy + fitxer
@@ -99,12 +99,12 @@ class Criteri:
     marge: float = 2.0  # 05/11/2026, decisió de l'usuari (abans 5,0 amb `per_defecte="motor"`)
     tipus: tuple[str, ...] = TIPUS_PER_DEFECTE
     puntuacio: str = "frase"
-    spacy_irresolubles: bool = True
-    # La mateixa capa d'spaCy per als resolubles ("deu", "reeixida"): fins
+    etiqueta_irresolubles: bool = True
+    # La mateixa capa d'etiqueta per als resolubles ("deu", "reeixida"): fins
     # al 19/11/2026 el model podia canviar el que spaCy ja havia descartat
     # ("per deu estats" -> "per brollador estats"; 812 -> 4.000 frases
     # d'AINA amb "brollador" de la 1.2.0 a la 2.0.0).
-    spacy_resolubles: bool = True
+    etiqueta_resolubles: bool = True
     model_irresolubles: bool = True  # decisió de l'usuari, 23/10/2026 (després de corregir E0592)
     # Què es queda quan el model no guanya per més de `marge`: "catala" (la
     # paraula catalana sense traduir, si és un dels candidats; decisió de
@@ -218,8 +218,8 @@ def tria(punt: Punt, criteri: Criteri) -> str | None:
     >>> p.puntuacions = {"hamaca": {"lp": -1.0, "n": 9, "prior": 0.0},
     ...                  "gandula": {"lp": -50.0, "n": 9, "prior": 0.0}}
     >>> tria(p, Criteri()), p.decidit
-    ('gandula', 'spacy')
-    >>> tria(p, Criteri(spacy_irresolubles=False, model_irresolubles=True)), p.decidit
+    ('gandula', 'etiqueta')
+    >>> tria(p, Criteri(etiqueta_irresolubles=False, model_irresolubles=True)), p.decidit
     ('hamaca', 'model')
 
     Sense el model als irresolubles (`model_irresolubles=False`): spaCy i,
@@ -230,11 +230,11 @@ def tria(punt: Punt, criteri: Criteri) -> str | None:
     ('hamaca', 'motor')
     """
     criteri = criteri_del_punt(punt, criteri)
-    if ((punt.tipus == "irresoluble" and criteri.spacy_irresolubles)
-            or (punt.tipus == "resoluble" and criteri.spacy_resolubles)):
-        decisio = decisio_spacy(punt)
+    if ((punt.tipus == "irresoluble" and criteri.etiqueta_irresolubles)
+            or (punt.tipus == "resoluble" and criteri.etiqueta_resolubles)):
+        decisio = decisio_etiqueta(punt)
         if decisio is not None:
-            punt.decidit = "spacy"
+            punt.decidit = "etiqueta"
             return decisio
     usa_model = punt.tipus in criteri.tipus and (punt.tipus != "irresoluble" or criteri.model_irresolubles)
     if not punt.puntuacions or not usa_model:

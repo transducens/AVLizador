@@ -306,13 +306,15 @@ class LexicInversRule:
     >>> tradueix("Va ser el darrer viatge.")
     "Va ser l'últim viatge."
 
-    Límit conegut: si spaCy no sap el gènere de la paraula nova, el
-    determinant es queda com estava (vore `pos_tagger.genere_de`):
+    Si no se sap el gènere de la paraula nova, el determinant es queda com
+    estava (vore `pos_tagger.genere_de`). Amb spaCy passava ací ("el
+    dacsa", "el bresquilla"); el diccionari d'Apertium sí que en sap el
+    gènere (30/11/2026):
 
     >>> tradueix("Mengem el blat de moro cada estiu.")
-    'Mengem el dacsa cada estiu.'
+    'Mengem la dacsa cada estiu.'
     >>> tradueix("Menjo el préssec.")
-    'Menjo el bresquilla.'
+    'Menjo la bresquilla.'
 
     Homògrafs del lèxic (`homonimia_lexica`). Des del 29/10/2026 "nou" i
     "manca" són irresolubles (els `lemas` diuen que l'adjectiu també fa de

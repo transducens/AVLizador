@@ -34,13 +34,17 @@ traductor_cat_val/
 │                             motor solo con el aviso AvisSenseModelLlengua), translate_cat_val_motor
 ├── translate_invers.py       cat→val (sistema principal y motor solo)
 ├── translate.py              val→cat: fuera de la API pública; el GD usa sus cargadores
-├── data/                     SOLO los dos ficheros del léxico (copias que genera
-│   │                         scripts/sync_data.py desde dades/lexic/; no editar a mano):
+├── data/                     copias que genera scripts/sync_data.py; no editar a mano:
 │   ├── lexic_general.json          léxico, numerales, posesivos, demostrativos, homógrafos
-│   └── conjugacions_dialectals.json  formas verbales
+│   ├── conjugacions_dialectals.json  formas verbales (los dos, desde dades/lexic/)
+│   ├── catalan_sin_top_loc_prefijos_participios.txt  diccionario morfológico (género)
+│   └── apertium/             ficheros compilados de apertium-cat para el etiquetador (desde
+│                             apertium/apertium-cat/; 02/12/2026)
 ├── rules/
 │   ├── __init__.py           Token, tokenize/detokenize, apóstrofos, concordancia, homógrafos
-│   ├── pos_tagger.py         spaCy (ca_core_news_md, si no sm): categoría, género, lema, forma verbal
+│   ├── pos_tagger.py         etiquetado: categoría, género, lema, forma verbal (Apertium; sin
+│   │                         Apertium, spaCy); spaCy hace el parser de dependencias
+│   ├── apertium.py           las cadenas de Apertium (lt-proc | cg-proc | apertium-tagger)
 │   ├── cat_val/              motor catalán → valenciano (11 capas, ver rules/cat_val/README.es.md)
 │   └── val_cat/              motor valenciano → catalán (aparcado desde el 20/10; lo usa el GD)
 └── model_llengua/            homógrafos cat→val: KenLM + clasificador (extra [kenlm])
@@ -57,15 +61,15 @@ por preguntas, aparcadas).
 ```
 texto catalán
   │
-  ├─ 1. tokenize() + pos_tagger.etiqueta() — spaCy una sola vez por frase
+  ├─ 1. tokenize() + pos_tagger.etiqueta() — Apertium (o spaCy) una sola vez por frase
   │      (sin marca_noms_propis: en cat→val las palabras en mayúscula también se traducen)
   │
   ├─ 2. MOTOR (rules/cat_val/engine.py, RuleEngineInvers) — cada capa salta lo ya traducido:
   │      LexicInversRule ............ pares del léxico; `canonica` en caso de duda; frases de 2-3
   │                                   palabras ("blat de moro" → dacsa); homógrafos resolubles con
-  │                                   spaCy; concordancia y apóstrofo del artículo
+  │                                   la etiqueta; concordancia y apóstrofo del artículo
   │      ConjugacionsDictInversRule . formas verbales, incoativos incluidos (serveix → servix);
-  │                                   con lectura no verbal, solo si spaCy dice verbo
+  │                                   con lectura no verbal, solo si la etiqueta dice verbo
   │      PossessiusInversRule ....... meva → meua
   │      NumeralsInversRule ......... vuitanta → huitanta
   │      ConcordancaDosDuesInversRule les dues → les dos
@@ -76,7 +80,7 @@ texto catalán
   └─ 3. model_llengua (translate_cat_val_kenlm) — solo si hay una palabra ambigua del léxico:
          cop / cops (colision_homonima) ........ KenLM puntúa "Una vegada…" frente a "Un colp…";
                                                    si gana por menos de 2, decide el clasificador de sentido
-         homógrafos (homonimia_lexica: nou, manca, calces, gandula…) spaCy por categoría de los
+         homógrafos (homonimia_lexica: nou, manca, calces, gandula…) la etiqueta por categoría de los
                                                    `lemas` y pronombre personal delante; si no, KenLM
                                                    (margen 1 con la catalana por defecto; si gana por menos
                                                    de 2 y la palabra tiene clasificador, decide este)
@@ -90,7 +94,7 @@ del motor: `rules/cat_val/README.es.md`.
 ```python
 from avlizador.traductor_cat_val import translate_cat_val, translate_cat_val_motor
 translate_cat_val("Un cop acabada la reunió.")         # sistema principal: motor + KenLM (extra [kenlm]; modelo de Hugging Face)
-translate_cat_val_motor("Aquest xiquet és molt bo.")   # motor solo (spaCy, sin modelo)
+translate_cat_val_motor("Aquest xiquet és molt bo.")   # motor solo (etiquetador, sin modelo)
 ```
 
 ```bash

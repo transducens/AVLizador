@@ -53,7 +53,7 @@ Repository = "https://github.com/transducens/AVLizador"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"avlizador.traductor_cat_val" = ["data/*.json", "data/*.txt"]
+"avlizador.traductor_cat_val" = ["data/*.json", "data/*.txt", "data/apertium/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

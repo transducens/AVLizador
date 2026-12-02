@@ -64,7 +64,7 @@ Peces:
   irresolubles i 0,75 en les col·lisions, desempat < 2 amb el classificador: si KenLM
   guanya per menys de 2, decidix el classificador de la paraula (si en té);
   si no, la regla de sempre.
-- `punts.decisio_spacy`: abans del model, spaCy descarta lectures
+- `punts.decisio_etiqueta`: abans del model, l'etiqueta (Apertium; fins al 30/11/2026, spaCy) descarta lectures
   impossibles; des del 13/11/2026 també si la paraula d'abans és un pronom
   personal ("Tu manques de paciència": verb, no nom), i un NUM darrere de
   "una" no és el numeral ("una nou": decidix el model). spaCy etiqueta el
@@ -379,7 +379,7 @@ gplsi 1.544 → 1.547; manual, 151 i BOE sense canvis. Perd "manca" verb
 **Concordança amb el determinant (03/11/2026)**: si spaCy dona ADJ a la
 paraula ambigua i el seu gènere no és el del determinant d'abans ("una
 nou", "les nous"), la capa d'spaCy no decidix i passa al model
-(`punts.decisio_spacy`). Amb NUM no (un numeral fa de nom amb qualsevol
+(`punts.decisio_etiqueta`). Amb NUM no (un numeral fa de nom amb qualsevol
 article: "la nou" = la jugadora del dorsal nou). Homògrafs v2 122 → 124,
 manual 227 → 228, homògrafs 233 igual. Detall en
 `pipeline/03_seleccio_de_model/traces/README.md`.

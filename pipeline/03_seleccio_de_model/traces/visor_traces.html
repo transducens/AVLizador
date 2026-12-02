@@ -113,6 +113,15 @@ const num = x => (x === null || x === undefined) ? "—" : Number(x).toFixed(2).
 function carrega(d) {
   if (Array.isArray(d)) d = {traces: d};
   DADES = d; TRACES = d.traces || [];
+  // Trazas de antes del 01/12/2026 (etiquetador spaCy): claves "spacy" y decidit "spacy".
+  for (const t of TRACES) {
+    if (t.spacy && !t.etiquetador) t.etiquetador = t.spacy;
+    for (const w of t.paraules || []) if (w.etiquetador_i === undefined) w.etiquetador_i = w.spacy_i;
+    for (const p of t.postprocessat.punts || []) {
+      if (p.spacy && !p.etiqueta) p.etiqueta = p.spacy;
+      if (p.decidit === "spacy") p.decidit = "etiqueta";
+    }
+  }
   document.getElementById("meta").textContent =
     `${TRACES.length} frases` + (d.generat ? ` · generado ${d.generat}` : "");
   SEL = TRACES.some(t => (t.postprocessat.punts || []).length && t.referencia) ? -1 : 0; pintaLlista();
@@ -150,11 +159,11 @@ function vesA(id) {
 }
 
 function pintaResum() {
-  const DEC = {spacy: "spaCy", model: nomModel(), motor: "motor", catala: "catalana", sentit: "sentido"};
+  const DEC = {etiqueta: "etiqueta", model: nomModel(), motor: "motor", catala: "catalana", sentit: "sentido"};
   const perParaula = {}, punts = [];
   for (const t of TRACES) for (const p of t.postprocessat.punts || []) {
     punts.push([t, p]);
-    const k = p.paraula.toLowerCase(), r = perParaula[k] ??= {n: 0, ok: 0, ko: 0, nd: 0, spacy: 0, model: 0, motor: 0, tipus: p.tipus};
+    const k = p.paraula.toLowerCase(), r = perParaula[k] ??= {n: 0, ok: 0, ko: 0, nd: 0, etiqueta: 0, model: 0, motor: 0, tipus: p.tipus};
     r.n++; r[p.decidit] = (r[p.decidit] || 0) + 1;
     if (p.encert === true) r.ok++; else if (p.encert === false) r.ko++; else r.nd++;
   }
@@ -168,9 +177,9 @@ function pintaResum() {
       <span class="k">Quién decide</span><span class="v">${Object.entries(DEC).map(([k, v]) => `${v}: ${punts.filter(([, p]) => p.decidit === k).length}`).join(" · ")}</span>
     </div><p class="legend">Acierto = el candidato elegido es el único de los dos que aparece en la referencia. "Sin decidir" = la referencia no usa ninguno de los candidatos, o usa los dos.</p></section>`;
 
-  h += `<section><h2>Por palabra</h2><div class="tablewrap"><table><thead><tr><th>palabra</th><th>tipo</th><th>apariciones</th><th>aciertos</th><th>fallos</th><th>sin decidir</th><th>decide spaCy</th><th>decide ${esc(nomModel())}</th><th>decide el motor</th></tr></thead><tbody>`;
+  h += `<section><h2>Por palabra</h2><div class="tablewrap"><table><thead><tr><th>palabra</th><th>tipo</th><th>apariciones</th><th>aciertos</th><th>fallos</th><th>sin decidir</th><th>decide la etiqueta</th><th>decide ${esc(nomModel())}</th><th>decide el motor</th></tr></thead><tbody>`;
   for (const [k, r] of Object.entries(perParaula).sort((a, b) => b[1].n - a[1].n))
-    h += `<tr><td><b>${esc(k)}</b></td><td>${esc(r.tipus)}</td><td>${r.n}</td><td style="color:var(--ok)">${r.ok}</td><td style="color:var(--ko)">${r.ko || ""}</td><td class="muted">${r.nd || ""}</td><td>${r.spacy || ""}</td><td>${r.model || ""}</td><td>${r.motor || ""}</td></tr>`;
+    h += `<tr><td><b>${esc(k)}</b></td><td>${esc(r.tipus)}</td><td>${r.n}</td><td style="color:var(--ok)">${r.ok}</td><td style="color:var(--ko)">${r.ko || ""}</td><td class="muted">${r.nd || ""}</td><td>${r.etiqueta || ""}</td><td>${r.model || ""}</td><td>${r.motor || ""}</td></tr>`;
   h += `</tbody></table></div></section>`;
 
   // diferencias de puntuación frente al margen
@@ -188,8 +197,8 @@ function pintaResum() {
   h += `</tbody></table></div></section>`;
 
   const fallos = punts.filter(([, p]) => p.encert === false);
-  h += `<section><h2>Fallos <span class="n">· ${fallos.length}</span></h2>${fallos.length ? `<div class="tablewrap"><table><thead><tr><th>frase</th><th>palabra</th><th>elegida</th><th>referencia</th><th>decide</th><th>spaCy</th><th>diferencia</th><th>explicación</th></tr></thead><tbody>` +
-    fallos.map(([t, p]) => `<tr><td><a href="#" onclick="vesA('${esc(t.id)}');return false">${esc(t.id)}</a></td><td><b>${esc(p.paraula)}</b></td><td>${esc(p.tria)}</td><td>${esc((p.referencia || []).join(", "))}</td><td>${esc(DEC[p.decidit] || p.decidit)}</td><td class="mono">${esc(p.spacy.pos)}</td><td class="mono">${num(p.diferencia)}</td><td class="why">${esc(p.explicacio)}</td></tr>`).join("") +
+  h += `<section><h2>Fallos <span class="n">· ${fallos.length}</span></h2>${fallos.length ? `<div class="tablewrap"><table><thead><tr><th>frase</th><th>palabra</th><th>elegida</th><th>referencia</th><th>decide</th><th>etiqueta</th><th>diferencia</th><th>explicación</th></tr></thead><tbody>` +
+    fallos.map(([t, p]) => `<tr><td><a href="#" onclick="vesA('${esc(t.id)}');return false">${esc(t.id)}</a></td><td><b>${esc(p.paraula)}</b></td><td>${esc(p.tria)}</td><td>${esc((p.referencia || []).join(", "))}</td><td>${esc(DEC[p.decidit] || p.decidit)}</td><td class="mono">${esc(p.etiqueta.pos)}</td><td class="mono">${num(p.diferencia)}</td><td class="why">${esc(p.explicacio)}</td></tr>`).join("") +
     `</tbody></table></div>` : '<p class="muted">Ningún fallo.</p>'}</section>`;
   document.getElementById("detall").innerHTML = h;
 }
@@ -216,7 +225,7 @@ function marcaCanvis(base, nova) {
 function pintaDetall(t) {
   const el = document.getElementById("detall");
   if (!t) { el.innerHTML = '<div class="empty">Sin frase seleccionada.</div>'; return; }
-  const sp = t.spacy.paraules;
+  const sp = t.etiquetador.paraules;
   let h = `<section><h2>${esc(t.id)} ${t.exacta === true ? '<span class="badge b-ok">igual que la referencia</span>' : t.exacta === false ? '<span class="badge b-ko">distinta de la referencia</span>' : ""}</h2>
     <div class="frases">
       <span class="k">Origen</span><span class="v">${esc(t.origen)}</span>
@@ -225,15 +234,15 @@ function pintaDetall(t) {
       ${t.referencia ? `<span class="k">Referencia</span><span class="v">${marcaCanvis(t.final, t.referencia)}</span>` : ""}
     </div></section>`;
 
-  // 1. spaCy + diccionario
-  h += `<section><h2>1. spaCy y diccionario <span class="n">· ${esc(t.spacy.model || "")} ${esc(t.spacy.versio || "")}</span></h2>
-    <p class="legend">En <b style="color:var(--used)">azul</b>, lo que el traductor usa de spaCy: la categoría (POS), el lema y los rasgos
-    ${[...USADOS].map(r => `<span class="chip used">${r}</span>`).join("")}. El resto de rasgos los calcula spaCy pero el traductor no los mira
+  // 1. etiquetador + diccionario
+  h += `<section><h2>1. Etiquetador y diccionario <span class="n">· ${esc(t.etiquetador.model || "")} ${esc(t.etiquetador.versio || "")}</span></h2>
+    <p class="legend">En <b style="color:var(--used)">azul</b>, lo que el traductor usa del etiquetador: la categoría (POS), el lema y los rasgos
+    ${[...USADOS].map(r => `<span class="chip used">${r}</span>`).join("")}. El resto de rasgos los calcula el etiquetador pero el traductor no los mira
     (<span class="chip">Mood</span> se guarda pero ninguna regla lo consulta).</p>
-    <div class="tablewrap"><table><thead><tr><th>#</th><th>palabra</th><th>POS</th><th>etiqueta</th><th>lema</th><th>rasgos de spaCy</th><th>en el diccionario</th><th>resultado</th></tr></thead><tbody>`;
+    <div class="tablewrap"><table><thead><tr><th>#</th><th>palabra</th><th>POS</th><th>etiqueta</th><th>lema</th><th>rasgos</th><th>en el diccionario</th><th>resultado</th></tr></thead><tbody>`;
   for (const p of t.paraules) {
     if (!p.es_paraula) continue;
-    const s = p.spacy_i !== null && p.spacy_i !== undefined ? sp[p.spacy_i] : null;
+    const s = p.etiquetador_i !== null && p.etiquetador_i !== undefined ? sp[p.etiquetador_i] : null;
     const rasgos = s ? Object.entries(s.rasgos).map(([k, v]) => `<span class="chip ${USADOS.has(k) ? "used" : ""}">${esc(k)}=${esc(v)}</span>`).join("") : '<span class="muted">sin emparejar</span>';
     const d = p.diccionari, dic = [];
     for (const c of d.capes) {
@@ -276,12 +285,12 @@ function pintaDetall(t) {
   if (post.criteri && post.criteri.formula)
     h += `<p class="legend"><b>Cómo puntúa:</b> ${esc(post.criteri.formula)}; λ = ${num(post.criteri.lam)}. El modelo solo traduce (o cambia la elección del motor) si gana por más de <b>${num(post.criteri.marge)}</b>. Modelo: ${esc(post.criteri.model)}; concordancia: ${esc(post.criteri.concordanca)}.${post.criteri.context ? ` Cada frase se puntúa detrás del párrafo: <i>${esc(post.criteri.context)}</i>` : " Sin párrafo de contexto."}</p>`;
   for (const p of post.punts || []) {
-    const s = p.spacy;
+    const s = p.etiqueta;
     const conPunts = p.candidats.filter(c => c.puntuacio !== undefined);
     const min = Math.min(...conPunts.map(c => c.puntuacio)), max = Math.max(...conPunts.map(c => c.puntuacio));
     h += `<div class="punt"><h3>«${esc(p.prefix + p.paraula)}» <span class="badge b-flor">${esc(p.tipus)}</span>
         <span class="muted" style="font-weight:normal">· candidatos del léxico: ${esc(p.candidats_lexic.join(" / "))} · elección del motor: <b>${esc(p.motor ?? "ninguna")}</b></span></h3>
-      <div class="why">spaCy: <span class="pos used">${esc(s.pos)}</span> (categoría ${esc(s.categoria ?? "—")}) · lectura dialectal: <b>${esc(s.categoria_dialectal ?? "—")}</b> · lecturas del léxico (<span class="mono">lemas</span>): ${esc(JSON.stringify(s.lectures))}${s.decisio ? ` · <b>spaCy decide: ${esc(s.decisio)}</b>` : ""}</div>
+      <div class="why">Etiqueta: <span class="pos used">${esc(s.pos)}</span> (categoría ${esc(s.categoria ?? "—")}) · lectura dialectal: <b>${esc(s.categoria_dialectal ?? "—")}</b> · lecturas del léxico (<span class="mono">lemas</span>): ${esc(JSON.stringify(s.lectures))}${s.decisio ? ` · <b>la etiqueta decide: ${esc(s.decisio)}</b>` : ""}</div>
       <div class="tablewrap"><table style="margin-top:8px"><thead><tr><th></th><th>candidato</th><th>frase que recibe el modelo</th><th>lp</th><th>prior</th><th>puntuación</th><th></th></tr></thead><tbody>`;
     for (const c of p.candidats) {
       const w = c.puntuacio !== undefined && max > min ? (c.puntuacio - min) / (max - min) * 100 : (c.puntuacio !== undefined ? 100 : 0);
@@ -291,7 +300,7 @@ function pintaDetall(t) {
         <td>${c.puntuacio !== undefined ? `<div class="bar"><span style="width:${Math.max(4, w)}%"></span></div>` : '<span class="muted">sin modelo</span>'}</td></tr>`;
     }
     h += `</tbody></table></div>
-      <div class="decision"><b>Decide: ${esc({spacy: "spaCy", model: post.criteri.nom_model || "el modelo", motor: "el motor", catala: "la catalana por defecto", sentit: "el clasificador de sentido"}[p.decidit] || p.decidit)}</b> → <b>${esc(p.tria)}</b>
+      <div class="decision"><b>Decide: ${esc({etiqueta: "la etiqueta", model: post.criteri.nom_model || "el modelo", motor: "el motor", catala: "la catalana por defecto", sentit: "el clasificador de sentido"}[p.decidit] || p.decidit)}</b> → <b>${esc(p.tria)}</b>
         ${p.encert === true ? '<span class="badge b-ok">acierto</span>' : p.encert === false ? '<span class="badge b-ko">fallo</span>' : ""}
         ${p.referencia ? `<span class="why"> · la referencia usa: ${esc(p.referencia.join(", ") || "ninguno")}</span>` : ""}
         ${p.diferencia !== null && p.diferencia !== undefined ? ` · diferencia ${num(p.diferencia)} (margen ${num(p.marge)})` : ""}

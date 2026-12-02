@@ -1,9 +1,9 @@
 """
 traca_traduccio.py -- Traça completa d'una traducció català -> valencià
-(02/11/2026): què fa spaCy amb cada paraula, què troba en el diccionari,
+(02/11/2026): què fa l'etiquetador (Apertium) amb cada paraula, què troba en el diccionari,
 què canvia cada capa del motor (i per què NO canvia una paraula que sí
 que està en el diccionari) i, si hi ha paraules ambigües, tot el
-postprocessat amb el model de llengua: la decisió d'spaCy, les frases que
+postprocessat amb el model de llengua: la decisió de l'etiqueta, les frases que
 rep el model, les seues puntuacions, el classificador de sentit i la tria
 final. Des del 18/11/2026 (2.0.0) usa el sistema del paquet, KenLM + el
 classificador de sentit amb `CRITERI_KENLM`; `--model flor` reproduïx el
@@ -68,10 +68,10 @@ CAPES = {
     "ConcordancaGenereSnRule": "Concordancia de género",
 }
 
-# Rasgos de spaCy que el traductor copia al Token y usa (pos_tagger.etiqueta).
+# Rasgos del etiquetador que el traductor copia al Token y usa (pos_tagger.etiqueta).
 RASGOS_USADOS = {
     "POS": "categoría: filtros de las conjugaciones y de los homógrafos, incoativos, "
-           "'per a' y la decisión de spaCy en las palabras ambiguas",
+           "'per a' y la decisión de la etiqueta en las palabras ambiguas",
     "lemma": "incoativos (el lema tiene que acabar en -ir y estar en las conjugaciones)",
     "Gender": "concordancia del artículo tras cambiar una palabra y candidatos del modelo",
     "VerbForm": "participios usados como adjetivo (conjugaciones) e infinitivo ('per a')",
@@ -85,7 +85,6 @@ class Recursos:
     def __init__(self, model: str | None = "kenlm"):
         self.motor = RuleEngineInvers()
         self.capes = {type(r).__name__: r for r in self.motor._regles}
-        self.nlp = pos_tagger._carrega_spacy()
         self.lexic_cru = self._index(json.loads((DATA / "lexic_general.json").read_text(encoding="utf-8")))
         conj = json.loads((DATA / "conjugacions_dialectals.json").read_text(encoding="utf-8"))
         self.conj_cru = self._index(conj["entradas"])
@@ -124,18 +123,31 @@ class Recursos:
         return idx
 
 
-# ─── 1. spaCy ────────────────────────────────────────────────────────────────
+# ─── 1. Etiquetador ──────────────────────────────────────────────────────────
 
-def analisi_spacy(rec: Recursos, tokens) -> tuple[list[dict], dict[int, int]]:
-    """Todas las palabras de spaCy con todos sus rasgos, y qué palabra de
-    spaCy le toca a cada token nuestro. El emparejamiento es EL MISMO que
-    `pos_tagger.etiqueta`: la primera palabra de spaCy con el mismo texto
-    (no la de la misma posición)."""
+def etiquetador() -> tuple[str, str]:
+    """(nombre, versión) del etiquetador que usa el traductor: Apertium, o
+    spaCy con `AVLIZADOR_ETIQUETADOR=spacy` (o sin Apertium instalado)."""
+    if pos_tagger._usa_apertium():
+        return "Apertium (apertium-cat)", ""
+    meta = pos_tagger._carrega_spacy().meta
+    return meta.get("name", ""), meta.get("version", "")
+
+
+def analisi_etiquetador(tokens) -> tuple[list[dict], dict[int, int]]:
+    """Todas las palabras del etiquetador con todos sus rasgos, y qué
+    palabra le toca a cada token nuestro. El análisis y el emparejamiento
+    son LOS MISMOS que en `pos_tagger.etiqueta`: el texto sin los espacios
+    de los extremos, y la palabra que cae dentro del token (por posición)."""
     text = "".join(t.surface for t in tokens).replace("ʼ", "’")
-    doc = rec.nlp(text)
+    doc, desp = pos_tagger._analitza_sense_espais(text)
+    if doc is None:
+        return [], {}
     paraules = [{
-        "i": d.i, "text": d.text, "inici": d.idx, "pos": d.pos_, "tag": d.tag_,
-        "lema": d.lemma_, "rasgos": d.morph.to_dict(),
+        "i": d.i, "text": d.text, "inici": d.idx + desp, "pos": d.pos_, "tag": getattr(d, "tag_", ""),
+        "lema": d.lemma_,
+        "rasgos": {k: ",".join(v) if isinstance(v, list) else v
+                   for k, v in (d.morph.items() if isinstance(d.morph, dict) else d.morph.to_dict().items())},
     } for d in doc]
     emparellament = {}
     for n, tok in enumerate(tokens):
@@ -147,9 +159,14 @@ def analisi_spacy(rec: Recursos, tokens) -> tuple[list[dict], dict[int, int]]:
         sufix_resta = separa_sufix_elidit(buscada)
         if sufix_resta is not None:
             candidates.append(sufix_resta[0].lower())
-        dt = next((d for b in candidates for d in doc if d.text.lower() == b), None)
-        if dt is not None:
-            emparellament[n] = dt.i
+        fi = tok.start + len(tok.surface)
+        dins = [p for p in paraules if tok.start <= p["inici"] < fi]
+        trobada = next((p for b in candidates for p in dins if p["text"].lower() == b), None)
+        if trobada is None:
+            inici = fi - len(buscada)
+            trobada = next((p for p in paraules if p["inici"] <= inici < p["inici"] + len(p["text"])), None)
+        if trobada is not None:
+            emparellament[n] = trobada["i"]
     return paraules, emparellament
 
 
@@ -235,16 +252,16 @@ def motiu_sense_canvi(rec: Recursos, tok, dicc: dict) -> str | None:
     paraula = (prefix_resta[1] if prefix_resta else tok.surface).lower()
     for c in dicc["capes"]:
         if c["capa"] == "Léxico" and not homograf_compatible(tok.pos, paraula, L._homografs):
-            return (f"Léxico: homógrafo; solo se cambia si spaCy da {'/'.join(c.get('homografo_exige', []))}, "
-                    f"y spaCy da {tok.pos or '—'}")
+            return (f"Léxico: homógrafo; solo se cambia si la etiqueta es {'/'.join(c.get('homografo_exige', []))}, "
+                    f"y es {tok.pos or '—'}")
         if c["capa"] == "Conjugaciones":
             if c["exige_verbo"]:
                 es_part = tok.pos == "ADJ" and tok.verb_form == "Part"
                 if tok.pos not in ("VERB", "AUX") and not es_part:
                     return (f"Conjugaciones: la forma también puede no ser verbo (o es de raíz distinta); "
-                            f"solo se cambia si spaCy da VERB/AUX o participio, y spaCy da {tok.pos or '—'}")
+                            f"solo se cambia si la etiqueta es VERB/AUX o participio, y es {tok.pos or '—'}")
             elif tok.pos == "PROPN":
-                return "Conjugaciones: spaCy la etiqueta como nombre propio (PROPN) y no se cambia"
+                return "Conjugaciones: el etiquetador la da como nombre propio (PROPN) y no se cambia"
     if dicc["capes"] and tok.translated.lower() == tok.surface.lower():
         candidats = {str(c.get("candidat", "")).lower() for c in dicc["capes"]}
         if tok.surface.lower() in candidats:
@@ -265,7 +282,7 @@ def traca_postprocessat(rec: Recursos, text: str, tokens_motor) -> dict:
         tradueix_cat_val_ml,
     )
     from avlizador.traductor_cat_val.model_llengua.punts import (
-        _CATEGORIA_PER_POS, base_neutra, decisio_spacy, detecta, frases_candidates,
+        _CATEGORIA_PER_POS, base_neutra, decisio_etiqueta, detecta, frases_candidates,
     )
 
     criteri = rec.criteri
@@ -305,8 +322,8 @@ def traca_postprocessat(rec: Recursos, text: str, tokens_motor) -> dict:
 
     punts = []
     for punt in trobats:
-        cat_spacy = _CATEGORIA_PER_POS.get(punt.pos)
-        d_spacy = decisio_spacy(punt) if punt.tipus == "irresoluble" and criteri.spacy_irresolubles else None
+        cat_etiqueta = _CATEGORIA_PER_POS.get(punt.pos)
+        d_etiqueta = decisio_etiqueta(punt) if punt.tipus == "irresoluble" and criteri.etiqueta_irresolubles else None
         c_punt = criteri_del_punt(punt, criteri)
         # todas las variantes que ve el modelo (las mismas llamadas)
         variants = {}
@@ -330,12 +347,12 @@ def traca_postprocessat(rec: Recursos, text: str, tokens_motor) -> dict:
             else:
                 fila["frase"] = punt.frases.get(c)
             candidats.append(fila)
-        explicacio, diferencia = _explica(punt, c_punt, cat_spacy, d_spacy, _valor, rec.nom_model)
+        explicacio, diferencia = _explica(punt, c_punt, cat_etiqueta, _valor, rec.nom_model)
         punts.append({
             "i": punt.index, "paraula": punt.paraula, "prefix": punt.prefix, "tipus": punt.tipus,
             "candidats_lexic": punt.candidats, "motor": punt.motor, "tria": punt.tria, "decidit": punt.decidit,
-            "spacy": {"pos": punt.pos, "categoria": cat_spacy, "categoria_dialectal": punt.categoria,
-                      "lectures": [sorted(l) for l in punt.lectures], "decisio": d_spacy},
+            "etiqueta": {"pos": punt.pos, "categoria": cat_etiqueta, "categoria_dialectal": punt.categoria,
+                         "lectures": [sorted(l) for l in punt.lectures], "decisio": d_etiqueta},
             "candidats": candidats, "diferencia": diferencia, "marge": criteri.marge, "lam": c_punt.lam,
             "sentit": punt.sentit,
             "explicacio": explicacio,
@@ -358,18 +375,18 @@ def traca_postprocessat(rec: Recursos, text: str, tokens_motor) -> dict:
     }
 
 
-def _explica(punt, criteri, cat_spacy, d_spacy, _valor, nom="el modelo") -> tuple[str, float | None]:
+def _explica(punt, criteri, cat_etiqueta, _valor, nom="el modelo") -> tuple[str, float | None]:
     """Por qué se elige cada candidato, en palabras (sigue el orden de `tria`)."""
-    if punt.decidit == "spacy":
-        return (f"spaCy da {punt.pos} ({cat_spacy}), y la lectura dialectal es '{punt.categoria}': "
+    if punt.decidit == "etiqueta":
+        return (f"La etiqueta es {punt.pos} ({cat_etiqueta}), y la lectura dialectal es '{punt.categoria}': "
                 f"ese sentido no es posible → se deja la palabra catalana '{punt.tria}' sin preguntar a {nom}"), None
     if not punt.puntuacions:
         return f"este tipo de palabra no se manda a {nom}: se queda la elección del motor", None
     previ = ""
     if (punt.tipus == "irresoluble" and punt.pos == "ADJ" and punt.genere and punt.genere_det
-            and punt.genere != punt.genere_det and cat_spacy != punt.categoria):
-        previ = (f"spaCy da ADJ ({punt.genere}), pero el determinante de delante es {punt.genere_det}: "
-                 f"no puede ser el adjetivo, así que no se hace caso a spaCy y decide {nom}. ")
+            and punt.genere != punt.genere_det and cat_etiqueta != punt.categoria):
+        previ = (f"La etiqueta es ADJ ({punt.genere}), pero el determinante de delante es {punt.genere_det}: "
+                 f"no puede ser el adjetivo, así que no se hace caso a la etiqueta y decide {nom}. ")
     valors = {c: _valor(d, criteri, False) for c, d in punt.puntuacions.items()}
     millor = max(valors, key=valors.get)
     segon = max((v for c, v in valors.items() if c != millor), default=valors[millor])
@@ -404,7 +421,7 @@ def _explica(punt, criteri, cat_spacy, d_spacy, _valor, nom="el modelo") -> tupl
 def traca(rec: Recursos, text: str, id_: str = "", referencia: str | None = None) -> dict:
     tokens = tokenize(text)
     pos_tagger.etiqueta(tokens)
-    paraules_spacy, emparellament = analisi_spacy(rec, tokens)
+    paraules_etiq, emparellament = analisi_etiquetador(tokens)
 
     dicc = [info_diccionari(rec, t) for t in tokens]
     passos = traca_motor(rec, tokens)
@@ -423,30 +440,18 @@ def traca(rec: Recursos, text: str, id_: str = "", referencia: str | None = None
         es_paraula = tok.surface[:1].isalpha()
         fila = {
             "i": i, "superficie": tok.surface, "traduccio": tok.translated,
-            "spacy_i": emparellament.get(i), "pos": tok.pos, "lema": tok.lemma, "genere": tok.gender,
+            "etiquetador_i": emparellament.get(i), "pos": tok.pos, "lema": tok.lemma, "genere": tok.gender,
             "mode": tok.mood, "verb_form": tok.verb_form, "es_paraula": es_paraula,
             "diccionari": dicc[i], "capes": capa_de.get(i, []),
         }
-        if es_paraula and fila["spacy_i"] is not None and paraules_spacy[fila["spacy_i"]]["inici"] != tok.start:
-            # Etiqueta prestada de otra aparición: solo avisa si la suya propia sería distinta.
-            usada = paraules_spacy[fila["spacy_i"]]
-            propia = next((s for s in paraules_spacy if s["inici"] <= tok.start < s["inici"] + len(s["text"])
-                           and s["text"].lower() == usada["text"].lower()), None)
-            if propia and (propia["pos"], propia["lema"], propia["rasgos"]) != (usada["pos"], usada["lema"], usada["rasgos"]):
-                fila["avis_emparellament"] = (
-                    f"el traductor usa la etiqueta de otra aparición de '{usada['text']}' ({usada['pos']}, "
-                    f"{usada['lema']}); la de esta posición sería {propia['pos']}, {propia['lema']}, "
-                    + ",".join(f"{k}={v}" for k, v in propia["rasgos"].items()))
-                fila["spacy_propia_i"] = propia["i"]
         if es_paraula and not fila["capes"]:
             fila["motiu"] = motiu_sense_canvi(rec, tok, dicc[i])
         files.append(fila)
 
+    nom_etiq, versio_etiq = etiquetador()
     resultat = {
         "id": id_, "origen": text, "motor": text_motor,
-        "spacy": {"model": rec.nlp.meta.get("name", "") if rec.nlp else None,
-                  "versio": rec.nlp.meta.get("version", "") if rec.nlp else None,
-                  "paraules": paraules_spacy},
+        "etiquetador": {"model": nom_etiq, "versio": versio_etiq, "paraules": paraules_etiq},
         "paraules": files, "passos_motor": passos,
     }
     if rec.model is not None:
@@ -490,13 +495,13 @@ def imprimeix(t: dict) -> None:
     w = print
     w("=" * 100)
     w(f"FRASE {t['id']}: {t['origen']}")
-    w("\n1. SPACY Y DICCIONARIO " + "─" * 60)
+    w("\n1. ETIQUETADOR Y DICCIONARIO " + "─" * 53)
     w(f"   {'#':>3}  {'palabra':<16} {'POS':<6} {'lema':<14} {'rasgos':<34} diccionario / capa")
-    sp = t["spacy"]["paraules"]
+    sp = t["etiquetador"]["paraules"]
     for f in t["paraules"]:
         if not f["es_paraula"]:
             continue
-        rasgos = sp[f["spacy_i"]]["rasgos"] if f["spacy_i"] is not None else {}
+        rasgos = sp[f["etiquetador_i"]]["rasgos"] if f["etiquetador_i"] is not None else {}
         rasgos_txt = ",".join(f"{k}={v}" + ("*" if k in RASGOS_USADOS else "") for k, v in rasgos.items())
         d = f["diccionari"]
         info = []
@@ -513,8 +518,6 @@ def imprimeix(t: dict) -> None:
             info.append(f"sin cambio: {f['motiu']}")
         w(f"   {f['i']:>3}  {f['superficie']:<16} {f['pos']:<6} {f['lema']:<14} {rasgos_txt[:34]:<34} "
           + (" | ".join(info) if info else "—"))
-        if f.get("avis_emparellament"):
-            w(f"        ⚠ {f['avis_emparellament']}")
     w("   (* = rasgo que usa el traductor; el lema y la POS también)")
     w("\n2. MOTOR " + "─" * 74)
     for p in t["passos_motor"]:
@@ -529,9 +532,9 @@ def imprimeix(t: dict) -> None:
         w(f"   Criterio: margen {cr.get('marge')}, por defecto {cr.get('per_defecte')}, λ {cr.get('lam')}"
           f" (colisiones {cr.get('lam_colisio')}), desempate {cr.get('desempat')}; puntuación = lp − λ × prior")
     for p in post.get("punts", []):
-        s = p["spacy"]
+        s = p["etiqueta"]
         w(f"   · '{p['paraula']}' ({p['tipus']}): candidatos {p['candidats_lexic']}, motor: {p['motor']}")
-        w(f"     spaCy: {s['pos']} ({s['categoria']}); lectura dialectal: {s['categoria_dialectal']}; "
+        w(f"     Etiqueta: {s['pos']} ({s['categoria']}); lectura dialectal: {s['categoria_dialectal']}; "
           f"lecturas: {s['lectures']}; λ {p.get('lam')}"
           + (f"; clasificador de sentido: {p['sentit']}" if p.get("sentit") else ""))
         for c in p["candidats"]:
@@ -611,7 +614,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, help="Solo las N primeras frases.")
     parser.add_argument("--nomes-ambigues", action="store_true",
                         help="Solo las frases que pasan por el postprocesado (palabras ambiguas).")
-    parser.add_argument("--motor", action="store_true", help="Sin modelo: solo spaCy, diccionario y motor.")
+    parser.add_argument("--motor", action="store_true", help="Sin modelo: solo etiquetador, diccionario y motor.")
     parser.add_argument("--model", choices=["kenlm", "flor"], default="kenlm",
                         help="kenlm (el sistema del paquet, per defecte) o flor (el d'abans de la 2.0.0; cal torch).")
     parser.add_argument("--json", type=Path, help="Guarda las trazas en JSON.")

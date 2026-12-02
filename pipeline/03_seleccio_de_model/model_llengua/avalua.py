@@ -18,7 +18,7 @@ irresoluble.
     python pipeline/03_seleccio_de_model/model_llengua/avalua.py                    # graella per defecte
     python pipeline/03_seleccio_de_model/model_llengua/avalua.py --models projecte-aina/FLOR-760M BSC-LT/salamandra-2b
     python pipeline/03_seleccio_de_model/model_llengua/avalua.py --lams 0 0.5 1 --normes suma mitjana --marges 0 2 5 \\
-        --concordances motor variants --puntuacions frase dreta --spacy-irresolubles si no
+        --concordances motor variants --puntuacions frase dreta --etiqueta-irresolubles si no
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def main() -> None:
     ap.add_argument("--marges", nargs="+", type=float, default=[0.0, 5.0])
     ap.add_argument("--concordances", nargs="+", default=[CONCORDANCA_PER_DEFECTE], choices=["motor", "variants"])
     ap.add_argument("--puntuacions", nargs="+", default=["frase", "dreta"], choices=["frase", "dreta"])
-    ap.add_argument("--spacy-irresolubles", nargs="+", default=["si", "no"], choices=["si", "no"])
+    ap.add_argument("--etiqueta-irresolubles", nargs="+", default=["si", "no"], choices=["si", "no"])
     ap.add_argument("--model-irresolubles", nargs="+", default=["si", "no"], choices=["si", "no"])
     ap.add_argument("--fils", type=int, default=None, help="fils de CPU per a torch")
     ap.add_argument("--benchmark", type=Path, default=BENCHMARK)
@@ -91,7 +91,7 @@ def main() -> None:
     if args.per_defecte:
         args.lams, args.normes, args.marges = [d.lam], [d.norma], [d.marge]
         args.concordances, args.puntuacions = [CONCORDANCA_PER_DEFECTE], [d.puntuacio]
-        args.spacy_irresolubles = ["si" if d.spacy_irresolubles else "no"]
+        args.etiqueta_irresolubles = ["si" if d.etiqueta_irresolubles else "no"]
         args.model_irresolubles = ["si", "no"]
 
     items = json.loads(args.benchmark.read_text(encoding="utf-8"))["frases"]
@@ -121,10 +121,10 @@ def main() -> None:
                 primer = False
 
             for lam, norma, marge, punt_, sp, mi in itertools.product(
-                    args.lams, args.normes, args.marges, args.puntuacions, args.spacy_irresolubles,
+                    args.lams, args.normes, args.marges, args.puntuacions, args.etiqueta_irresolubles,
                     args.model_irresolubles):
                 criteri = Criteri(lam=lam, norma=norma, marge=marge, tipus=TIPUS, puntuacio=punt_,
-                                  spacy_irresolubles=sp == "si", model_irresolubles=mi == "si")
+                                  etiqueta_irresolubles=sp == "si", model_irresolubles=mi == "si")
                 for f, (it, text_motor, punts) in zip(files, puntuats):
                     f["text_ml"] = aplica_tries(text_motor, punts, criteri)
                     f["tria_ml"] = punts[0].tria if punts else None

@@ -11,7 +11,7 @@ Se instala como un paquete de Python, `avlizador`, con dos herramientas:
 
 | Herramienta | Qué hace | Importación |
 |---|---|---|
-| **Traductor catalán → valenciano** | Motor de reglas con los diccionarios del proyecto y spaCy, más un modelo de lenguaje de n-gramas (KenLM) y un clasificador de sentido que resuelven las palabras ambiguas ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Cuando un nombre cambia de género ("el préssec" → "la bresquilla"), hace concordar el determinante, los adjetivos y el atributo | `avlizador.traductor_cat_val` |
+| **Traductor catalán → valenciano** | Motor de reglas con los diccionarios del proyecto y el etiquetador de Apertium, más un modelo de lenguaje de n-gramas (KenLM) y un clasificador de sentido que resuelven las palabras ambiguas ("cop" → *colp* o *vegada*, "nou" → *nou* o *anou*). Cuando un nombre cambia de género ("el préssec" → "la bresquilla"), hace concordar el determinante, los adjetivos y el atributo | `avlizador.traductor_cat_val` |
 | **Grado Dialectal** (GD, GDV, GDC) | Índices de 0 a 1 que dicen si un texto es valenciano o catalán | `avlizador.grau_dialectal` |
 
 Funciona **solo con CPU**, sin GPU ni servicios externos: está pensado para
@@ -37,9 +37,43 @@ pip install ".[kenlm]"
 - Sin KenLM o sin sus ficheros funciona solo el motor de reglas: el
   traductor lo usa y avisa una vez de que falta el modelo
   (`AvisSenseModelLlengua`).
-- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo.
+- El modelo catalán de spaCy (`ca_core_news_md`) se instala solo. Hace el
+  análisis sintáctico y los lemas de los modelos entrenados; el etiquetado
+  lo hace Apertium (ver [Etiquetador](#etiquetador-apertium)).
 - `[avaluacio]` añade `sacrebleu` para evaluar con los benchmarks; `[dev]`,
   `pytest`.
+
+### Etiquetador (Apertium)
+
+La categoría, el género, el tiempo verbal y el lema de cada palabra, que
+consultan las reglas, los da Apertium: el analizador morfológico de
+[`apertium-cat`](https://github.com/apertium/apertium-cat), su gramática de
+restricciones y su desambiguador estadístico. Los datos de `apertium-cat`,
+ya compilados, están en el repositorio ([`apertium/`](apertium/README.md),
+GPL 2.0); las herramientas (`lt-proc`, `cg-proc` y
+`apertium-tagger`, programas en C++) se instalan aparte y el paquete las
+llama como procesos externos. En Debian y Ubuntu, con el repositorio
+*nightly* de Apertium:
+
+```bash
+curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
+sudo apt-get install apertium lttoolbox cg3
+```
+
+- Los tres ficheros compilados que usa el traductor van también dentro
+  del paquete (`data/apertium/`, copiados desde `apertium/apertium-cat/`
+  por `scripts/sync_data.py`): funciona igual con `pip install .` y con
+  `pip install -e .`. La variable `AVLIZADOR_APERTIUM_DIR` puede dar otra
+  carpeta.
+- Probado con apertium 3.9.12, lttoolbox 3.8.3 y cg3 1.7.0 (los ficheros
+  compilados son de estas versiones). Con otras, si las herramientas no
+  leen los ficheros, el traductor lo detecta al arrancar; se pueden
+  recompilar (ver [`apertium/README.md`](apertium/README.md)).
+- Sin Apertium, el etiquetado lo hace spaCy y el traductor avisa una vez.
+  `AVLIZADOR_ETIQUETADOR=spacy` fuerza spaCy aunque Apertium esté. Las dos
+  opciones dan resultados casi iguales en los benchmarks; con Apertium la
+  traducción es más lenta (~15 ms por frase, frente a ~4 ms con spaCy) (ver
+  [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md)).
 
 ### Modelo de lenguaje
 
@@ -208,6 +242,10 @@ de antes, ya no incluido) y el motor solo, del 13/11/2026:
 | Motor + FLOR-760M (hasta la 1.2.0) | 231/458 (50,4 %) | 90,98 | 96,33 | 5,59 | 5,97 |
 | Motor solo | 218/458 (47,6 %) | 90,49 | 96,08 | 5,90 | 6,27 |
 
+Con Apertium como etiquetador (01/12/2026, KenLM de la revisión `1aee462`):
+motor + KenLM 230/458 (TER 5,61), motor solo 216/458; detalle en
+[`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md).
+
 Por partes (2.0.1): BOE 35/246 (BLEU 84,01, TER 9,21) y AVL 197/212
 (BLEU 99,10, TER 0,41). La versión 1.2.0 (FLOR) sacaba 33 y 195
 (228/458).
@@ -311,7 +349,7 @@ de la API pública.
 
 ## Licencia
 
-[GNU GPL 2.0 o posterior](LICENSE) (GPL-2.0-or-later), desde el
+[GNU GPL 2.0](LICENSE) (GPL-2.0-or-later), desde el
 26/11/2026: el código y los datos propios del proyecto (el léxico de
 `dades/lexic/`, recopilado a mano por el equipo, y los benchmarks). Las
 versiones publicadas hasta la 2.0.1 incluida son Apache 2.0. Las piezas de
@@ -321,6 +359,11 @@ terceros mantienen su licencia y se detallan en [`NOTICE`](NOTICE):
   (`catalan_sin_top_loc_prefijos_participios.txt`) viene de Apertium
   ([`apertium-cat`](https://github.com/apertium/apertium-cat)), con
   licencia **GPL 2.0**: es el motivo de la licencia GPL de AVLizador;
+- `apertium/apertium-cat/`: las fuentes de `apertium-cat` (commit `e2df914`,
+  sin cambios) y dos ficheros compilados de ellas, que usa el etiquetador,
+  también **GPL 2.0** (con su `COPYING` y `AUTHORS`; ver
+  [`apertium/README.md`](apertium/README.md)); los tres ficheros que usa
+  el etiquetador van también dentro del paquete;
 
 - el modelo catalán de spaCy (`ca_core_news_md`) es **GPL 3.0**: no se
   incluye, pip lo instala como dependencia, y quien lo redistribuya tiene

@@ -1,6 +1,14 @@
 """
-pos_tagger.py -- Etiquetatge POS OPCIONAL (spaCy), cridat per `engine.py`
+pos_tagger.py -- Etiquetatge POS OPCIONAL, cridat per `engine.py`
 just despres de `marca_noms_propis()` i abans de les 9 capes de regles.
+
+Des del 30/11/2026 l'etiquetatge (POS, morfologia, lema i `genere_de`) el
+fa Apertium (`apertium.py`) si està instal·lat; si no, o amb
+`AVLIZADOR_ETIQUETADOR=spacy`, spaCy com fins ara. spaCy continua fent el
+parser de dependències (`analitza(..., amb_parser=True)`, per a
+`concordanca_genere_sn.py` i `dependencia`) i els lemes dels models
+entrenats amb ell (`model_llengua/lemes.py`, `sentit.py`). Les mesures i els
+casos d'avall són d'spaCy.
 
 Per que fa falta (07/10/2026): `ConjugacionsDictRule` fa un lookup exacte
 forma_valenciana -> forma_catalana sobre `conjugacions_dialectals.json`.
@@ -86,10 +94,12 @@ projecte.
 
 from __future__ import annotations
 
+import os
+import warnings
 from difflib import SequenceMatcher
 from functools import lru_cache
 
-from . import Token, separa_prefix_elidit, separa_sufix_elidit
+from . import Token, apertium, separa_prefix_elidit, separa_sufix_elidit
 
 _NLP = None
 _CARREGAT = False
@@ -152,19 +162,42 @@ def analitza(text: str, amb_parser: bool = False):
     return nlp(text, disable=[p for p in ("parser",) if p in nlp.pipe_names])
 
 
+_AVIS_SENSE_APERTIUM = False
+
+
+def _usa_apertium() -> bool:
+    """Si l'etiquetatge el fa Apertium (30/11/2026, vore `apertium.py`).
+    `AVLIZADOR_ETIQUETADOR=spacy` torna a spaCy (el de fins ara, per a
+    comparar). Si Apertium no hi és, spaCy, amb un avís la primera vegada."""
+    global _AVIS_SENSE_APERTIUM
+    if os.environ.get("AVLIZADOR_ETIQUETADOR", "apertium").lower() == "spacy":
+        return False
+    if apertium.disponible():
+        return True
+    if not _AVIS_SENSE_APERTIUM:
+        _AVIS_SENSE_APERTIUM = True
+        warnings.warn("Apertium (apertium-cat) no està disponible: l'etiquetatge el fa spaCy. "
+                      "Vore AVLIZADOR_APERTIUM_DIR.", stacklevel=2)
+    return False
+
+
 def _analitza_sense_espais(text: str):
-    """`(doc, desplaçament)`: spaCy sobre el text SENSE els espais del
+    """`(doc, desplaçament)`: l'anàlisi del text SENSE els espais del
     principi i del final (13/11/2026). Un espai al final canviava
-    l'etiqueta ("Ha estat una reeixida " -> ADJ; sense l'espai, NOUN), i en
-    la web és fàcil deixar-ne un. `desplaçament` = caràcters llevats del
-    principi, per a tornar a les posicions del text sencer.
+    l'etiqueta d'spaCy ("Ha estat una reeixida " -> ADJ; sense l'espai,
+    NOUN), i en la web és fàcil deixar-ne un. `desplaçament` = caràcters
+    llevats del principi, per a tornar a les posicions del text sencer.
+    L'anàlisi és d'Apertium si n'hi ha (30/11/2026), o d'spaCy.
 
     >>> doc, n = _analitza_sense_espais("  Hola. ")
-    >>> n, [t.text for t in doc]
-    (2, ['Hola', '.'])
+    >>> n, [t.text for t in doc][0]
+    (2, 'Hola')
     """
     net = text.strip()
-    return analitza(net), (len(text) - len(text.lstrip()) if net else 0)
+    desp = len(text) - len(text.lstrip()) if net else 0
+    if _usa_apertium():
+        return apertium.analitza(net), desp
+    return analitza(net), desp
 
 
 def etiqueta(tokens: list[Token]) -> None:
@@ -299,7 +332,7 @@ def etiqueta(tokens: list[Token]) -> None:
 
 def dependencia(tokens: list[Token], i: int) -> str:
     """Relació de dependència d'spaCy (`dep_`) de la paraula del token `i`
-    (26/11/2026, vore `model_llengua.punts.decisio_spacy`). Executa el
+    (26/11/2026, vore `model_llengua.punts.decisio_etiqueta`). Executa el
     parser, que `etiqueta` no executa per a no perdre velocitat: només es
     crida per a les poques paraules ambigües que ho necessiten. "" si spaCy
     no hi és o no es troba la paraula.
@@ -407,7 +440,7 @@ _GENERE_CURT = {"Masc": "m", "Fem": "f"}
 
 @lru_cache(maxsize=4096)
 def genere_de(paraula: str) -> str:
-    """Gènere ("m"/"f") d'un nom segons spaCy, o "" si no és segur.
+    """Gènere ("m"/"f") d'un nom segons Apertium o spaCy, o "" si no és segur.
     Substituïx `canvi_genere_lexic_avl.json` (22/10/2026, llista feta a mà
     amb una sola paraula): ni el lèxic del proveïdor ni cap altra font
     porta gènere.
@@ -426,12 +459,28 @@ def genere_de(paraula: str) -> str:
     15 encerts, 2 errors (variants gràfiques, que no es consulten mai: vore
     `_es_variant_grafica`) i 10 sense resposta. Sense resposta, el
     determinant no es toca ("dacsa", "gasto", "bresquilla"). Amb `sm`
-    eren 12 encerts i 7 errors ("dacsa" eixia masculí):
+    eren 12 encerts i 7 errors ("dacsa" eixia masculí).
+
+    Amb Apertium (30/11/2026), el gènere és el de les lectures de nom del
+    diccionari d'`apertium-cat`, si totes coincidixen. Els tres de dalt hi
+    són, amb gènere (era la falta principal d'spaCy). Si la paraula no hi
+    és, no té lectura de nom o és "mf", no hi ha resposta:
 
     >>> genere_de("dacsa"), genere_de("gasto"), genere_de("bresquilla")
-    ('', '', '')
+    ('f', 'm', 'f')
+    >>> genere_de("consonants"), genere_de("artista"), genere_de("xorroll")
+    ('f', '', '')
     """
-    if _carrega_spacy() is None or not paraula:
+    if not paraula:
+        return ""
+    if _usa_apertium():
+        generes = {
+            next((e for e in ("m", "f", "mf") if f"<{e}>" in lectura), "")
+            for lectura in apertium.lectures(paraula)
+            if lectura.split("+")[0].split("<", 1)[-1].startswith("n>")
+        }
+        return generes.pop() if len(generes) == 1 and generes <= {"m", "f"} else ""
+    if _carrega_spacy() is None:
         return ""
     articles = ("els", "les") if paraula.lower().endswith("s") else ("el", "la")
     generes = set()

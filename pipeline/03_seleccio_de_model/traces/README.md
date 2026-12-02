@@ -168,7 +168,7 @@ el candidato correcto, y conviene revisarla a mano. Página:
 
 ### Concordancia con el artículo (APLICADA en parte el 03/11/2026)
 
-**Lo aplicado** (`model_llengua/punts.py::decisio_spacy`): si spaCy dice
+**Lo aplicado** (`model_llengua/punts.py::decisio_etiqueta`): si la etiqueta (Apertium; antes spaCy) dice
 ADJ y el género del adjetivo no es el del determinante de delante ("una
 nou", "les nous": "nou" adjetivo es masculino), spaCy se ha equivocado:
 no decide y pasa a FLOR (con el margen 5, así que suele quedar lo del

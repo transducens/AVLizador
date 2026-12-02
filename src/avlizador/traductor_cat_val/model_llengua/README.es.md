@@ -65,7 +65,7 @@ Piezas:
   y 0,75 en colisiones, y desempate < 2 con el clasificador (`Criteri.desempat`):
   si KenLM gana por menos de 2, decide el clasificador de la palabra (si
   tiene); si no, la regla de siempre.
-- `punts.decisio_spacy`: antes del modelo, spaCy descarta lecturas
+- `punts.decisio_etiqueta`: antes del modelo, la etiqueta (Apertium; hasta el 30/11/2026, spaCy) descarta lecturas
   imposibles; desde el 13/11/2026 también si la palabra anterior es un
   pronombre personal ("Tu manques de paciència": verbo, no nombre), y un
   NUM detrás de "una" no es el numeral ("una nou": decide el modelo). spaCy
@@ -429,7 +429,7 @@ gplsi 1.544 → 1.547; manual, 151 y BOE sin cambios. Pierde "manca" verbo
 **Concordancia con el determinante (03/11/2026)**: si spaCy da ADJ a la
 palabra ambigua y su género no es el del determinante de delante ("una
 nou", "les nous"), la capa de spaCy no decide y pasa al modelo
-(`punts.decisio_spacy`). Con NUM no (un numeral hace de nombre con
+(`punts.decisio_etiqueta`). Con NUM no (un numeral hace de nombre con
 cualquier artículo: "la nou" = la jugadora del dorsal nueve). Homógrafos
 v2 122 → 124, manual 227 → 228, homógrafos 233 igual. Detalle en
 `pipeline/03_seleccio_de_model/traces/README.md`.
@@ -490,7 +490,7 @@ Opciones del criterio (`Criteri`), para probar con `avalua.py`:
   viene después de la palabra, condicionado a ella; deja fuera el término
   "qué probable es esta palabra aquí", donde está el sesgo del modelo hacia
   la forma catalana).
-- `spacy_irresolubles`: la capa de spaCy para los irresolubles.
+- `etiqueta_irresolubles`: la capa de la etiqueta para los irresolubles.
 - `model_irresolubles`: el modelo también para los irresolubles cuando
   spaCy no decide (por defecto `True`).
 
