@@ -449,3 +449,59 @@ ETIQUETA=Catalan MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl`; mismos
 Si se cumplen C1 y C2, se replica. Si no, se dice tal cual y se mira por qué,
 sin cambiar el criterio. Las dos tandas juntas solo se darán como análisis a
 posteriori (como RB.2).
+
+### Resultados de la tanda B (02/12/2026)
+
+Job 3147 acabado sin errores el 01/12 a las 17:46 (1.000 peticiones VA, todas
+con nota; 6,5 s/petición). Fichero traído a `dades/biaix_metriques/resultats/`;
+`analitza.py --mostra dades/biaix_metriques/mostra_1000_b.jsonl --jutge
+..._t4096_mostra_1000_b.jsonl --xcomet xcomet_XCOMET-XL_mostra_1000_b.jsonl
+--jutge-va ..._t4096_mostra_1000_b_etiqueta-Catalan.jsonl --sufix _b_etiqueta`
+→ `resultats/analisi_b_etiqueta.{md,json}`; `paraules.py` regenerado (columna
+VA-cat también en la tanda B y en A + B; la tanda A no cambia).
+
+**(2) Efecto de la etiqueta sola** (VA «Valencian» − VA «Catalan»; negativo =
+la etiqueta «Valencian» puntúa peor):
+
+| Grupo | Tanda A | Tanda B | A + B (a posteriori) |
+|---|---|---|---|
+| Todas | −0,34 [−1,12; 0,46], p 0,44 | **+0,87 [0,03; 1,69], p 0,012** | +0,26 [−0,31; 0,83], p 0,20 |
+| 1 cambio | +0,24, p 0,78 | +0,16 [−1,03; 1,38], p 0,37 | +0,20, p 0,39 |
+| ≥ 2 cambios | −0,91, p 0,18 | **+1,57 [0,44; 2,70], p 0,008** | +0,33, p 0,35 |
+| DE / notas iguales / cambian ≥ 10 puntos | 12,6 / 21 % / 46 % | 13,4 / 21 % / 49 % | 13,0 / 21 % / 47 % |
+
+**(1) CA − VA:**
+
+| VA puntuado con | Tanda A | Tanda B | A + B (a posteriori) |
+|---|---|---|---|
+| «Valencian» (todas) | +0,97 [0,12; 1,83], p 0,063 | +0,87 [−0,03; 1,80], p 0,15 | +0,92 [0,28; 1,54], p 0,021 |
+| «Catalan» (todas) | +0,64 [−0,24; 1,51], p 0,23 | **+1,74 [0,83; 2,66], p 0,0003** | **+1,19 [0,55; 1,82], p 0,0007** |
+| «Catalan», 1 cambio | +0,52, p 0,47 | +0,71 [−0,51; 1,98], p 0,24 | +0,62, p 0,18 |
+| «Catalan», ≥ 2 cambios | +0,75, p 0,32 | **+2,76 [1,48; 4,07], p 0,0001** | **+1,75 [0,87; 2,65], p 0,0005** |
+
+**Trozos de error** sobre las palabras cambiadas por AVLizador:
+
+| | Tanda A: CA / VA-val / VA-cat | Tanda B: CA / VA-val / VA-cat |
+|---|---|---|
+| Trozos que tocan una palabra cambiada (`analitza.py`) | 27,1 / 31,4 / 35,2 % | 25,2 / 30,9 / 33,1 % |
+| Cambios marcados (`paraules.py`, sin inserciones) | 47 / 51 / 55 % | 45 / 50 / 55 % |
+| Cambios marcados con algún trozo «spelling» | 12 / 72 / 97 | 25 / 87 / 112 |
+| «aquesta → esta» marcada | 15 / 38 / 92 % (n 13) | 30 / 50 / 80 % (n 10) |
+| «seva → seua» marcada | 45 / 59 / 79 % (n 29) | 47 / 47 / 74 % (n 19) |
+
+**Criterio (escrito antes de los resultados):**
+
+| # | Tanda B | ¿Se cumple? |
+|---|---|---|
+| C1 (IC de VA «Valencian» − VA «Catalan» incluye el 0) | +0,87 [0,03; 1,69] | **No** (por poco: el límite inferior es 0,03) |
+| C2 (VA «Catalan» marca más el valenciano que VA «Valencian») | 33,1 % frente a 30,9 %; «spelling» 112 frente a 87 | Sí |
+| C3 (nota inestable) | 49 % cambian ≥ 10 puntos | Sí (descriptivo) |
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| RE.7 | **Según el criterio, el control de la etiqueta no se replica del todo**: C2 y C3 sí, C1 no. En la tanda B la etiqueta sí mueve la nota: con «Catalan», VA saca 0,87 puntos menos que con «Valencian» (en ≥ 2 cambios, 1,57). En la tanda A iba en sentido contrario (−0,34, n.s.) | C | Tablas de arriba; se dice tal cual, sin cambiar el criterio |
+| RE.8 | Por qué falla C1: el efecto de la etiqueta en la nota cambia de signo entre tandas (A −0,34, B +0,87) y las dos juntas dan +0,26 [−0,31; 0,83], sin efecto. Con una DE de 13 por frase, un IC que no toca el 0 por 0,03 en una de dos muestras es compatible con ruido. No hay un efecto estable de la etiqueta sobre la nota, pero tampoco se puede decir que la B lo confirme | C | Tabla del efecto de la etiqueta |
+| RE.9 | Lo que sí se mantiene en las dos tandas, y con más fuerza: **la etiqueta no explica la diferencia CA − VA**. Si la palabra «Valencian» fuera la causa, CA − VA bajaría al quitarla; en la B sube (0,87 → 1,74, ahora significativa) y en A + B también (0,92 → 1,19). El juez puntúa peor el texto valenciano diga lo que diga el prompt; si acaso, la etiqueta «Valencian» lo suaviza un poco | C | Tabla CA − VA |
+| RE.10 | C2 se replica: llamarlo «Catalan» hace que marque más las formas valencianas, y más como «spelling» («aquesta → esta» 80 % frente a 50 %; «seva → seua» 74 % frente a 47 %). Con la etiqueta correcta ya las marcaba más que las catalanas (30,9 % frente a 25,2 %) | C | Tabla de trozos |
+| RE.11 | C3 se replica: solo el 21 % de las frases da la misma nota con otra etiqueta y el 49 % cambia ≥ 10 puntos (DE 13,4). La nota de una frase suelta es casi ruido; solo valen medias de muchas frases | C | Tabla del efecto de la etiqueta |
+| RE.12 | Las cifras de A + B se dan como orientativas (a posteriori, como RB.2) | C | No estaba previsto antes de ver los datos |

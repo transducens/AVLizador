@@ -2,8 +2,10 @@
 
 Experimento independiente de AVLizador (rama `biaix-metriques`, desde el
 27/11/2026). Plan: [`documentacio/hoja_de_ruta_biaix_metriques.md`](../../documentacio/hoja_de_ruta_biaix_metriques.md).
-Registro de cada decisión: [`DECISIONS.md`](DECISIONS.md). Este README explica
-el método y, al final, recogerá los resultados.
+Registro de cada decisión: [`DECISIONS.md`](DECISIONS.md). Resultados e
+interpretación de todo el proceso, con el estado actual de las conclusiones:
+[`RESULTADOS.md`](RESULTADOS.md). Este README explica el método y, al final,
+recoge los resultados.
 
 ## 1. Pregunta y diseño
 
@@ -309,48 +311,59 @@ previsto, así que es orientativo):
    «cualquier cambio respecto a lo que el modelo espera», ni el efecto de la
    etiqueta «Valencian» en el prompt del juez: son los controles de RA.3.
 
-### Control de la etiqueta del juez (tanda A; analizado el 01/12/2026)
+### Control de la etiqueta del juez (tandas A y B; analizado el 01-02/12/2026)
 
-Informe: [`resultats/analisi_etiqueta.md`](resultats/analisi_etiqueta.md) y la
+Informes: [`resultats/analisi_etiqueta.md`](resultats/analisi_etiqueta.md) (A),
+[`resultats/analisi_b_etiqueta.md`](resultats/analisi_b_etiqueta.md) (B) y la
 columna VA-cat de [`resultats/paraules.md`](resultats/paraules.md);
-decisiones y tablas completas en DECISIONS.md, prueba 4. El prompt del juez
-decía «Catalan» en CA y «Valencian» en VA. Aquí se vuelve a puntuar el mismo
-texto VA diciendo «Catalan»: lo único que cambia es el nombre de la lengua.
-XCOMET no se repite (no recibe ningún nombre de lengua). La tanda B está
-pendiente.
+decisiones, criterio de replicación y tablas completas en DECISIONS.md,
+prueba 4. El prompt del juez decía «Catalan» en CA y «Valencian» en VA. Aquí se
+vuelve a puntuar el mismo texto VA diciendo «Catalan»: lo único que cambia es el
+nombre de la lengua. XCOMET no se repite (no recibe ningún nombre de lengua).
+El criterio de replicación se escribió antes de ver la tanda B.
 
-**La nota casi no se mueve:**
+**Nota** (A + B, a posteriori):
 
-| Comparación | Diferencia | IC 95 % | Wilcoxon p |
+| Comparación | Tanda A | Tanda B | A + B |
 |---|---|---|---|
-| VA «Valencian» − VA «Catalan» (mismo texto) | −0,34 | [−1,12; 0,45] | 0,44 |
-| CA − VA, VA con «Valencian» (tanda A) | +0,97 | [0,12; 1,83] | 0,063 |
-| CA − VA, VA con «Catalan» | +0,64 | [−0,24; 1,51] | 0,23 |
+| VA «Valencian» − VA «Catalan» (mismo texto) | −0,34 [−1,12; 0,46] | +0,87 [0,03; 1,69] | +0,26 [−0,31; 0,83] |
+| CA − VA, VA con «Valencian» | +0,97 [0,12; 1,83] | +0,87 [−0,03; 1,80] | +0,92 [0,28; 1,54] |
+| CA − VA, VA con «Catalan» | +0,64 [−0,24; 1,51] | +1,74 [0,83; 2,66] | +1,19 [0,55; 1,82] |
 
-**Los trozos de error sí:**
+**Trozos de error** (CA / VA «Valencian» / VA «Catalan»):
 
-| | CA | VA «Valencian» | VA «Catalan» |
-|---|---|---|---|
-| Trozos que tocan una palabra cambiada | 27,1 % | 31,4 % | 35,2 % |
-| Cambios marcados con algún trozo «spelling» | 12 | 72 | 97 |
-| «aquesta → esta» marcada | 15 % | 38 % | 92 % |
+| | Tanda A | Tanda B |
+|---|---|---|
+| Trozos que tocan una palabra cambiada | 27,1 / 31,4 / 35,2 % | 25,2 / 30,9 / 33,1 % |
+| Cambios marcados con algún trozo «spelling» | 12 / 72 / 97 | 25 / 87 / 112 |
+| «aquesta → esta» marcada | 15 / 38 / 92 % | 30 / 50 / 80 % |
 
 **Lectura:**
 
 1. **La etiqueta no explica la diferencia de nota.** Si la palabra
-   «Valencian» fuera lo que hunde la nota, al quitarla el valenciano subiría y
-   la diferencia con el catalán desaparecería. Sube 0,34 (no significativo) y
-   la diferencia pasa de 0,97 a 0,64, dentro del ruido.
-2. **La etiqueta sí cambia qué marca.** Diciendo que el texto es catalán,
-   marca todavía más las formas valencianas, y más como faltas de ortografía:
-   para un texto «catalán», «esta» o «seua» son errores. Incluso con la
-   etiqueta correcta ya las marcaba más que las catalanas.
-3. **El juez es muy sensible a cualquier cambio del prompt.** Con el mismo
-   texto, solo el 21 % de las frases saca la misma nota y el 46 % cambia
-   10 puntos o más. Esa variación (DE 12,6) es casi toda la que había entre CA
-   y VA (13,9): la nota de una frase suelta es poco más que ruido, y solo las
-   medias de muchas frases dicen algo.
-4. Nota y trozos van casi por separado: el juez puede marcar más errores sin
+   «Valencian» fuera lo que hunde la nota, al quitarla la diferencia con el
+   catalán desaparecería. No desaparece: en la tanda A baja un poco (0,97 →
+   0,64, dentro del ruido) y en la B sube (0,87 → 1,74, ahora significativa).
+   Juntas, 0,92 → 1,19. El juez puntúa peor el texto valenciano diga lo que
+   diga el prompt.
+2. **El efecto de la etiqueta sobre la nota no es estable.** En la tanda A,
+   decir «Catalan» no cambia la nota del valenciano (−0,34); en la B la baja
+   0,87, con un IC que no toca el 0 por muy poco. Según el criterio escrito
+   antes, esto quiere decir que esta parte **no se replica**. Las dos tandas
+   juntas no dan ningún efecto (+0,26 [−0,31; 0,83]). Con el ruido del juez
+   (punto 4), un cambio de signo entre muestras es lo esperable si el efecto
+   real es nulo o muy pequeño.
+3. **La etiqueta sí cambia qué marca, y esto se replica.** Diciendo que el
+   texto es catalán, marca todavía más las formas valencianas, y más como
+   faltas de ortografía: para un texto «catalán», «esta» o «seua» son errores.
+   Incluso con la etiqueta correcta ya las marcaba más que las catalanas.
+4. **El juez es muy sensible a cualquier cambio del prompt** (también se
+   replica). Con el mismo texto, solo el 21 % de las frases saca la misma nota
+   y casi la mitad (46 % en A, 49 % en B) cambia 10 puntos o más. Esa
+   variación (DE 12,6-13,4) es casi toda la que hay entre CA y VA (13,9): la
+   nota de una frase suelta es poco más que ruido, y solo las medias de muchas
+   frases dicen algo.
+5. Nota y trozos van casi por separado: el juez puede marcar más errores sin
    bajar la nota. Para medir el sesgo hacia el valenciano, los trozos son más
    informativos que la nota.
 
