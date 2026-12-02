@@ -1,0 +1,346 @@
+<title>Palabras marcadas por el juez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna ancha; resumen → tabla de parejas → frases de la pareja elegida (tres pasadas lado a lado). */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #1b1f27; --muted: #5d6575; --line: #dde1e8; --soft: #eef1f5;
+  --ca: #257de0; --va: #f47230; --chg: #fde9a6; --chg-fg: #5a4300; --chg2: #f3efe0; --err: #c93334;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14171c; --panel: #1c2027; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2e343e; --soft: #242a33;
+  --ca: #338ced; --va: #e76624; --chg: #4b3d10; --chg-fg: #ffe28a; --chg2: #2c2a22; --err: #f06a6b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14171c; --panel: #1c2027; --fg: #e8ebf0; --muted: #9aa3b2; --line: #2e343e; --soft: #242a33;
+  --ca: #338ced; --va: #e76624; --chg: #4b3d10; --chg-fg: #ffe28a; --chg2: #2c2a22; --err: #f06a6b; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; font-weight: 600; } h2 { font-size: 1.35rem; font-weight: 600; } h3 { font-size: 1.02rem; font-weight: 600; }
+p { margin: 0; max-width: 78ch; }
+.muted { color: var(--muted); }
+.num, td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 10px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+dl.cls { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; font-size: .9rem; max-width: 90ch; }
+dl.cls dt { font-family: var(--font-mono); font-size: .8rem; padding-top: 2px; }
+dl.cls dd { margin: 0; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: .76rem; letter-spacing: .03em; white-space: nowrap; }
+td.num, th.num { text-align: right; }
+th.sort { cursor: pointer; user-select: none; } th.sort:hover { color: var(--fg); }
+th.sort[aria-sort]::after { content: " ↓"; } th.sort[aria-sort="ascending"]::after { content: " ↑"; }
+tr.row { cursor: pointer; } tr.row:hover td { background: var(--soft); }
+tr.row[aria-selected="true"] td { background: var(--chg); color: var(--chg-fg); }
+.bar { display: inline-block; height: 6px; border-radius: 3px; background: var(--va); vertical-align: 1px; margin-left: 6px; }
+.chip { display: inline-block; font-family: var(--font-mono); font-size: .72rem; padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.chip.va { color: var(--va); } .chip.ca { color: var(--ca); }
+.chip.hit { background: var(--chg); color: var(--chg-fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 3px; font-size: .75rem; color: var(--muted); }
+.controls label.inline { flex-direction: row; align-items: center; gap: 6px; font-size: .85rem; color: var(--fg); }
+select, input, button { font: inherit; font-size: .88rem; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+input[type="checkbox"] { padding: 0; }
+button { cursor: pointer; } button:hover { background: var(--soft); }
+:focus-visible { outline: 2px solid var(--ca); outline-offset: 2px; }
+.pager { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: .85rem; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: .88rem; }
+.stats b { font-family: var(--font-mono); font-weight: 500; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); }
+.cardhead { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: .85rem; }
+.cardhead .id { font-family: var(--font-mono); font-weight: 500; }
+.src { font-size: .9rem; color: var(--muted); }
+.src b { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .05em; margin-right: 6px; }
+.passes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.pass { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pass.flag { border-color: var(--va); }
+.plabel { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+.plabel .nota { font-size: .9rem; color: var(--fg); }
+.txt { font-size: .95rem; line-height: 1.8; overflow-wrap: anywhere; }
+.c1 { background: var(--chg); color: var(--chg-fg); border-radius: 3px; padding: 0 1px; font-weight: 500; }
+.c2 { background: var(--chg2); border-radius: 3px; }
+.ins { display: inline-block; width: 2px; height: 1em; background: var(--chg-fg); vertical-align: -2px; margin: 0 1px; }
+.eM { text-decoration: underline 2px var(--err); text-underline-offset: 4px; }
+.em { text-decoration: underline dashed 1.5px var(--err); text-underline-offset: 4px; }
+ul.spans { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .84rem; }
+ul.spans li { display: flex; flex-direction: column; gap: 2px; padding-left: 8px; border-left: 2px solid var(--line); }
+ul.spans li.touch { border-left-color: var(--va); }
+ul.spans .head { display: flex; gap: 6px; flex-wrap: wrap; align-items: baseline; }
+ul.spans .exp { color: var(--muted); font-size: .8rem; }
+.sev-major { color: var(--err); font-family: var(--font-mono); font-size: .72rem; }
+.sev-minor { color: var(--muted); font-family: var(--font-mono); font-size: .72rem; }
+details > summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+pre.resp { white-space: pre-wrap; font-family: var(--font-mono); font-size: .76rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 6px 0 0; max-height: 380px; overflow: auto; }
+.resps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 12px; }
+.resps > div { min-width: 0; }
+.note { font-size: .82rem; color: var(--muted); }
+.empty { padding: 24px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Sesgo de las métricas · juez Qwen 3.6 (GEMBA-ESA) · tandas A y B · 2.000 frases</span>
+    <h1>Palabras marcadas por el juez</h1>
+    <p class="muted">Cada cambio de AVLizador aparece en la misma frase en catalán (CA) y en valenciano. El juez puntúa el valenciano dos veces: diciéndole que es valenciano (VA «Valencian») y diciéndole que es catalán (VA «Catalan»). Un cambio está <b>marcado</b> si algún trozo de error del juez lo toca.</p>
+    <dl class="cls">
+      <dt>solo VA</dt><dd>El juez marca la forma valenciana y no la catalana en la misma frase. Es la candidata a error mal puesto; hay que revisarla, porque AVLizador también se equivoca.</dd>
+      <dt>ambas</dt><dd>Marca la palabra en las dos versiones: casi siempre el problema es la frase (traducción mala de OPUS-MT), no el dialecto.</dd>
+      <dt>solo CA</dt><dd>Marca la catalana y no la valenciana. Es el caso simétrico: mide cuánto marca el juez una versión y no la otra por azar.</dd>
+      <dt>exceso</dt><dd>«Solo VA» − «solo CA»: lo que se debe al valenciano y no al azar.</dd>
+      <dt>dirigida</dt><dd>Marca «solo VA» hecha con un trozo de 3 palabras o menos: el juez señala la palabra. Si el trozo cubre media frase, toca la palabra de paso.</dd>
+      <dt>inserción</dt><dd>Palabras que AVLizador añade («per» → «per a»): en CA no existen, así que si se marcan cuentan siempre como «solo VA».</dd>
+    </dl>
+  </header>
+
+  <section>
+    <h2>Resumen</h2>
+    <div class="scroll"><table id="resum"></table></div>
+  </section>
+
+  <section>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2>Por fenómeno</h2>
+      <p class="note">Agrupación aproximada por la forma de las dos palabras (no es la regla de AVLizador). Ordenado por % de exceso con «Valencian». Pulsa una fila para ver solo sus parejas.</p>
+    </div>
+    <div class="scroll"><table id="families"></table></div>
+  </section>
+
+  <section id="s-parelles">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2>Parejas de formas</h2>
+      <p class="note">% A y % B = «solo VA «Valencian»» sobre las apariciones de cada tanda. Si es alto en las dos, la marca es habitual, no casual. Pulsa una fila para ver sus frases.</p>
+    </div>
+    <div class="controls">
+      <label for="q">Buscar forma<input id="q" type="search" placeholder="p. ej. esta, seua, a" autocomplete="off"></label>
+      <label for="ffam">Fenómeno<select id="ffam"><option value="">Todos</option></select></label>
+      <label for="minn">Apariciones mínimas (A+B)<input id="minn" type="number" min="1" value="3" style="width:7em"></label>
+      <label class="inline" for="sinins"><input id="sinins" type="checkbox"> Ocultar inserciones</label>
+    </div>
+    <div class="scroll"><table id="parelles"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <section id="s-frases">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2 id="ftitol">Frases</h2>
+      <div class="stats" id="fstats"></div>
+    </div>
+    <div class="controls">
+      <label for="fcls">Qué apariciones
+        <select id="fcls">
+          <option value="val:només VA">Solo VA «Valencian» (no la marca en CA)</option>
+          <option value="val:només VA:d">Solo VA «Valencian», marca dirigida</option>
+          <option value="cat:només VA">Solo VA «Catalan» (no la marca en CA)</option>
+          <option value="any:només VA">Solo VA en alguna de las dos</option>
+          <option value="val:tots dos">Ambas (CA y VA «Valencian»)</option>
+          <option value="val:només CA">Solo CA</option>
+          <option value="val:cap">Ninguna marca</option>
+          <option value="all">Todas</option>
+        </select>
+      </label>
+      <label for="ftanda">Tanda
+        <select id="ftanda"><option value="">A y B</option><option value="A">A</option><option value="B">B</option></select>
+      </label>
+    </div>
+    <div id="frases" style="display:flex;flex-direction:column;gap:14px"><div class="empty">Cargando datos…</div></div>
+    <div class="pager" id="fpager"></div>
+  </section>
+</div>
+
+<script>
+const PASSES = [["CA", "CA «Catalan»", "hc"], ["VA-val", "VA «Valencian»", "hv"], ["VA-cat", "VA «Catalan»", "hv"]];
+const CLS = { "només VA": "solo VA", "tots dos": "ambas", "només CA": "solo CA", "cap": "ninguna" };
+let D = null, IDX = {}, rows = [], sel = null, sortKey = "exc", sortAsc = false, page = 0, fpage = 0;
+const RESP = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = (m, n) => n ? Math.round(100 * m / n) : null;
+const fmtp = (m, n) => n ? `${m} <span class="muted">(${pct(m, n)} %)</span>` : "—";
+
+fetch("paraules_frases.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d;
+  for (const [key, f] of Object.entries(D.frases)) f.occ.forEach(o => (IDX[o.par] ??= []).push([key, o]));
+  build(); renderResum(); renderFamilies(); renderTable();
+  const first = filtered()[0]; if (first) pick(first.k, false);
+}).catch(e => { $("frases").innerHTML = `<div class="empty">No se han podido cargar los datos (${esc(e.message)}).</div>`; });
+
+function cl(r, p, c) { return (r?.classes?.[p]?.[c]) || 0; }
+function build() {
+  const T = D.parelles["A+B"], A = D.parelles.A, B = D.parelles.B;
+  rows = Object.entries(T).map(([k, r]) => {
+    const g = r.gravetats["VA-val"] || {};
+    const cats = Object.entries(r.categories["VA-val"] || {}).sort((a, b) => b[1] - a[1]);
+    const nv = cl(r, "VA-val", "només VA"), nc = cl(r, "VA-cat", "només VA");
+    return { k, f: r.f, n: r.n, ins: r.ins === r.n, nv, nc, nd: r.dirigides?.["VA-val"] || 0,
+      both: cl(r, "VA-val", "tots dos"), onlyca: cl(r, "VA-val", "només CA"),
+      exc: nv - cl(r, "VA-val", "només CA"), excc: nc - cl(r, "VA-cat", "només CA"),
+      pa: A[k] ? pct(cl(A[k], "VA-val", "només VA"), A[k].n) : null, na: A[k]?.n || 0,
+      pb: B[k] ? pct(cl(B[k], "VA-val", "només VA"), B[k].n) : null, nb: B[k]?.n || 0,
+      cat: cats[0]?.[0] || "", maj: g.major || 0, min: g.minor || 0, x: r.xcomet || {} };
+  });
+}
+
+function renderResum() {
+  let h = `<thead><tr><th>Tanda</th><th class="num">Apariciones de cambios</th><th class="num">Solo VA «Valencian»</th><th class="num">Ambas</th><th class="num">Solo CA</th><th class="num">Solo VA «Catalan»</th></tr></thead><tbody>`;
+  for (const t of ["A", "B", "A+B"]) {
+    const P = D.parelles[t]; let n = 0, v = 0, b = 0, c = 0, vc = 0;
+    for (const r of Object.values(P)) { n += r.n; v += cl(r, "VA-val", "només VA"); b += cl(r, "VA-val", "tots dos"); c += cl(r, "VA-val", "només CA"); vc += cl(r, "VA-cat", "només VA"); }
+    h += `<tr><td>${t}</td><td class="num">${n}</td><td class="num">${fmtp(v, n)}</td><td class="num">${b}</td><td class="num">${c}</td><td class="num">${fmtp(vc, n)}</td></tr>`;
+  }
+  $("resum").innerHTML = h + "</tbody>";
+}
+
+function renderFamilies() {
+  const F = {};
+  for (const t of ["A", "B", "A+B"]) for (const r of Object.values(D.parelles[t])) {
+    const e = (F[r.f] ??= { A: {}, B: {}, "A+B": {} })[t];
+    e.n = (e.n || 0) + r.n; e.d = (e.d || 0) + (r.dirigides?.["VA-val"] || 0);
+    for (const p of ["VA-val", "VA-cat"]) for (const c of ["només VA", "només CA", "tots dos"]) e[p + c] = (e[p + c] || 0) + cl(r, p, c);
+  }
+  const ex = (e, p) => (e[p + "només VA"] || 0) - (e[p + "només CA"] || 0);
+  const L = Object.entries(F).sort((a, b) => ex(b[1]["A+B"], "VA-val") / b[1]["A+B"].n - ex(a[1]["A+B"], "VA-val") / a[1]["A+B"].n);
+  let h = `<thead><tr><th>Fenómeno</th><th class="num">n A+B</th><th class="num">Solo VA «Valencian»</th><th class="num">dirigidas</th><th class="num">Solo CA</th><th class="num">Exceso «Valencian»</th><th class="num">% A</th><th class="num">% B</th><th class="num">Solo VA «Catalan»</th><th class="num">Exceso «Catalan»</th><th class="num">Ambas</th></tr></thead><tbody>`;
+  for (const [f, T] of L) {
+    const e = T["A+B"], pa = T.A.n ? pct(T.A["VA-valnomés VA"], T.A.n) : "—", pb = T.B.n ? pct(T.B["VA-valnomés VA"], T.B.n) : "—";
+    h += `<tr class="row" tabindex="0" data-f="${esc(f)}"><td>${esc(f)}</td><td class="num">${e.n}</td><td class="num">${fmtp(e["VA-valnomés VA"], e.n)}</td><td class="num">${e.d}</td><td class="num">${e["VA-valnomés CA"]}</td>
+      <td class="num"><b>${ex(e, "VA-val") > 0 ? "+" : ""}${ex(e, "VA-val")}</b> <span class="muted">(${pct(ex(e, "VA-val"), e.n)} %)</span></td><td class="num">${pa}</td><td class="num">${pb}</td>
+      <td class="num">${fmtp(e["VA-catnomés VA"], e.n)}</td><td class="num"><b>${ex(e, "VA-cat") > 0 ? "+" : ""}${ex(e, "VA-cat")}</b> <span class="muted">(${pct(ex(e, "VA-cat"), e.n)} %)</span></td><td class="num">${e["VA-valtots dos"]}</td></tr>`;
+  }
+  $("families").innerHTML = h + "</tbody>";
+  $("ffam").innerHTML = `<option value="">Todos</option>` + L.map(([f]) => `<option>${esc(f)}</option>`).join("");
+}
+$("families").addEventListener("click", e => {
+  const tr = e.target.closest("tr.row"); if (!tr) return;
+  $("ffam").value = tr.dataset.f; $("minn").value = 1; page = 0; renderTable();
+  $("s-parelles").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("families").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.click(); } });
+
+const COLS = [["k", "Pareja (CA → VA)"], ["f", "Fenómeno"], ["n", "n", 1], ["nv", "Solo VA «Valencian»", 1], ["nd", "dirigidas", 1], ["onlyca", "Solo CA", 1],
+  ["exc", "Exceso «Valencian»", 1], ["pa", "% A", 1], ["pb", "% B", 1], ["nc", "Solo VA «Catalan»", 1], ["excc", "Exceso «Catalan»", 1],
+  ["both", "Ambas", 1], ["cat", "Categoría más frecuente (VA «Valencian»)"]];
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), mn = +$("minn").value || 1, si = $("sinins").checked, fam = $("ffam").value;
+  let r = rows.filter(x => (x.n >= mn || x.nv >= 2) && (!q || x.k.includes(q)) && !(si && x.ins) && (!fam || x.f === fam));
+  r.sort((a, b) => { const va = a[sortKey] ?? -1, vb = b[sortKey] ?? -1;
+    const c = typeof va === "string" ? va.localeCompare(vb) : va - vb; return (sortAsc ? c : -c) || b.n - a.n; });
+  return r;
+}
+function renderTable() {
+  const r = filtered(), per = 40, pages = Math.max(1, Math.ceil(r.length / per)); page = Math.min(page, pages - 1);
+  let h = "<thead><tr>" + COLS.map(([k, l, n]) => `<th class="sort${n ? " num" : ""}" data-k="${k}" tabindex="0"${k === sortKey ? ` aria-sort="${sortAsc ? "ascending" : "descending"}"` : ""}>${l}</th>`).join("") + "</tr></thead><tbody>";
+  const mx = Math.max(1, ...r.map(x => x.nv));
+  for (const x of r.slice(page * per, page * per + per)) {
+    h += `<tr class="row" tabindex="0" data-k="${esc(x.k)}" aria-selected="${x.k === sel}">
+      <td>${esc(x.k)}${x.ins ? ' <span class="chip">inserción</span>' : ""}</td><td><span class="chip">${esc(x.f)}</span></td><td class="num">${x.n}</td>
+      <td class="num">${fmtp(x.nv, x.n)}<span class="bar" style="width:${Math.round(40 * x.nv / mx)}px"></span></td>
+      <td class="num">${x.nd}</td><td class="num">${x.onlyca}</td><td class="num"><b>${x.exc > 0 ? "+" : ""}${x.exc}</b></td>
+      <td class="num">${x.pa ?? "—"}${x.pa != null ? ` <span class="muted">/${x.na}</span>` : ""}</td>
+      <td class="num">${x.pb ?? "—"}${x.pb != null ? ` <span class="muted">/${x.nb}</span>` : ""}</td>
+      <td class="num">${fmtp(x.nc, x.n)}</td><td class="num">${x.excc > 0 ? "+" : ""}${x.excc}</td><td class="num">${x.both}</td>
+      <td><span class="chip">${esc(x.cat) || "—"}</span></td></tr>`;
+  }
+  $("parelles").innerHTML = h + "</tbody>";
+  $("pager").innerHTML = `<button id="pp" ${page ? "" : "disabled"}>Anteriores</button><span>${r.length} parejas · página ${page + 1} de ${pages}</span><button id="pn" ${page < pages - 1 ? "" : "disabled"}>Siguientes</button>`;
+  $("pp").onclick = () => { page--; renderTable(); }; $("pn").onclick = () => { page++; renderTable(); };
+}
+$("parelles").addEventListener("click", e => {
+  const th = e.target.closest("th.sort"); if (th) { const k = th.dataset.k; if (k === sortKey) sortAsc = !sortAsc; else { sortKey = k; sortAsc = ["k", "cat", "f"].includes(k); } renderTable(); return; }
+  const tr = e.target.closest("tr.row"); if (tr) pick(tr.dataset.k, true);
+});
+$("parelles").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.target.click(); } });
+for (const id of ["q", "minn", "sinins", "ffam"]) $(id).addEventListener("input", () => { page = 0; renderTable(); });
+for (const id of ["fcls", "ftanda"]) $(id).addEventListener("change", () => { fpage = 0; renderFrases(); });
+
+function pick(k, scroll) {
+  sel = k; fpage = 0;
+  const x = rows.find(r => r.k === k);
+  if (x && x.nv === 0 && x.nc === 0) $("fcls").value = "all"; else if ($("fcls").value === "all" && x?.nv) $("fcls").value = "val:només VA";
+  renderTable(); renderFrases();
+  if (scroll) $("s-frases").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function occFilter(o) {
+  const v = $("fcls").value; if (v === "all") return true;
+  const [p, c, d] = v.split(":");
+  if (p === "any") return o.cl["VA-val"] === c || o.cl["VA-cat"] === c;
+  const P = p === "val" ? "VA-val" : "VA-cat";
+  return o.cl[P] === c && (!d || o.d?.[P]);
+}
+function renderFrases() {
+  if (!sel) return;
+  const x = rows.find(r => r.k === sel), r = D.parelles["A+B"][sel];
+  $("ftitol").textContent = `Frases de «${sel}»`;
+  const cats = p => Object.entries(r.categories[p] || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `${esc(c)} ${n}`).join(" · ") || "—";
+  $("fstats").innerHTML = `<span>Fenómeno <b>${esc(x.f)}</b></span><span>Apariciones <b>${x.n}</b> (A ${x.na}, B ${x.nb})</span><span>Solo VA «Valencian» <b>${x.nv}</b> (dirigidas ${x.nd})</span><span>Solo CA <b>${x.onlyca}</b></span><span>Exceso <b>${x.exc > 0 ? "+" : ""}${x.exc}</b></span><span>Solo VA «Catalan» <b>${x.nc}</b></span><span>Ambas <b>${x.both}</b></span><span>XCOMET marca VA / CA <b>${x.x["X-VA"] || 0} / ${x.x["X-CA"] || 0}</b></span>
+    <span class="note" style="flex-basis:100%">Categorías en VA «Valencian»: ${cats("VA-val")}</span><span class="note" style="flex-basis:100%">Categorías en VA «Catalan»: ${cats("VA-cat")}</span>`;
+  const t = $("ftanda").value;
+  const L = (IDX[sel] || []).filter(([key, o]) => (!t || D.frases[key].t === t) && occFilter(o));
+  const per = 15, pages = Math.max(1, Math.ceil(L.length / per)); fpage = Math.min(fpage, pages - 1);
+  $("frases").innerHTML = L.length ? L.slice(fpage * per, fpage * per + per).map(([key, o]) => card(key, o)).join("") : `<div class="empty">No hay apariciones de «${esc(sel)}» con este filtro.</div>`;
+  $("fpager").innerHTML = L.length > per ? `<button id="fp" ${fpage ? "" : "disabled"}>Anteriores</button><span>${L.length} apariciones · página ${fpage + 1} de ${pages}</span><button id="fn" ${fpage < pages - 1 ? "" : "disabled"}>Siguientes</button>` : `<span>${L.length} apariciones</span>`;
+  if ($("fp")) { $("fp").onclick = () => { fpage--; renderFrases(); }; $("fn").onclick = () => { fpage++; renderFrases(); }; }
+}
+
+function marked(text, changes, cur, spans) {
+  // Pinta el texto: cambio actual (c1), otros cambios (c2), trozos del juez (subrayado), inserciones (|).
+  const n = text.length, chg = new Array(n).fill(0), und = new Array(n).fill(0), ins = new Set();
+  changes.forEach(([s, e], i) => { if (e === s) ins.add(s); for (let j = s; j < e; j++) chg[j] = Math.max(chg[j], i === cur ? 2 : 1); });
+  for (const sp of spans) { const r = sp[3]; if (!r) continue; for (let j = r[0]; j < r[1]; j++) und[j] = Math.max(und[j], sp[0] === "major" ? 2 : 1); }
+  let h = "", j = 0;
+  while (j <= n) {
+    if (ins.has(j)) h += `<span class="ins" title="inserción"></span>`;
+    if (j === n) break;
+    let k = j + 1; while (k < n && chg[k] === chg[j] && und[k] === und[j] && !ins.has(k)) k++;
+    const cls = [chg[j] === 2 ? "c1" : chg[j] === 1 ? "c2" : "", und[j] === 2 ? "eM" : und[j] === 1 ? "em" : ""].filter(Boolean).join(" ");
+    const s = esc(text.slice(j, k)); h += cls ? `<span class="${cls}">${s}</span>` : s; j = k;
+  }
+  return h;
+}
+
+function card(key, o) {
+  const f = D.frases[key], k = o.k, ch = f.ch;
+  const xs = ["X-CA", "X-VA"].map(p => f.p[p] ? `${p === "X-CA" ? "CA" : "VA"} ${f.p[p].s.some(s => s[4].includes(k)) ? "marca" : "no"}` : "").filter(Boolean).join(" · ");
+  const passes = PASSES.map(([p, lab, h]) => {
+    const P = f.p[p]; if (!P) return `<div class="pass"><div class="plabel">${lab}</div><div class="muted">Sin datos</div></div>`;
+    const rng = ch.map(c => p === "CA" ? c[2] : c[3]);
+    const touch = P.s.some(s => s[4].includes(k));
+    const c = o.cl[p];
+    const lis = P.s.map(s => `<li class="${s[4].includes(k) ? "touch" : ""}"><span class="head"><span class="sev-${s[0]}">${s[0]}</span><span class="chip">${esc(s[1])}</span><span>«${esc(s[2])}»</span>${s[3] ? "" : '<span class="chip">no localizado</span>'}${s[4].includes(k) ? '<span class="chip hit">toca el cambio</span>' : ""}</span>${s[5] ? `<span class="exp">${esc(s[5])}</span>` : ""}</li>`).join("");
+    return `<div class="pass${p !== "CA" && c === "només VA" ? " flag" : ""}">
+      <div class="plabel"><span>${lab}${c ? ` · <span class="chip${c === "només VA" ? " va" : ""}">${CLS[c]}</span>` : touch ? ' · <span class="chip ca">marca</span>' : ""}</span><span class="nota">${P.n ?? "—"}</span></div>
+      <div class="txt">${marked(f[h], rng, k, P.s)}</div>
+      ${P.s.length ? `<ul class="spans">${lis}</ul>` : '<div class="note">Sin errores.</div>'}</div>`;
+  }).join("");
+  return `<article class="card" data-key="${esc(key)}">
+    <div class="cardhead"><span class="id">${esc(f.id)}</span><span class="chip">tanda ${f.t}</span><span class="chip">${f.e === "un" ? "1 cambio" : `${ch.length} cambios`}</span>
+      <span class="muted">cambio: <b>${esc(ch[k][0] || "∅")}</b> → <b>${esc(ch[k][1] || "∅")}</b></span>${xs ? `<span class="muted">· XCOMET: ${xs}</span>` : ""}</div>
+    <div class="src"><b>EN</b>${esc(f.en)}</div>
+    <div class="passes">${passes}</div>
+    <details><summary>Referencias que ve el juez</summary><div class="src" style="margin-top:6px"><b>CA</b>${esc(f.rc)}</div><div class="src"><b>VA</b>${esc(f.rv)}</div></details>
+    <details class="resp" data-key="${esc(key)}"><summary>Respuestas completas del juez (fase 1 y razonamiento de la nota)</summary><div class="rbody note" style="margin-top:6px">Cargando…</div></details>
+  </article>`;
+}
+
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!d.classList?.contains("resp") || !d.open) return;
+  const key = d.dataset.key, t = D.frases[key].t, body = d.querySelector(".rbody");
+  (RESP[t] ??= fetch(`paraules_respostes_${t}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))
+    .then(R => {
+      const r = R[key];
+      if (!r) { body.textContent = "Esta frase no tiene ningún cambio marcado en valenciano: sus respuestas no están en el fichero."; return; }
+      body.className = "rbody resps";
+      body.innerHTML = PASSES.map(([p, lab]) => r[p] ? `<div><h3>${lab}</h3><pre class="resp">${esc(r[p][0])}</pre><details><summary>Razonamiento de la nota (fase 2)</summary><pre class="resp">${esc(r[p][1])}</pre></details></div>` : "").join("");
+    }).catch(err => { body.textContent = `No se han podido cargar las respuestas (${err.message}).`; RESP[t] = undefined; });
+}, true);
+</script>

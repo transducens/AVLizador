@@ -71,6 +71,9 @@ cambia el dialecto, y la referencia cambia igual.
 | 6 | **La etiqueta sí cambia qué marca**: llamar «Catalan» al valenciano hace que marque más sus formas, y más como «spelling» | Firme: se replica |
 | 7 | **La nota del juez por frase es casi ruido**: con el mismo texto y otra etiqueta, el 46-49 % de las frases cambia ≥ 10 puntos. Solo valen las medias de muchas frases; los trozos de error son más informativos que la nota | Firme: se replica |
 | 8 | Las métricas de superficie (BLEU, chrF, TER) casi no cambian entre CA y VA: la diferencia la pone la métrica neuronal, no la distancia de los textos | Firme (control) |
+| 9 | **El juez marca de más el valenciano en el 8,6 % de las apariciones de cambios** (solo VA − solo CA; A 8,6 %, B 8,7 %), y en el 13,1 % si se le dice que es catalán. Se concentra en pocas formas normativas que no reconoce como valencianas: «per a» + infinitivo (65 %), «sigut», «-au», «vos», «dos» con femenino (sección 4) | Firme: se replica casi exacto en las dos tandas |
+| 10 | **Con la etiqueta «Catalan» corrige además las formas valencianas que sí conoce** (posesivos, demostrativos, incoativos, subjuntivo): es lo que hace que la etiqueta cambie qué marca (conclusión 6) | Firme en la dirección; recuentos pequeños por fenómeno |
+| 11 | **El juez reconoce las formas valencianas pero las penaliza igual**: en sus explicaciones dice que «seua», «siga» o «esta» son válidas en valenciano y aun así las marca como registro o arcaísmo; las explicaciones justifican la marca a posteriori, a veces con reglas inventadas (sección 4.1) | Provisional: 5 casos elegidos a mano |
 
 **Sin controlar todavía:**
 
@@ -354,12 +357,155 @@ Comprobación: 0,87 + 0,87 = 1,74.
 
 ---
 
+### 4. Qué palabras marca el juez solo en valenciano (02/12/2026)
+
+**Pregunta.** De las palabras que cambia AVLizador, ¿cuáles marca el juez como
+error de forma habitual, y por qué?
+
+**Método** (`frases_marcades.py`, a petición del usuario). Para cada aparición
+de un cambio de AVLizador en las 2.000 frases (3.320 apariciones) se mira si
+un trozo de error del juez la toca, por posición, en cada pasada:
+
+- **solo VA**: marca la forma valenciana y no la catalana en la misma frase.
+- **ambas**: marca las dos.
+- **solo CA**: marca la catalana y no la valenciana. Es el caso simétrico y mide
+  cuánto marca el juez una versión y no la otra por azar.
+- **Exceso** = solo VA − solo CA: es lo que se debe al valenciano.
+- **Dirigida**: el trozo tiene 3 palabras o menos, o sea, señala la palabra.
+- Las parejas se agrupan por **fenómeno** según la forma de las dos palabras.
+  Es una agrupación aproximada, no la regla de AVLizador.
+
+Salidas:
+- `resultats/paraules_sistematiques.{md,json}`: recuentos, en git.
+- `paraules.html`: frases, trozos y explicaciones del juez (datos fuera de git,
+  G8). Publicada en privado: https://claude.ai/artifact/J4ATD8vcrML4MMCmaEqBgv
+
+**Totales**
+
+| Tanda | Apariciones | Solo VA «Valencian» | dirigidas | Solo CA | **Exceso «Valencian»** | Solo VA «Catalan» | Solo CA | **Exceso «Catalan»** |
+|---|---|---|---|---|---|---|---|---|
+| A | 1.656 | 262 | 156 | 120 | **+142 (8,6 %)** | 315 | 104 | **+211 (12,7 %)** |
+| B | 1.664 | 283 | 176 | 138 | **+145 (8,7 %)** | 332 | 109 | **+223 (13,4 %)** |
+| A+B | 3.320 | 545 | 332 | 258 | **+287 (8,6 %)** | 647 | 213 | **+434 (13,1 %)** |
+| A+B sin inserciones | 3.126 | 417 | | 258 | **+159 (5,1 %)** | 510 | 213 | **+297 (9,5 %)** |
+
+- Las marcas «ambas» (1.170 con «Valencian») son el doble que las «solo VA»:
+  casi siempre el juez marca la frase, que es una traducción automática con
+  errores, y no la forma dialectal.
+- El exceso es **idéntico en las dos tandas**. Es lo más estable de todo el
+  experimento, mucho más que la nota.
+- Unas 4 de cada 10 marcas «solo VA» salen de trozos largos que tocan la
+  palabra de paso. Las dirigidas son 332 de 545.
+
+**Por fenómeno** (A+B; % sobre las apariciones del fenómeno)
+
+| Fenómeno | n | Exceso «Valencian» | % A / % B solo VA | Exceso «Catalan» | Qué dice el juez (explicaciones de la fase 1) |
+|---|---|---|---|---|---|
+| per a (inserción) | 190 | **+124 (65 %)** | 68 / 63 | +133 (70 %) | Que «per a» cambia el sentido («in order to») o que repite «per a». Solo 43 son dirigidas: muchas veces el trozo es media frase |
+| participio «sigut» | 28 | **+9 (32 %)** | 27 / 35 | +11 (39 %) | «Calco», «debería ser *estat*» |
+| 2.ª pl. -eu → -au | 33 | **+9 (27 %)** | 35 / 25 | +10 (30 %) | «publicau» es «arcaico/dialectal», forma incorrecta |
+| dos / dues | 14 | +4 (29 %) | 29 / 29 | +2 (14 %) | Concordancia de género |
+| pronombres débiles (vos, li'l) | 56 | **+12 (21 %)** | 34 / 25 | +12 (21 %) | «Debería ser *us*», «si vos plau» es de otro registro |
+| 1.ª persona (-o → -e/∅) | 86 | +8 (9 %) | 8 / 26 | +15 (17 %) | Lee «admet» como 3.ª persona |
+| demostrativos | 68 | +6 (9 %) | 11 / 19 | **+19 (28 %)** | «Debería ser *aquesta*» |
+| léxico y otros | 1.016 | +55 (5 %) | 12 / 15 | +83 (8 %) | Faltas de ortografía en palabras sueltas: «servicis» → «serveis», «ferramenta», «agranar», «interés», «aparéixer» |
+| acento (è → é) | 229 | +12 (5 %) | 12 / 9 | +14 (6 %) | «interés»/«aparéixer» como faltas |
+| subjuntivo presente | 647 | +26 (4 %) | 13 / 12 | +44 (7 %) | |
+| incoativos | 306 | +12 (4 %) | 15 / 15 | **+42 (14 %)** | |
+| subjuntivo imperfecto | 274 | +5 (2 %) | 8 / 9 | +15 (5 %) | «fóra» como arcaico |
+| participios -ert → -it | 37 | +1 (3 %) | 12 / 15 | −1 | |
+| posesivos | 119 | +1 (1 %) | 11 / 11 | **+28 (24 %)** | |
+| infinitivo -re | 63 | −3 | 11 / 6 | 0 | |
+
+**Fallos de AVLizador encontrados al revisar las frases** (en estos el juez
+acierta):
+- **«obriu» → «obrigueu»** en el imperativo afirmativo («Obrigueu la vostra
+  finestra»). Solo es correcto en la negación («No obrigueu», que el juez no
+  marca).
+- **«gerro» → «pitxer»**: cambia el sentido (de jarrón a jarra).
+- **«l'hi» → «li'l»** en «l'hi dóna un ram»: el catalán coloquial de OPUS
+  usa «l'hi» por «li», y el cambio añade un complemento directo que sobra.
+
+Son unas 7 de las 545 marcas «solo VA»: no cambian las conclusiones, pero son
+para el compañero del léxico (sin tocar nada).
+
+**Interpretación**
+
+1. **Lo que el juez marca mal de forma habitual** (alto y parecido en A y en B):
+   - «per a» + infinitivo;
+   - el participio «sigut»;
+   - la 2.ª plural en «-au»;
+   - «vos»;
+   - «dos» con femenino;
+   - y, en menor grado, la 1.ª persona sin «-o» («admet», «parle»).
+   Son formas normativas de la AVL que el modelo no conoce como valencianas.
+   Las toma por calcos, arcaísmos o errores de concordancia aunque se le diga
+   que el texto es valenciano.
+2. **Lo que solo marca cuando se le dice que es catalán**:
+   - posesivos (+1 → +28);
+   - demostrativos (+6 → +19);
+   - incoativos (+12 → +42);
+   - subjuntivo presente (+26 → +44).
+   Estas formas sí las conoce como valencianas: con «Valencian» las acepta, y
+   con «Catalan» las corrige al estándar central. Esto explica, palabra a
+   palabra, la conclusión 6 (la etiqueta cambia qué marca).
+3. Las palabras sueltas del léxico («servicis», «ferramenta», «agranar»,
+   «interés») las marca pocas veces cada una, pero casi siempre como falta de
+   ortografía. Es un sesgo disperso: no se ve por palabra pero sí se acumula
+   en «léxico y otros» (+55).
+4. Con «Valencian», el exceso **sin las inserciones de «per a»** es del 5 %
+   de las apariciones. La mayor parte de la penalización del valenciano viene
+   de pocas formas muy frecuentes, sobre todo «per a».
+
+**Cautelas.**
+- La agrupación por fenómeno es aproximada.
+- El umbral de «dirigida» (3 palabras) es arbitrario.
+- «Solo VA» no garantiza que la forma sea correcta: hacen falta la revisión a
+  mano y la página para mirarlo (ya se han encontrado 3 fallos de AVLizador).
+
+#### 4.1 Qué dice el juez cuando explica sus marcas (02/12/2026)
+
+Cinco casos de la tanda A, elegidos a mano en `paraules.html` (AINA-020857,
+034868, 061010, 008988, 035214). Las citas y las notas están en el README,
+sección «Qué dice el juez cuando explica sus marcas». Son explicaciones que el
+modelo escribe en la respuesta sin que se le pidan: la ejecución va sin
+razonamiento.
+
+**Interpretación** (provisional, sobre 5 casos):
+
+1. **El juez sabe que «seua», «siga» y «esta» son valencianas**, y en varios
+   casos dice que son correctas. Con la etiqueta «Catalan», 64 (A) y 81 (B) de
+   1.000 respuestas nombran el valenciano por su cuenta (búsqueda de texto,
+   aproximada).
+2. **Aun así las marca**: su norma es el catalán central y lo valenciano lo
+   trata como registro, habla informal o arcaísmo. Con «Catalan», saber que la
+   forma es valenciana es el motivo de la marca. El caso más claro es
+   AINA-034868: el mismo texto saca 98 con «Valencian» («This is not an error»)
+   y 70 con «Catalan».
+3. **Las explicaciones justifican la marca, no la causan.** Inventan reglas
+   (concordancia de «la seua tomba», que en CA acepta con «la seva tomba»),
+   contradicen la entrada (dice que «esta» se aparta de la referencia, que
+   también dice «esta») y mezclan cosas («cette», «està»).
+4. **Consecuencia:** la información para no penalizar el valenciano ya está en
+   el modelo; el problema es que no la usa. Esto apunta a la vía del prompt con
+   la norma explícita más razonamiento: en el juez «valencia»
+   (`archiu/jutge-valencia`), los trozos de error de la referencia que caían en
+   formas valencianas pasaron de 426 de 893 a 70 de 245. Aquí no se ha probado,
+   porque cambiaría el método (G12).
+
 ## Próximos pasos posibles (sin decidir)
 
 - **Control placebo** (RA.3 a): cambios internos del catalán (sinónimos, mismo
   número de cambios) para separar «castiga el valenciano» de «castiga
   cualquier cambio».
 - **Revisión humana** (RA.3 c): 50-100 formas valencianas marcadas como error,
-  para confirmar que son correctas.
+  para confirmar que son correctas. La página `paraules.html` ya permite
+  hacerla: filtro «Solo VA «Valencian», marca dirigida», pareja a pareja.
+- **Juez con la norma explícita y razonamiento** (sección 4.1): volver a
+  puntuar las frases con marcas «solo VA» y ver si dejan de marcarse. Sería un
+  juez distinto, no un control de este (cambia G12).
+- Pasar al compañero del léxico los fallos de AVLizador de la sección 4
+  («obriu» → «obrigueu» en imperativo afirmativo, «gerro» → «pitxer»,
+  «l'hi» → «li'l» cuando «l'hi» = «li»).
 - Para el artículo: comprobar las referencias pendientes del README y decidir
   si el análisis A+B se presenta como principal (hoy, orientativo).

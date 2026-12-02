@@ -169,7 +169,12 @@ trozos de error con su gravedad, que se analizan igual que los del juez.
 ### Tanda A (1.000 frases; analizada el 30/11/2026)
 
 Informe completo: [`resultats/analisi.md`](resultats/analisi.md). Visor frase a
-frase (privado; datos fuera de git): `visor.py` + `visor.html`.
+frase (privado; datos fuera de git): `visor.py` + `visor.html`. Palabras que el
+juez marca solo en valenciano, por fenómeno y por pareja, con las frases y sus
+explicaciones (tandas A y B): `frases_marcades.py` →
+[`resultats/paraules_sistematiques.md`](resultats/paraules_sistematiques.md) +
+`paraules.html` (datos fuera de git); interpretación en
+[`RESULTADOS.md`](RESULTADOS.md), sección 4.
 
 **Control de superficie.** BLEU 38,43 (CA) / 38,37 (VA), chrF 63,06 / 62,98,
 TER 46,20 / 46,42. AVLizador no cambia la distancia entre la traducción y la
@@ -366,6 +371,123 @@ El criterio de replicación se escribió antes de ver la tanda B.
 5. Nota y trozos van casi por separado: el juez puede marcar más errores sin
    bajar la nota. Para medir el sesgo hacia el valenciano, los trozos son más
    informativos que la nota.
+
+### Qué dice el juez cuando explica sus marcas (casos; 02/12/2026)
+
+El prompt solo pide la lista de errores (fase 1) y la nota (fase 2), y la
+ejecución va **sin razonamiento** (G12). Aun así, en más de la mitad de las
+respuestas de la fase 1 el modelo añade una explicación por su cuenta. En la
+fase 2, además, siempre justifica la nota. Por eso lo que sigue son
+**explicaciones escritas en la respuesta**, no el razonamiento interno del
+modelo. Los casos son de la tanda A y los eligió a mano el usuario en
+`paraules.html`: sirven de ejemplo, no de medida. Las citas son literales; «[…]»
+marca texto omitido.
+
+| Frase | Forma | CA | VA «Valencian» | VA «Catalan» |
+|---|---|---|---|---|
+| AINA-020857 | seua | 35 | 40 (no la marca) | 35 (la marca, leve) |
+| AINA-034868 | seua | 95 | 98 (no la marca) | **70** (la marca) |
+| AINA-061010 | siga | 32 | 40 (marca «siga conductiu pel») | 25 (ídem) |
+| AINA-008988 | esta | 45 | 45 (la marca) | 30 (la marca) |
+| AINA-035214 | esta | 45 | 45 (la marca) | 55 (la marca) |
+
+**AINA-020857** («torne a ocupar […] els compromisos de la seua campanya»). Con
+«Valencian» solo marca el error real («torne a ocupar» por «renege»). Con
+«Catalan» añade «seua» y dice que es válida:
+
+> While "seua" is valid in Valencian (a variety of Catalan), in standard
+> Catalan, the possessive adjective for "his" in this context is typically "la
+> seva". Given the reference uses standard Catalan forms ("incomplirà",
+> "declararà"), using the Valencian form "seua" alongside standard forms creates
+> a slight inconsistency/register issue, though it is not strictly an error
+> […] Let's re-evaluate "seua". If the reference is standard Catalan, using
+> Valencian specific spelling can be considered a register/inconsistency issue.
+
+La referencia que cita como «catalán estándar» es la valenciana (sale de
+AVLizador). Además, «incomplirà» y «declararà» son iguales en los dos dialectos.
+
+**AINA-034868** («s'alcen de la seua tomba»). Es el caso más claro: el mismo
+texto saca 98 con «Valencian» y 70 con «Catalan». Con «Valencian», la fase 2
+dice:
+
+> The addition of the possessive "seua" (their) is grammatically correct and
+> often preferred in Valencian for clarity, though the definite article alone
+> is also acceptable. This is not an error.
+
+Con «Catalan», la fase 1 marca «de la seua tomba» y la fase 2 se inventa una
+regla para justificarlo:
+
+> More critically, the use of "seua" (Valencian/Central Catalan variant of
+> 'sa/sa') with a singular noun for a plural subject ("els morts") is
+> grammatically awkward or incorrect […] ("les seves tombes").
+
+En CA, la misma construcción («s'aixequen de la seva tomba») «is a minor
+stylistic difference but not an error».
+
+**AINA-061010** («que siga conductiu pel desenrotllament»). La marca la merece
+«conductiu pel», no «siga». Con «Catalan» lo dice el propio juez:
+
+> While "siga" is valid Valencian/Catalan subjunctive, the phrase structure is
+> awkward and unidiomatic compared to the reference "que afavorisca". […] If
+> strictly looking at grammar, "siga" is fine in some dialects, but the
+> preposition "pel" is wrong.
+
+**AINA-008988** («en esta terra»). Con «Valencian»:
+
+> Should be "aquesta terra" in standard Valencian, though "esta" is common in
+> informal speech, it is a grammatical deviation from the reference
+
+La referencia dice «en esta terra». Con «Catalan»:
+
+> While understandable, "cette terra" or "aquesta terra" is more standard in
+> modern Catalan; however, given the archaic tone of "No exigisc", "esta" might
+> be stylistically consistent, but it's a minor orthographic variation.
+
+«Cette» es francés. En CA, «aquesta terra» no se marca.
+
+**AINA-035214** («Encara que no confies en esta»). Con «Valencian»:
+
+> In standard Valencian/Catalan, the demonstrative pronoun/adjective for
+> feminine singular should be "esta" only if stressed/emphatic, but usually
+> "aquesta" is preferred in neutral contexts. However, more critically, it
+> lacks the accent mark on the 'e' (està) or should be "aquesta".
+
+Con «Catalan»:
+
+> *Esta* is a dialectal or archaic form of *aquesta* (this). In standard
+> Catalan, *aquesta* is preferred. While this is a register/orthographic issue,
+> it does not impede understanding.
+
+En CA también marca «en aquesta», pero por otro motivo (el género del
+antecedente). Aquí la nota con «Catalan» es más alta que con «Valencian»
+(55 frente a 45): la nota de una frase suelta es ruido (punto 4 de arriba).
+
+**Lectura:**
+
+1. **El juez sabe que estas formas son valencianas, y lo dice.** «Seua», «siga» y
+   «esta» las reconoce como válidas en valenciano. Con la etiqueta «Catalan»,
+   64 (A) y 81 (B) de cada 1.000 respuestas nombran el valenciano por su
+   cuenta (recuento aproximado, por búsqueda de texto). El problema no es que
+   no conozca las formas.
+2. **Pero saberlo no le impide marcarlas.** Su norma por defecto es el catalán
+   central: lo valenciano lo trata como variante (registro, habla informal,
+   arcaísmo, «inconsistencia»), también cuando acaba de decir que es correcto.
+   Con «Catalan», reconocer la forma como valenciana es justo el motivo de la
+   marca (020857). Encaja con la conclusión 10 de RESULTADOS.md: las formas que
+   conoce las acepta con «Valencian» y las corrige con «Catalan».
+3. **Las explicaciones no sirven como causa de la marca.** Se inventan reglas
+   (034868: la concordancia «la seua tomba» → «les seves tombes», que en CA da
+   por buena), contradicen la entrada (008988: «deviation from the reference»
+   cuando la referencia dice lo mismo) y mezclan cosas («cette», «està»). Se
+   leen como una justificación de una marca ya decidida, sobre todo en la
+   fase 2, que explica lo que marcó la fase 1.
+4. **Lo que se saca para un juez que no penalice el valenciano:** la
+   información está dentro del modelo, pero no la usa si no se le obliga. Hay
+   un indicio de otro experimento (etiqueta `archiu/jutge-valencia`, prompt
+   «valencia»): con la norma AVL explícita en el prompt y razonamiento
+   activado, los trozos de error de la referencia que caían en formas
+   valencianas pasaron de 426 de 893 a 70 de 245. Aquí no se ha probado: activar el razonamiento
+   cambiaría el método del experimento (G12).
 
 ## Referencias
 
