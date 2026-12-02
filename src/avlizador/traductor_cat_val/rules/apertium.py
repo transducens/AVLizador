@@ -8,21 +8,25 @@ morfologia i lema) del motor; spaCy es queda per al parser de dependències
 Per què: spaCy (`ca_core_news_md`) etiqueta malament paraules que el
 diccionari d'Apertium coneix ("dacsa", "gasto", "bresquilla" no tenien
 gènere; vore `pos_tagger.genere_de`), i les regles de gènere i de
-desambiguació en depenen. Vore `documentacio/hoja_de_ruta_apertium.md`,
-fase 6 (hito intermedio).
+desambiguació en depenen. Resultats en
+`documentacio/resultats_apertium_etiquetador.md`.
 
 Cadena (la del mode `cat-tagger` d'`apertium-cat`, amb la forma superficial):
 
     lt-proc -w cat.automorf.bin | cg-proc -w cat.rlx.bin | apertium-tagger -g -p cat.prob
 
-Els tres processos es queden oberts en mode "null flush" (`-z`): cada text
-acaba en "\\0" i l'eixida també. Arrancar-los per frase seria molt més lent.
+`lt-proc` i `cg-proc` es queden oberts en mode "null flush" (`-z`): cada
+text acaba en "\\0" i l'eixida també. `apertium-tagger` s'arranca per a
+cada text (vore `analitza`).
 
-Dades: `AVLIZADOR_APERTIUM_DIR` (carpeta amb `cat.automorf.bin`,
-`cat.rlx.bin` i `cat.prob`), o `apertium/apertium-cat/` des del directori
-actual cap amunt o des del repositori (instal·lació editable). Si falten
-les dades o les eines, `disponible()` torna False i `pos_tagger` usa spaCy.
-`apertium-cat` és GPL 2.0: no va dins del paquet, es crida com a procés extern.
+Dades: `apertium/apertium-cat/` del repositori (des del 02/12/2026 hi van
+les fonts d'`apertium-cat` i els fitxers compilats; vore
+`apertium/README.md`), buscat des del directori actual cap amunt o des
+del paquet (instal·lació editable), o la carpeta d'`AVLIZADOR_APERTIUM_DIR`.
+Les eines (`lt-proc`, `cg-proc`, `apertium-tagger`) s'instal·len a banda.
+Si falten, o no llegixen els fitxers compilats (`_prova`), `disponible()`
+torna False i `pos_tagger` usa spaCy. `apertium-cat` és GPL 2.0 o
+posterior: no va dins del paquet de pip, es crida com a procés extern.
 
 Cada unitat d'Apertium es torna com una `Paraula` amb la mateixa interfície
 que un token d'spaCy (`text`, `idx`, `i`, `pos_`, `lemma_`, `morph.get()`),
@@ -271,8 +275,16 @@ class _Cadena:
         return eixida[:-1].decode("utf-8")
 
     def _escriu(self, dades: bytes) -> None:
-        self._processos[0].stdin.write(dades)
-        self._processos[0].stdin.flush()
+        try:
+            self._processos[0].stdin.write(dades)
+            self._processos[0].stdin.flush()
+        except BrokenPipeError:  # el procés ja s'ha tancat: `analitza` ho veu en llegir
+            pass
+
+    def tanca(self) -> None:
+        for proces in self._processos:
+            proces.kill()
+            proces.wait()
 
 
 # (analitzador + CG, diccionari): el primer analitza i passa la gramàtica de
@@ -292,19 +304,37 @@ def _cadenes() -> tuple[_Cadena, _Cadena] | None:
     if (dir_ is None or not all((dir_ / f).exists() for f in FITXERS)
             or not all(shutil.which(e) for e in EINES)):
         return None
-    automorf, rlx, _PROB = (str(dir_ / f) for f in FITXERS)
+    automorf, rlx, prob = (str(dir_ / f) for f in FITXERS)
+    cadenes = []
     try:
-        _CADENES = (
-            _Cadena([["lt-proc", "-z", "-w", automorf], ["cg-proc", "-z", "-w", rlx]]),
-            _Cadena([["lt-proc", "-z", "-w", automorf]]),
-        )
-    except OSError:
-        _CADENES = None
+        cadenes.append(_Cadena([["lt-proc", "-z", "-w", automorf], ["cg-proc", "-z", "-w", rlx]]))
+        cadenes.append(_Cadena([["lt-proc", "-z", "-w", automorf]]))
+        _prova(cadenes[0], cadenes[1], prob)
+    except (OSError, RuntimeError, subprocess.SubprocessError):
+        for cadena in cadenes:
+            cadena.tanca()
+        return None
+    _CADENES, _PROB = (cadenes[0], cadenes[1]), prob
     return _CADENES
 
 
+def _prova(cadena: _Cadena, diccionari: _Cadena, prob: str) -> None:
+    """Analitza una paraula coneguda amb les dos cadenes i el desambiguador
+    (02/12/2026). Els fitxers compilats van en el repositori: unes eines
+    d'una altra versió poden no llegir-los. `cg-proc` i `apertium-tagger`
+    ixen amb error, però `lt-proc` no: dona la paraula com a desconeguda
+    ("^casa/*casa$"). Si alguna cosa falla, `RuntimeError` (o l'error del
+    procés), i `pos_tagger` usa spaCy."""
+    eixida = cadena.analitza("casa")
+    if "^casa/casa<n>" not in diccionari.analitza("casa") or "casa<n>" not in eixida:
+        raise RuntimeError("Apertium no reconeix els fitxers compilats d'apertium-cat")
+    subprocess.run(["apertium-tagger", "-g", "-p", prob], input=eixida, capture_output=True,
+                   text=True, encoding="utf-8", check=True, timeout=30)
+
+
 def disponible() -> bool:
-    """Si hi ha les dades d'`apertium-cat` i les eines d'Apertium."""
+    """Si hi ha les dades d'`apertium-cat` i les eines d'Apertium, i les
+    eines llegixen les dades (`_prova`)."""
     return _cadenes() is not None
 
 

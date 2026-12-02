@@ -12,8 +12,9 @@ pas té les ordres dels tres sistemes.
 - Un **compilador de C++** per a KenLM, el model de llengua per defecte
   (es compila en instal·lar-lo). En Windows normalment no s'instal·la:
   vegeu el pas 3.
-- **Apertium** (`lt-proc`, `cg-proc`, `apertium-tagger` i les dades
-  d'`apertium-cat`), l'etiquetador morfològic (vegeu el pas 3). Sense
+- Les eines d'**Apertium** (`lt-proc`, `cg-proc` i `apertium-tagger`),
+  l'etiquetador morfològic; les seues dades venen amb el repositori (vegeu
+  el pas 3). Sense
   Apertium el traductor funciona igual amb spaCy, i avisa.
 - No cal targeta gràfica: tot funciona amb CPU.
 - Connexió a internet en la instal·lació i la primera vegada que es
@@ -111,20 +112,19 @@ funciona, però no resol les paraules ambigües i avisa. FLOR-760M, el model
 fins a la versió 1.2.0, ja no és en el paquet.
 
 **Etiquetador (Apertium).** La categoria, el gènere i el lema de cada
-paraula els dona Apertium. No va en el paquet (programes en C++ i dades GPL
-2.0): s'instal·la a banda, una vegada. En **Linux (Debian/Ubuntu)**, des de
-la carpeta `AVLizador`:
+paraula els dona Apertium. Les seues dades (`apertium-cat`, ja compilades)
+venen amb el repositori, en `apertium/`; les eines, programes en C++,
+s'instal·len a banda, una vegada. En **Linux (Debian/Ubuntu)**:
 
 ```bash
 curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
-sudo apt-get install apertium-all-dev cg3
-git clone https://github.com/apertium/apertium-cat apertium/apertium-cat
-cd apertium/apertium-cat && git checkout e2df914 && ./autogen.sh && make && cd ../..
+sudo apt-get install apertium lttoolbox cg3
 ```
 
 Provat amb apertium 3.9.12, lttoolbox 3.8.3 i cg3 1.7.0. El paquet busca
-les dades compilades en `apertium/apertium-cat/` o en la carpeta de la
-variable `AVLIZADOR_APERTIUM_DIR`. Per a comprovar-ho:
+les dades en `apertium/apertium-cat/` (per això la instal·lació és
+editable, `-e`) o en la carpeta de la variable `AVLIZADOR_APERTIUM_DIR`.
+Per a comprovar-ho:
 
 ```bash
 python -c "from avlizador.traductor_cat_val.rules import apertium; print(apertium.disponible())"   # -> True
@@ -216,7 +216,7 @@ avlizador avalua --benchmarks manual   # comparar amb 230/458 (232 amb spaCy)
 | `avlizador: command not found` / no es reconeix | L'entorn no està activat: pas 2 |
 | Avís `AvisSenseModelLlengua` | Falta l'extra `[kenlm]`, o no s'han pogut baixar els fitxers del model (sense internet la primera vegada) i no hi ha `AVLIZADOR_KENLM_DIR`: pas 3 |
 | Error `FaltaKenLM` (amb `model="kenlm"` o `--model kenlm`) | La mateixa causa; el missatge diu què falta |
-| Avís "Apertium (apertium-cat) no està disponible" | Falten les eines d'Apertium en el `PATH` o les dades compilades d'`apertium-cat`, o no són en `apertium/apertium-cat/` ni en `AVLIZADOR_APERTIUM_DIR`: pas 3. Mentrestant el traductor usa spaCy |
+| Avís "Apertium (apertium-cat) no està disponible" | Falten les eines d'Apertium en el `PATH`; o el paquet no troba `apertium/apertium-cat/` (instal·lació no editable: `AVLIZADOR_APERTIUM_DIR`); o les eines, d'una altra versió, no llegixen els fitxers compilats (recompilar-los: `apertium/README.md`). Pas 3. Mentrestant el traductor usa spaCy |
 | `pip` falla en compilar `kenlm` | Falta el compilador de C++ (pas 0); en Windows, Docker o el motor sol (pas 3) |
 | Linux: "ensurepip is not available" | `sudo apt install python3-venv` |
 | Windows: no deixa executar `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |

@@ -24,3 +24,20 @@ def test_apertium_per_defecte(monkeypatch):
 def test_spacy_amb_variable(monkeypatch):
     monkeypatch.setenv("AVLIZADOR_ETIQUETADOR", "spacy")
     assert _ofertes() == ("ADJ", "")
+
+
+@pytest.mark.skipif(not apertium.disponible(), reason="sense Apertium")
+def test_fitxers_compilats_illegibles(monkeypatch, tmp_path):
+    """Si les eines no llegixen els fitxers compilats (02/12/2026: van en el
+    repositori, i unes eines d'una altra versió poden no llegir-los), no es
+    pot trencar la traducció: Apertium no està disponible i etiqueta spaCy."""
+    for nom in apertium.FITXERS:
+        (tmp_path / nom).write_bytes(b"\x00no es un fitxer d'Apertium\n" * 50)
+    monkeypatch.setenv("AVLIZADOR_APERTIUM_DIR", str(tmp_path))
+    monkeypatch.delenv("AVLIZADOR_ETIQUETADOR", raising=False)
+    monkeypatch.setattr(apertium, "_CARREGAT", False)
+    monkeypatch.setattr(apertium, "_CADENES", None)
+    monkeypatch.setattr(pos_tagger, "_AVIS_SENSE_APERTIUM", False)
+    assert not apertium.disponible()
+    with pytest.warns(UserWarning, match="Apertium"):
+        assert _ofertes() == ("ADJ", "")  # el resultat d'spaCy

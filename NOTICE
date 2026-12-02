@@ -86,6 +86,12 @@ Components i dades de tercers
    prefixos; l'usa la regla de concordança de gènere. Va dins del paquet
    (i de la imatge Docker de la web): per això AVLizador es distribuïx
    amb la GPL.
+   apertium/apertium-cat/ (des del 02/12/2026) és una còpia sense canvis
+   de les fonts d'apertium-cat en el commit e2df914 (amb el seu COPYING,
+   GPL 2.0, i el seu AUTHORS), més dos fitxers compilats
+   d'eixes fonts (cat.automorf.bin i cat.rlx.bin); vore apertium/README.md.
+   Els usa l'etiquetador (rules/apertium.py) des del repositori; no van
+   dins del paquet de pip.
 
 Dependències de Python (no incloses; les instal·la pip): spaCy i thinc
 (MIT), kenlm (LGPL 2.1) i huggingface_hub (Apache 2.0; extra [kenlm]),

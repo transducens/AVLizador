@@ -48,25 +48,27 @@ pip install ".[kenlm]"
 La categoria, el gènere, el temps verbal i el lema de cada paraula, que
 consulten les regles, els dona Apertium: l'analitzador morfològic
 d'[`apertium-cat`](https://github.com/apertium/apertium-cat), la seua
-gramàtica de restriccions i el seu desambiguador estadístic. No van dins
-del paquet (són programes en C++ i dades GPL 2.0): s'instal·len a banda i
-el paquet els crida com a processos externs. En Debian i Ubuntu, amb el
-repositori *nightly* d'Apertium, des de l'arrel del repositori:
+gramàtica de restriccions i el seu desambiguador estadístic. Les dades
+d'`apertium-cat`, ja compilades, són en el repositori
+([`apertium/`](apertium/README.md), GPL 2.0); les eines
+(`lt-proc`, `cg-proc` i `apertium-tagger`, programes en C++) s'instal·len a
+banda i el paquet les crida com a processos externs. En Debian i Ubuntu,
+amb el repositori *nightly* d'Apertium:
 
 ```bash
 curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
-sudo apt-get install apertium-all-dev cg3
-git clone https://github.com/apertium/apertium-cat apertium/apertium-cat
-cd apertium/apertium-cat && git checkout e2df914 && ./autogen.sh && make
+sudo apt-get install apertium lttoolbox cg3
 ```
 
-- Cal `lt-proc`, `cg-proc` i `apertium-tagger` en el `PATH`, i els fitxers
-  compilats `cat.automorf.bin`, `cat.rlx.bin` i `cat.prob`. Es busquen en
-  `apertium/apertium-cat/` (des de la carpeta actual cap amunt, o la del
-  repositori en una instal·lació editable) o en la carpeta de la variable
+- Les dades es busquen en `apertium/apertium-cat/` (des de la carpeta
+  actual cap amunt, o la del repositori en una instal·lació editable) o en
+  la carpeta de la variable `AVLIZADOR_APERTIUM_DIR`. No van dins del
+  paquet de pip: amb `pip install .` (no editable) cal
   `AVLIZADOR_APERTIUM_DIR`.
-- Provat amb apertium 3.9.12, lttoolbox 3.8.3, cg3 1.7.0 i `apertium-cat`
-  en el commit `e2df914`.
+- Provat amb apertium 3.9.12, lttoolbox 3.8.3 i cg3 1.7.0 (els fitxers
+  compilats són d'estes versions). Amb unes altres, si les eines no
+  llegixen els fitxers, el traductor ho detecta en arrancar; es poden
+  recompilar (vegeu [`apertium/README.md`](apertium/README.md)).
 - Sense Apertium, l'etiquetatge el fa spaCy i el traductor avisa una
   vegada. `AVLIZADOR_ETIQUETADOR=spacy` força spaCy encara que Apertium hi
   siga. Les dos opcions donen resultats quasi iguals en els benchmarks;
@@ -345,7 +347,7 @@ l'API pública.
 
 ## Llicència
 
-[GNU GPL 2.0 o posterior](LICENSE) (GPL-2.0-or-later), des del
+[GNU GPL 2.0](LICENSE) (GPL-2.0-or-later), des del
 26/11/2026: el codi i les dades pròpies del projecte (el lèxic de
 `dades/lexic/`, recopilat a mà per l'equip, i els benchmarks). Les versions
 publicades fins a la 2.0.1 inclosa són Apache 2.0. Les peces de tercers
@@ -355,6 +357,11 @@ mantenen la seua llicència i es detallen en [`NOTICE`](NOTICE):
   (`catalan_sin_top_loc_prefijos_participios.txt`) ve d'Apertium
   ([`apertium-cat`](https://github.com/apertium/apertium-cat)), amb
   llicència **GPL 2.0**: és el motiu de la llicència GPL d'AVLizador;
+- `apertium/apertium-cat/`: les fonts d'`apertium-cat` (commit `e2df914`,
+  sense canvis) i dos fitxers compilats d'elles, que usa l'etiquetador,
+  també **GPL 2.0** (amb el seu `COPYING` i `AUTHORS`; vegeu
+  [`apertium/README.md`](apertium/README.md)); no van dins del paquet de
+  pip;
 
 - el model català d'spaCy (`ca_core_news_md`) és **GPL 3.0**: no s'inclou,
   pip l'instal·la com a dependència, i qui el redistribuïsca ha de
