@@ -41,3 +41,15 @@ def test_fitxers_compilats_illegibles(monkeypatch, tmp_path):
     assert not apertium.disponible()
     with pytest.warns(UserWarning, match="Apertium"):
         assert _ofertes() == ("ADJ", "")  # el resultat d'spaCy
+
+
+def test_copia_del_paquet_al_dia():
+    """Els fitxers compilats del paquet (`data/apertium/`) són els
+    d'`apertium/apertium-cat/` (02/12/2026; els copia `scripts/sync_data.py`)."""
+    from pathlib import Path
+
+    font = Path(__file__).resolve().parents[1] / "apertium" / "apertium-cat"
+    if not font.is_dir():
+        pytest.skip("sense el repositori (paquet instal·lat)")
+    for nom in apertium.FITXERS:
+        assert (apertium.DIR_PAQUET / nom).read_bytes() == (font / nom).read_bytes(), nom

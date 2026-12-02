@@ -19,14 +19,14 @@ Cadena (la del mode `cat-tagger` d'`apertium-cat`, amb la forma superficial):
 text acaba en "\\0" i l'eixida també. `apertium-tagger` s'arranca per a
 cada text (vore `analitza`).
 
-Dades: `apertium/apertium-cat/` del repositori (des del 02/12/2026 hi van
-les fonts d'`apertium-cat` i els fitxers compilats; vore
-`apertium/README.md`), buscat des del directori actual cap amunt o des
-del paquet (instal·lació editable), o la carpeta d'`AVLIZADOR_APERTIUM_DIR`.
-Les eines (`lt-proc`, `cg-proc`, `apertium-tagger`) s'instal·len a banda.
-Si falten, o no llegixen els fitxers compilats (`_prova`), `disponible()`
-torna False i `pos_tagger` usa spaCy. `apertium-cat` és GPL 2.0 o
-posterior: no va dins del paquet de pip, es crida com a procés extern.
+Dades (02/12/2026): `cat.automorf.bin`, `cat.rlx.bin` i `cat.prob` van
+dins del paquet (`data/apertium/`, `DIR_PAQUET`), copiats per
+`scripts/sync_data.py` des d'`apertium/apertium-cat/`, on hi ha les fonts
+d'`apertium-cat` (GPL 2.0; vore `apertium/README.md`).
+`AVLIZADOR_APERTIUM_DIR` en dona una altra carpeta. Les eines (`lt-proc`,
+`cg-proc`, `apertium-tagger`) s'instal·len a banda i es criden com a
+processos externs. Si falten, o no llegixen els fitxers compilats
+(`_prova`), `disponible()` torna False i `pos_tagger` usa spaCy.
 
 Cada unitat d'Apertium es torna com una `Paraula` amb la mateixa interfície
 que un token d'spaCy (`text`, `idx`, `i`, `pos_`, `lemma_`, `morph.get()`),
@@ -221,14 +221,20 @@ def participis_adjectius(paraules_: list[Paraula]) -> None:
             p.pos_ = "ADJ"
 
 
-def _troba_dir() -> Path | None:
+# Còpia de les dades dins del paquet (`scripts/sync_data.py` la fa des
+# d'`apertium/apertium-cat/`; 02/12/2026).
+DIR_PAQUET = Path(__file__).resolve().parent.parent / "data" / "apertium"
+
+
+def _troba_dir() -> Path:
+    """La carpeta d'`AVLIZADOR_APERTIUM_DIR` o, si no n'hi ha, la del paquet.
+
+    >>> _troba_dir() == DIR_PAQUET or "AVLIZADOR_APERTIUM_DIR" in os.environ
+    True
+    """
     if os.environ.get("AVLIZADOR_APERTIUM_DIR"):
         return Path(os.environ["AVLIZADOR_APERTIUM_DIR"])
-    for dir_ in (Path.cwd(), *Path.cwd().parents, *Path(__file__).resolve().parents):
-        candidat = dir_ / "apertium" / "apertium-cat"
-        if (candidat / FITXERS[0]).exists():
-            return candidat
-    return None
+    return DIR_PAQUET
 
 
 class _Cadena:
@@ -301,7 +307,7 @@ def _cadenes() -> tuple[_Cadena, _Cadena] | None:
         return _CADENES
     _CARREGAT = True
     dir_ = _troba_dir()
-    if (dir_ is None or not all((dir_ / f).exists() for f in FITXERS)
+    if (not all((dir_ / f).exists() for f in FITXERS)
             or not all(shutil.which(e) for e in EINES)):
         return None
     automorf, rlx, prob = (str(dir_ / f) for f in FITXERS)
@@ -320,7 +326,7 @@ def _cadenes() -> tuple[_Cadena, _Cadena] | None:
 
 def _prova(cadena: _Cadena, diccionari: _Cadena, prob: str) -> None:
     """Analitza una paraula coneguda amb les dos cadenes i el desambiguador
-    (02/12/2026). Els fitxers compilats van en el repositori: unes eines
+    (02/12/2026). Els fitxers compilats van en el repositori i en el paquet: unes eines
     d'una altra versió poden no llegir-los. `cg-proc` i `apertium-tagger`
     ixen amb error, però `lt-proc` no: dona la paraula com a desconeguda
     ("^casa/*casa$"). Si alguna cosa falla, `RuntimeError` (o l'error del

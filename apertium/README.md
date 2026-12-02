@@ -24,9 +24,14 @@ El `.gitignore` d'`apertium-cat` ignora els fitxers de compilació; els dos
 `.bin` d'abans es van afegir amb `git add -f`.
 
 **Llicència:** GPL 2.0 (`apertium-cat/COPYING`; autors en
-`apertium-cat/AUTHORS`). No van dins del paquet de pip: el traductor els
-llig des del repositori (instal·lació editable) o des de la carpeta
-d'`AVLIZADOR_APERTIUM_DIR`.
+`apertium-cat/AUTHORS`).
+
+**En el paquet:** el traductor no llig d'ací, sinó de la còpia dels tres
+fitxers de la taula que hi ha dins del paquet de Python
+(`src/avlizador/traductor_cat_val/data/apertium/`), perquè funcione també
+amb una instal·lació no editable. La còpia la fa `scripts/sync_data.py`,
+com la del lèxic (`--check` diu si està al dia). `AVLIZADOR_APERTIUM_DIR`
+dona una altra carpeta.
 
 ## Eines
 
@@ -47,10 +52,11 @@ cd apertium/apertium-cat
 ```
 
 Això regenera, entre altres, `cat.automorf.bin` i `cat.rlx.bin` (la resta
-de fitxers de compilació els ignora el `.gitignore`).
+de fitxers de compilació els ignora el `.gitignore`). Després, des de
+l'arrel del repositori, `python scripts/sync_data.py` els copia al paquet.
 
 Per a passar a un altre commit d'`apertium-cat`: substituir el contingut
 d'`apertium-cat/` per les fonts d'eixe commit (sense `.git`), recompilar,
-afegir els dos `.bin` amb `git add -f`, actualitzar el commit d'este
-README i tornar a passar els benchmarks
+afegir els dos `.bin` amb `git add -f`, `python scripts/sync_data.py`,
+actualitzar el commit d'este README i tornar a passar els benchmarks
 (`documentacio/resultats_apertium_etiquetador.md`).

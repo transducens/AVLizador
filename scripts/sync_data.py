@@ -241,17 +241,26 @@ FONTS: list[FontSpec] = [
 ]
 
 
-# Fitxers que es copien tal qual (17/11/2026): el diccionari morfològic de
-# la regla de canvi de gènere (`rules/cat_val/concordanca_genere_sn.py`).
-COPIES_LITERALS: list[str] = ["catalan_sin_top_loc_prefijos_participios.txt"]
+# Fitxers que es copien tal qual, `(font, destinació dins de data/)`:
+# - el diccionari morfològic de la regla de canvi de gènere
+#   (`rules/cat_val/concordanca_genere_sn.py`; 17/11/2026);
+# - les dades compilades d'Apertium que usa l'etiquetador
+#   (`rules/apertium.py`; 02/12/2026): així van dins del paquet de pip i
+#   funcionen també amb una instal·lació no editable. La font és la còpia
+#   d'`apertium-cat` del repositori (`apertium/README.md`).
+APERTIUM = ARREL / "apertium" / "apertium-cat"
+COPIES_LITERALS: list[tuple[Path, str]] = [
+    (LEXIC / "catalan_sin_top_loc_prefijos_participios.txt", "catalan_sin_top_loc_prefijos_participios.txt"),
+    *((APERTIUM / nom, f"apertium/{nom}") for nom in ("cat.automorf.bin", "cat.rlx.bin", "cat.prob")),
+]
 
 
 def _sync_copies(check_only: bool) -> bool:
-    """Copia byte a byte els fitxers de `COPIES_LITERALS` de `dades/lexic/`
-    a `data/`. Torna `True` si en calia copiar algun."""
+    """Copia byte a byte els fitxers de `COPIES_LITERALS` a `data/`. Torna
+    `True` si en calia copiar algun."""
     calen = False
-    for nom in COPIES_LITERALS:
-        font, dest = LEXIC / nom, DATA / nom
+    for font, nom in COPIES_LITERALS:
+        dest = DATA / nom
         dades = font.read_bytes()
         if dest.exists() and dest.read_bytes() == dades:
             print(f"= {nom}: sense canvis (còpia literal)")
@@ -259,6 +268,7 @@ def _sync_copies(check_only: bool) -> bool:
         calen = True
         print(f"~ {nom}: {'NOU FITXER' if not dest.exists() else 'canviat'} (còpia literal)")
         if not check_only:
+            dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(dades)
     return calen
 

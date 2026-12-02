@@ -122,9 +122,9 @@ curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
 sudo apt-get install apertium lttoolbox cg3
 ```
 
-Probado con apertium 3.9.12, lttoolbox 3.8.3 y cg3 1.7.0. El paquete busca
-los datos en `apertium/apertium-cat/` (por eso la instalación es editable,
-`-e`) o en la carpeta de la variable `AVLIZADOR_APERTIUM_DIR`. Para
+Probado con apertium 3.9.12, lttoolbox 3.8.3 y cg3 1.7.0. Los datos van
+dentro del paquete; la variable `AVLIZADOR_APERTIUM_DIR` puede dar otra
+carpeta. Para
 comprobarlo:
 
 ```bash
@@ -216,7 +216,7 @@ avlizador avalua --benchmarks manual   # comparar con 230/458 (232 con spaCy)
 | `avlizador: command not found` / no se reconoce | El entorno no está activado: paso 2 |
 | Aviso `AvisSenseModelLlengua` | Falta el extra `[kenlm]`, o no se han podido descargar los ficheros del modelo (sin internet la primera vez) y no hay `AVLIZADOR_KENLM_DIR`: paso 3 |
 | Error `FaltaKenLM` (con `model="kenlm"` o `--model kenlm`) | La misma causa; el mensaje dice qué falta |
-| Aviso "Apertium (apertium-cat) no està disponible" | Faltan las herramientas de Apertium en el `PATH`; o el paquete no encuentra `apertium/apertium-cat/` (instalación no editable: `AVLIZADOR_APERTIUM_DIR`); o las herramientas, de otra versión, no leen los ficheros compilados (recompilarlos: `apertium/README.md`). Paso 3. Mientras tanto el traductor usa spaCy |
+| Aviso "Apertium (apertium-cat) no està disponible" | Faltan las herramientas de Apertium en el `PATH`; o las herramientas, de otra versión, no leen los ficheros compilados (recompilarlos: `apertium/README.md`). Paso 3. Mientras tanto el traductor usa spaCy |
 | `pip` falla al compilar `kenlm` | Falta el compilador de C++ (paso 0); en Windows, Docker o el motor solo (paso 3) |
 | Linux: "ensurepip is not available" | `sudo apt install python3-venv` |
 | Windows: no deja ejecutar `Activate.ps1` | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |

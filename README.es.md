@@ -60,11 +60,11 @@ curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
 sudo apt-get install apertium lttoolbox cg3
 ```
 
-- Los datos se buscan en `apertium/apertium-cat/` (desde la carpeta actual
-  hacia arriba, o la del repositorio en una instalación editable) o en la
-  carpeta de la variable `AVLIZADOR_APERTIUM_DIR`. No van dentro del
-  paquete de pip: con `pip install .` (no editable) hace falta
-  `AVLIZADOR_APERTIUM_DIR`.
+- Los tres ficheros compilados que usa el traductor van también dentro
+  del paquete (`data/apertium/`, copiados desde `apertium/apertium-cat/`
+  por `scripts/sync_data.py`): funciona igual con `pip install .` y con
+  `pip install -e .`. La variable `AVLIZADOR_APERTIUM_DIR` puede dar otra
+  carpeta.
 - Probado con apertium 3.9.12, lttoolbox 3.8.3 y cg3 1.7.0 (los ficheros
   compilados son de estas versiones). Con otras, si las herramientas no
   leen los ficheros, el traductor lo detecta al arrancar; se pueden
@@ -362,8 +362,8 @@ terceros mantienen su licencia y se detallan en [`NOTICE`](NOTICE):
 - `apertium/apertium-cat/`: las fuentes de `apertium-cat` (commit `e2df914`,
   sin cambios) y dos ficheros compilados de ellas, que usa el etiquetador,
   también **GPL 2.0** (con su `COPYING` y `AUTHORS`; ver
-  [`apertium/README.md`](apertium/README.md)); no van dentro del paquete
-  de pip;
+  [`apertium/README.md`](apertium/README.md)); los tres ficheros que usa
+  el etiquetador van también dentro del paquete;
 
 - el modelo catalán de spaCy (`ca_core_news_md`) es **GPL 3.0**: no se
   incluye, pip lo instala como dependencia, y quien lo redistribuya tiene

@@ -60,11 +60,11 @@ curl -sS https://apertium.projectjj.com/apt/install-nightly.sh | sudo bash
 sudo apt-get install apertium lttoolbox cg3
 ```
 
-- Les dades es busquen en `apertium/apertium-cat/` (des de la carpeta
-  actual cap amunt, o la del repositori en una instal·lació editable) o en
-  la carpeta de la variable `AVLIZADOR_APERTIUM_DIR`. No van dins del
-  paquet de pip: amb `pip install .` (no editable) cal
-  `AVLIZADOR_APERTIUM_DIR`.
+- Els tres fitxers compilats que usa el traductor van també dins del
+  paquet (`data/apertium/`, copiats des d'`apertium/apertium-cat/` per
+  `scripts/sync_data.py`): funciona igual amb `pip install .` i amb
+  `pip install -e .`. La variable `AVLIZADOR_APERTIUM_DIR` en pot donar
+  una altra carpeta.
 - Provat amb apertium 3.9.12, lttoolbox 3.8.3 i cg3 1.7.0 (els fitxers
   compilats són d'estes versions). Amb unes altres, si les eines no
   llegixen els fitxers, el traductor ho detecta en arrancar; es poden
@@ -360,8 +360,8 @@ mantenen la seua llicència i es detallen en [`NOTICE`](NOTICE):
 - `apertium/apertium-cat/`: les fonts d'`apertium-cat` (commit `e2df914`,
   sense canvis) i dos fitxers compilats d'elles, que usa l'etiquetador,
   també **GPL 2.0** (amb el seu `COPYING` i `AUTHORS`; vegeu
-  [`apertium/README.md`](apertium/README.md)); no van dins del paquet de
-  pip;
+  [`apertium/README.md`](apertium/README.md)); els tres fitxers que usa
+  l'etiquetador van també dins del paquet;
 
 - el model català d'spaCy (`ca_core_news_md`) és **GPL 3.0**: no s'inclou,
   pip l'instal·la com a dependència, i qui el redistribuïsca ha de
