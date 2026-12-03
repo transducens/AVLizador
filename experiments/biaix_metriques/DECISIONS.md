@@ -633,3 +633,63 @@ en Hugging Face.
 frases (job 3627) y completas en Abaco: `wmt22-cometkiwi-da` fp32, jobs **3628**
 (A) y **3629** (B); `wmt23-cometkiwi-da-xl` fp16, jobs **3630** (A) y **3631**
 (B). Sin errores, traídas al PC (`cometkiwi_*.jsonl`). Sin analizar todavía.
+
+## Prueba 7 — Jugar con el prompt del juez: etiquetas cruzadas, norma con ejemplos y ejemplos resueltos (03/12/2026)
+
+Petición del usuario (03/12/2026), antes de analizar las pruebas 5 y 6: tres
+pruebas en caimán cambiando solo el prompt del juez. Las variantes 7b y 7c
+**rompen G12 a propósito** (ayudan al modelo): la pregunta ya no es cómo actúa
+el juez tal cual, sino si el sesgo se puede quitar desde el prompt. El prompt
+base no cambia (huella `7376c969`); cada variante tiene su huella y su fichero.
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P7.1 | **7a, etiquetas cruzadas**: al catalán se le dice «Valencian» y al valenciano «Catalan». VA con «Catalan» ya está hecho (prueba 4, mismos prompts y huella, temperatura 0, misma máquina): solo se puntúa CA con «Valencian» (`--condicions CA --etiqueta Valencian`) | U, C | Completa el cruce de la prueba 4: si el sesgo fuera de la etiqueta, con las etiquetas al revés cambiaría de signo |
+| P7.2 | **7b, prompt `norma`**: GEMBA-ESA de siempre + un párrafo que dice que el catalán tiene dos estándares (IEC y AVL), que las formas de cualquiera de los dos no son error, con ejemplos de formas valencianas correctas y su equivalente central, y que solo se marquen si están mal en contexto | U | Darle la variedad con los casos que hemos visto fallar, explicando por qué no son error |
+| P7.3 | Formas de los ejemplos de 7b: las que el juez más marca solo en valenciano en las tandas A y B (`resultats/paraules_sistematiques.md`): per a + infinitivo, sigut, este/esta, seua, vos, siga/parlen, fóra/anara, incoativos -ix, 1.ª persona sin -o, tindre/vindre/traure, é cerrada, dos con femenino y léxico (hui, ací, eixir, xicotet, faena, ferramenta, servici, agranar, xiquet, desenrotllament). Fuera las dudosas o que pueden ser errores de AVLizador (-au de 2.ª plural, obrigueu, pitxer) | C | Solo formas normativas seguras: no se le enseña a dar por buenas formas que quizá están mal |
+| P7.4 | El párrafo de 7b va en las dos fases (errores y nota) y en las dos condiciones (CA y VA), con la etiqueta de siempre (CA «Catalan», VA «Valencian»). Es simétrico: habla de los dos estándares, no le dice que el texto es valenciano | C | Mismo prompt en CA y VA: CA − VA solo mide el texto; la nota de la fase 2 también puede castigar las formas por su cuenta |
+| P7.5 | **7c, prompt `exemples`**: GEMBA-ESA de siempre con 3 ejemplos resueltos en valenciano delante de la fase 1, como turnos anteriores de la conversación (como los ejemplos de GEMBA-MQM, quitados en P1.6): (1) frase sin ningún error con muchas formas valencianas (hui, este, seua, haguera sigut) → `no-error`; (2) un error grave real («divendres» por «Monday») sin marcar las formas valencianas; (3) un error leve real («de escola») con estiga, isquen, xiquets, dos, per a sin marcar. La fase 2 es la de siempre. Mismas etiquetas que siempre | U, C | Ver si unos ejemplos (sin normas) bastan. Que haya errores reales evita que aprenda que la respuesta es siempre `no-error` |
+| P7.6 | Frases de los ejemplos de 7c inventadas, comprobado que no están en ninguna de las dos muestras | C | Que no se le dé la respuesta de una frase evaluada |
+| P7.7 | 7b y 7c por separado (no juntas) | C | Separar el efecto de la norma y el de los ejemplos; juntas, si hace falta, después |
+| P7.8 | Tandas A y B, mismo modelo, parámetros y máquina (caimán) que las pruebas 1-4. Antes, prueba de 10 frases de cada variante para comprobar el formato (jobs 3300 `norma`, 3301 `exemples`, 3302 CA «Valencian») | C | Réplica como en las pruebas 3 y 4 |
+
+**Criterios de lectura (escritos el 03/12/2026, antes de los resultados).**
+Mismo código de análisis que la prueba 4 (`analitza.py`, `paraules.py`,
+`frases_marcades.py`), con las salidas nuevas en lugar de las de siempre.
+
+7a, etiquetas cruzadas:
+
+| # | Criterio | Lectura |
+|---|---|---|
+| K1 | CA «Valencian» − VA «Catalan» (todas las frases): IC 95 % sin el 0 y positivo en las dos tandas | El juez prefiere el texto catalán aunque le digan que es valenciano y al valenciano que es catalán: el sesgo es del texto, no de la etiqueta (lo que apuntaba RE.9). Si cambia de signo, manda la etiqueta |
+| K2 | En CA, % de trozos que tocan una palabra que AVLizador cambia (forma catalana) mayor con «Valencian» que con «Catalan», en las dos tandas | Espejo de C2: si le dicen que es valenciano, ¿marca «aquesta», «seva»...? |
+| K3 | CA «Valencian» − CA «Catalan» (mismo texto), descriptivo | Efecto de la etiqueta sobre el catalán |
+
+7b y 7c, cada una frente al prompt base en las mismas frases:
+
+| # | Criterio | Valor con el prompt base (A / B) |
+|---|---|---|
+| N1 | **Quita el sesgo de la nota**: CA − VA con IC 95 % que incluye el 0 en las dos tandas | +0,97 [0,12; 1,83] / +0,87 [−0,03; 1,80] |
+| N2 | **Quita el sesgo de los trozos**: la diferencia VA − CA del % de trozos que tocan una palabra cambiada por AVLizador baja a menos de la mitad en las dos tandas, y bajan los cambios marcados con «spelling» en VA | 31,4 − 27,1 = 4,3 pp / 30,9 − 25,2 = 5,7 pp; «spelling» VA 72 / 87 |
+| N3 | **No se vuelve ciego** (descriptivo): nota media de CA y de VA, % de frases sin ningún error y trozos por frase, frente al prompt base. Si todo sube a 100 y deja de marcar, que no haya sesgo no vale nada | Prompt base: notas CA / VA de las tandas A y B (de `analisi*.json`) |
+| N4 | **Generaliza** (descriptivo, solo 7b): exceso «solo VA» de los fenómenos que salen en el párrafo frente a los que no (-au, obri, pitxer, firmar, verdader...). Si solo baja en los de la lista, el juez obedece la lista, no entiende la variedad | `paraules_sistematiques.md` |
+
+Si N1 y N2 se cumplen en una variante, esa variante quita el sesgo del juez en
+estas muestras. Ojo al leerlo: las formas de 7b se eligieron mirando estas
+mismas muestras (P7.3), así que 7b no es una prueba independiente de que
+funcione en otro texto; para eso haría falta una tercera muestra.
+
+**Pruebas de 10 frases (03/12/2026, jobs 3300-3302; primeras 10 frases de la
+tanda A, frente al prompt base en las mismas frases).** Formato bien: nota en
+20/20 (10/10 en 7a); fase 1 con el formato pedido en 8/10 (`norma`), 10/10
+(`exemples`) y 9/10 (7a), frente a 7-8/10 con el base. Más lentas que el base:
+9-15 s por petición (con la carga del modelo). Solo para comprobar que
+funciona; no se saca ninguna conclusión de 10 frases.
+
+**Ejecución (03/12/2026, caimán, 3 GPU a la vez como mucho)**: 7a CA «Valencian»
+**3303** (A) → **3306** (B); `norma` **3304** (A) y **3307** (B, después del
+3306); `exemples` **3305** (A) → **3308** (B). Salidas en
+`dades/biaix_metriques/resultats/`:
+`jutge_qwen3.6-35b-a3b_7376c969_t4096{,_mostra_1000_b}_etiqueta-Valencian.jsonl`,
+`jutge_qwen3.6-35b-a3b_706735e2_t4096{,_mostra_1000_b}_prompt-norma.jsonl` y
+`jutge_qwen3.6-35b-a3b_7527a4f2_t4096{,_mostra_1000_b}_prompt-exemples.jsonl`.

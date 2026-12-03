@@ -27,9 +27,15 @@ Control de l'etiqueta (prova 4, DECISIONS.md): `--etiqueta Catalan` posa
 eixe nom de llengua en totes les condicions (també en VA). Els prompts són els
 mateixos (mateixa empremta); l'eixida porta el sufix `_etiqueta-Catalan`.
 
+Prova 7 (DECISIONS.md): `--prompt norma` (paràgraf amb els dos estàndards i
+exemples de formes valencianes correctes) i `--prompt exemples` (3 exemples
+resolts en valencià davant de la fase 1). Empremta i fitxer d'eixida propis
+(sufix `_prompt-<variant>`); `--prompt base` és el de sempre.
+
 Ús (en caimán, amb `ollama serve` en marxa; vore jutge.sh):
     python jutge.py --model qwen3.6:35b-a3b --ollama-url http://127.0.0.1:11434 [--limit 10]
     python jutge.py --condicions VA --etiqueta Catalan     # control de l'etiqueta
+    python jutge.py --prompt norma                         # prova 7
 """
 from __future__ import annotations
 
@@ -93,6 +99,111 @@ Annotated error spans:
 Score (0-100): """
 
 EMPREMTA = hashlib.sha1((SISTEMA + FASE1 + FASE2).encode("utf-8")).hexdigest()[:8]
+
+# ---------------------------------------------------------------------------
+# Prova 7 (03/12/2026, petició de l'usuari; DECISIONS.md): prompts que SÍ
+# ajuden el model, per a vore si el biaix es pot corregir des del prompt.
+# Trenquen G12 a propòsit; el prompt base no canvia (mateixa empremta).
+#
+# "norma": el mateix GEMBA-ESA amb un paràgraf que explica que el català té
+# dos estàndards (IEC i AVL) i dona exemples de formes valencianes correctes,
+# triades entre les que el jutge marca més en les tandes A i B
+# (`resultats/paraules_sistematiques.md`). El paràgraf va en les dues fases i
+# en les dues condicions (CA i VA): el prompt és idèntic i només canvia el text.
+#
+# "exemples": el GEMBA-ESA base amb 3 exemples resolts en valencià davant de
+# la fase 1, com a torns anteriors de la conversa (com els exemples de
+# GEMBA-MQM): una frase sense cap error amb moltes formes valencianes, una amb
+# un error greu real i una amb un error lleu real. Així el model veu formes
+# valencianes no marcades sense aprendre que la resposta és sempre "no-error".
+# Les frases són inventades (no són de cap de les dues mostres). La fase 2 és
+# la de sempre.
+# ---------------------------------------------------------------------------
+NORMA = """
+Note on the target language: Catalan has two standard varieties, Central Catalan (norm of the Institut d'Estudis Catalans) and Valencian (norm of the Acadèmia Valenciana de la Llengua). Both are correct. Forms of either variety are not errors: do not annotate them as spelling, grammar or mistranslation errors only because they belong to the other variety. For example, these Valencian forms are correct (Central Catalan form in brackets):
+- "per a" before an infinitive of purpose: "per a fer-ho" ("per fer-ho")
+- past participle of "ser": "ha sigut" ("ha estat")
+- demonstratives: "este, esta, estos, estes, eixe, eixa" ("aquest, aquesta, aquests, aquestes")
+- possessives: "meua, teua, seua, seues" ("meva, teva, seva, seves")
+- weak pronoun "vos": "vos ho direm" ("us ho direm")
+- present subjunctive: "siga, puga, tinga, parle, parlen" ("sigui, pugui, tingui, parli, parlin")
+- imperfect subjunctive: "fóra, anara, poguera, parlara" ("fos, anés, pogués, parlés")
+- inchoative verbs: "servix, oferix, servixen" ("serveix, ofereix, serveixen")
+- first person singular present: "jo parle, jo pense, jo admet" ("jo parlo, jo penso, jo admeto")
+- infinitives: "tindre, vindre, traure" ("tenir, venir, treure")
+- closed e accent: "interés, francés, conéixer, aparéixer" ("interès, francès, conèixer, aparèixer")
+- "dos" with feminine nouns: "dos cases" ("dues cases")
+- vocabulary: "hui, ací, eixir, xicotet, faena, ferramenta, servici, agranar, xiquet, desenrotllament" ("avui, aquí, sortir, petit, feina, eina, servei, escombrar, nen, desenvolupament")
+Annotate a form of either variety only if it is wrong in context (for instance, if it changes the meaning or does not agree)."""
+
+_FORMAT = "Answer in this format, one error per line, quoting the span from the translation:"
+_PUNTS = 'up to 100="Perfect meaning and grammar".\n'
+assert FASE1.count(_FORMAT) == 1 and FASE2.count(_PUNTS) == 1
+FASE1_NORMA = FASE1.replace(_FORMAT, NORMA.strip() + "\n" + _FORMAT)
+FASE2_NORMA = FASE2.replace(_PUNTS, _PUNTS + NORMA.strip() + "\n")
+
+# Exemples resolts (prova 7, variant "exemples"): (dades del prompt de la fase 1, resposta).
+EXEMPLES = [
+    ({"src": "Today we want to thank all the people who have been working on this project, "
+             "because without their help it would not have been possible.",
+      "ref": "Hui volem agrair la seua ajuda a totes les persones que han estat treballant en este projecte, "
+             "perquè sense ella no haguera sigut possible.",
+      "hyp": "Hui volem donar les gràcies a totes les persones que han treballat en este projecte, "
+             "perquè sense la seua ajuda no haguera sigut possible.",
+      "tgt": "Valencian"},
+     "Major:\nno-error\nMinor:\nno-error"),
+    ({"src": "If you need more information, you can write to us or come to our offices on Monday.",
+      "ref": "Si necessiteu més informació, podeu escriure'ns o vindre a les nostres oficines el dilluns.",
+      "hyp": "Si necessiteu més informació, podeu escriure'ns o vindre a les nostres oficines el divendres.",
+      "tgt": "Valencian"},
+     'Major:\naccuracy/mistranslation - "divendres"\nMinor:\nno-error'),
+    ({"src": "It is important that everything is ready before the children leave school, "
+             "so we need two volunteers to help us.",
+      "ref": "És important que tot estiga preparat abans que els xiquets isquen de l'escola, "
+             "per això necessitem dos voluntaris que ens ajuden.",
+      "hyp": "És important que tot estiga preparat abans que els xiquets isquen de escola, "
+             "per això ens fan falta dos voluntaris per a ajudar-nos.",
+      "tgt": "Valencian"},
+     'Major:\nno-error\nMinor:\nfluency/grammar - "de escola"'),
+]
+
+# Variant -> (fase 1, fase 2, exemples de la fase 1).
+PROMPTS = {
+    "base": (FASE1, FASE2, []),
+    "norma": (FASE1_NORMA, FASE2_NORMA, []),
+    "exemples": (FASE1, FASE2, EXEMPLES),
+}
+
+
+def empremta(variant: str) -> str:
+    """Empremta dels prompts d'una variant. La base és la de sempre.
+
+    >>> empremta("base") == EMPREMTA == "7376c969"
+    True
+    >>> len({empremta(v) for v in PROMPTS})
+    3
+    """
+    f1, f2, exemples = PROMPTS[variant]
+    text = SISTEMA + f1 + f2
+    if exemples:
+        text += json.dumps(exemples, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+
+
+def missatges_fase1(variant: str, dades: dict) -> list[dict]:
+    """Missatges de la fase 1: sistema, exemples (si n'hi ha) com a torns
+    anteriors i la frase.
+
+    >>> [m["role"] for m in missatges_fase1("exemples", EXEMPLES[0][0])]
+    ['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']
+    >>> len(missatges_fase1("base", EXEMPLES[0][0]))
+    2
+    """
+    f1, _, exemples = PROMPTS[variant]
+    msgs = [{"role": "system", "content": SISTEMA}]
+    for d, resposta in exemples:
+        msgs += [{"role": "user", "content": f1.format(**d)}, {"role": "assistant", "content": resposta}]
+    return msgs + [{"role": "user", "content": f1.format(**dades)}]
 # Prova de 10 frases (job 2828, 27/11/2026): sense raonament, el model explica
 # per escrit abans de donar la nota i amb 256 tokens es tallava sense nota.
 # Prou tokens perquè acabe (no se li demana res més: G12). El context ha de
@@ -242,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--condicions", nargs="+", default=list(CONDICIONS), choices=list(CONDICIONS))
     ap.add_argument("--etiqueta", help="nom de la llengua per a TOTES les condicions (control de l'etiqueta)")
+    ap.add_argument("--prompt", default="base", choices=list(PROMPTS),
+                    help="variant del prompt (prova 7): base, norma o exemples")
     args = ap.parse_args(argv)
 
     frases = carrega_mostra(args.mostra, args.limit)
@@ -250,9 +363,11 @@ def main(argv: list[str] | None = None) -> int:
     # passada completa. Els paràmetres de lectura i de tokens també compten.
     # Una mostra distinta de la per defecte (p. ex. la segona tanda,
     # `mostra_1000_b.jsonl`) va al seu fitxer: el nom porta el de la mostra.
+    emp = empremta(args.prompt)
     sufix = (sufix_mostra(args.mostra) + sufix_etiqueta(args.etiqueta)
+             + ("" if args.prompt == "base" else f"_prompt-{args.prompt}")
              + (f"_limit{args.limit}" if args.limit else ""))
-    eixida = (RESULTATS / f"jutge_{args.model.replace(':', '-').replace('/', '-')}_{EMPREMTA}"
+    eixida = (RESULTATS / f"jutge_{args.model.replace(':', '-').replace('/', '-')}_{emp}"
                           f"_t{MAX_TOKENS_FASE2}{sufix}.jsonl")
     fets = set()
     if eixida.exists():
@@ -268,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         ordre = list(args.condicions)
         atzar.shuffle(ordre)
         tasques += [(f, c) for c in ordre if (f["id"], c) not in fets]
-    print(f"Model {args.model}, empremta {EMPREMTA}, {len(frases)} frases, "
+    print(f"Model {args.model}, prompt {args.prompt}, empremta {emp}, {len(frases)} frases, "
           f"{len(tasques)} peticions pendents (ja fetes: {len(fets)}) -> {eixida}", flush=True)
 
     t0 = time.time()
@@ -278,19 +393,18 @@ def main(argv: list[str] | None = None) -> int:
             tgt = args.etiqueta or tgt
             dades = {"src": f["en"], "ref": f[camp_ref], "hyp": f[camp_hyp], "tgt": tgt}
             t = time.time()
-            r1, fi1, tok1 = xat(args.ollama_url, args.model,
-                     [{"role": "system", "content": SISTEMA}, {"role": "user", "content": FASE1.format(**dades)}],
-                     MAX_TOKENS_FASE1)
+            r1, fi1, tok1 = xat(args.ollama_url, args.model, missatges_fase1(args.prompt, dades), MAX_TOKENS_FASE1)
             spans, format1 = llig_spans(r1)
             r2, fi2, tok2 = xat(args.ollama_url, args.model,
-                     [{"role": "user", "content": FASE2.format(**dades, error_spans=r1)}], MAX_TOKENS_FASE2)
+                     [{"role": "user", "content": PROMPTS[args.prompt][1].format(**dades, error_spans=r1)}],
+                     MAX_TOKENS_FASE2)
             nota = llig_nota(r2) if fi2 != "length" else None
             fo.write(json.dumps({
                 "id": f["id"], "condicio": cond, "tgt": tgt, "src": dades["src"], "ref": dades["ref"],
                 "hyp": dades["hyp"], "resposta_fase1": r1, "spans": spans, "format_ok_fase1": format1 and fi1 != "length",
                 "fi_fase1": fi1, "tokens_fase1": tok1, "fi_fase2": fi2, "tokens_fase2": tok2,
                 "resposta_fase2": r2, "nota": nota, "format_ok_fase2": nota is not None,
-                "model": args.model, "empremta": EMPREMTA, "segons": round(time.time() - t, 2),
+                "model": args.model, "prompt": args.prompt, "empremta": emp, "segons": round(time.time() - t, 2),
                 "data": datetime.now().isoformat(timespec="seconds"),
             }, ensure_ascii=False) + "\n")
             fo.flush()

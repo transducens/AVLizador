@@ -10,6 +10,8 @@
 #   sbatch jutge.sh             # tot (1.000 x 2); es pot reprendre
 #   MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl sbatch jutge.sh   # segona tanda
 #   CONDICIONS=VA ETIQUETA=Catalan sbatch jutge.sh   # control: VA amb l'etiqueta «Catalan»
+#   CONDICIONS=CA ETIQUETA=Valencian sbatch jutge.sh # prova 7a: CA amb l'etiqueta «Valencian»
+#   PROMPT=norma sbatch jutge.sh                      # prova 7b (PROMPT=exemples: prova 7c)
 #
 #SBATCH --job-name=biaix_jutge
 #SBATCH --partition=gpu
@@ -52,7 +54,7 @@ ollama --version
 ollama show "$MODEL" --modelfile | grep -m1 "^FROM" || true
 
 "$PYTHON" jutge.py --model "$MODEL" --ollama-url "http://$OLLAMA_HOST" ${LIMIT:+--limit "$LIMIT"} ${MOSTRA:+--mostra "$MOSTRA"} \
-    ${CONDICIONS:+--condicions $CONDICIONS} ${ETIQUETA:+--etiqueta "$ETIQUETA"}
+    ${CONDICIONS:+--condicions $CONDICIONS} ${ETIQUETA:+--etiqueta "$ETIQUETA"} ${PROMPT:+--prompt "$PROMPT"}
 
 grep -iE "offload|layers|VRAM" "logs/ollama_${SLURM_JOB_ID:-local}.log" | tail -3 || true
 echo "Fi: $(date)"
