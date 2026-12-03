@@ -229,59 +229,36 @@ extra `[web]`); el disseny original és en
 
 ## Resultats
 
-Benchmark d'avaluació: **manual mescla** (458 frases del BOE i de l'AVL,
-revisades a mà). TER i WER: percentatge de paraules que cal editar per a
-arribar a la referència (com més baixos, millor). Versió 3.0.0, mesura
-del 03/12/2026 (`avlizador avalua`, Apertium com a etiquetador i el KenLM
-de la revisió `1aee462`):
+Mètriques: **chrF++** (semblança amb la referència per caràcters i
+paraules; com més alt, millor) i **WER** (percentatge de paraules que cal
+editar per a arribar a la referència; com més baix, millor). Versió 3.0.0,
+mesura del 03/12/2026 (`avlizador avalua`, Apertium com a etiquetador i el
+KenLM de la revisió `1aee462`). El benchmark d'avaluació és el **manual
+mescla** (458 frases del BOE i de l'AVL, revisades a mà).
 
-| Sistema | Exactes | BLEU | chrF | TER | WER |
-|---|---|---|---|---|---|
-| Motor + KenLM + classificador (per defecte) | **219/458 (47,8 %)** | **90,60** | **96,13** | **5,73** | **6,11** |
-| Motor sol | 205/458 (44,8 %) | 90,09 | 95,87 | 6,05 | 6,42 |
+| Benchmark | chrF++ KenLM + classificador (per defecte) | WER ↓ KenLM + classificador | chrF++ motor sol | WER ↓ motor sol |
+|---|---|---|---|---|
+| Manual mescla (458) | **95,71** | **6,11** | 95,43 | 6,42 |
+| Manual BOE (246) | **92,73** | **9,97** | 92,55 | 10,20 |
+| Manual AVL (212) | **99,18** | **0,63** | 98,77 | 1,04 |
+| Homògrafs v1 (151 + homògrafs, 235) | **99,31** | **0,46** | 95,23 | 1,80 |
+| Homògrafs v2 (128) | **97,51** | **1,84** | 92,15 | 6,43 |
+| 151 (154) | **99,52** | **0,43** | 99,45 | 0,57 |
 
-Per parts (3.0.0): BOE 34/246 (BLEU 83,81, TER 9,31) i AVL 185/212 (BLEU
-98,48, TER 0,63).
-
-Respecte de la 2.0.1 (232/458; BOE 35, AVL 197), la diferència ve de dos
-canvis, no del model: Apertium com a etiquetador (230/458, mesura de
-l'01/12/2026; detall en
+Respecte de la 2.0.1 (manual mescla: chrF++ 95,93, WER 5,96; BOE 92,82 /
+9,87; AVL 99,53 / 0,41), la diferència ve de dos canvis, no del model:
+Apertium com a etiquetador (detall en
 [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md))
 i la retirada de «estat» → «sigut» del lèxic de conjugacions (decisió de
 l'equip): «estat» ja no es tradueix mai, i les referències que escriuen
-«ha sigut» deixen de coincidir (17 frases del manual). FLOR-760M (el model
-d'abans, fins a la 1.2.0, ja no inclòs) en traia 231/458 el 13/11/2026,
-amb el lèxic d'aquell moment.
+«ha sigut» deixen de coincidir en 17 frases del manual. FLOR-760M (el
+model d'abans, fins a la 1.2.0, ja no inclòs) donava un WER de 5,97 en el
+manual el 13/11/2026, amb el lèxic d'aquell moment.
 
-Frases exactes en la resta de benchmarks (homògrafs i 151, 03/12/2026,
-versió 3.0.0; BOE i gplsi, 13/11/2026 amb el model KenLM anterior):
-
-| Benchmark | KenLM + classificador | Motor sol |
-|---|---|---|
-| homògrafs v1 (151 + homògrafs, 235) | **215** | 164 |
-| homògrafs v2 (128) | **112** | 67 |
-| 151 (154) | **138** | 135 |
-| BOE estricte, mostra (2.000) (13/11) | **1.894** | 1.800 |
-| gplsi (1.958) (13/11) | **1.550** | 1.533 |
-
-En les 237 decisions dels homògrafs de la 2.0.1, KenLM + classificador
-encerta 196 i
-no comet cap error greu (que canvie el sentit; la 2.0.0, 186 i 0). Detall:
+En les 237 decisions dels homògrafs, la 2.0.1 no cometia cap error greu
+(que canvie el sentit); detall en
 [`documentacio/resultats_model_llengua_kenlm.md`](documentacio/resultats_model_llengua_kenlm.md).
-
-Històric, mesura del 30/10/2026 (versió 1.0.1, amb FLOR-760M com a model
-per defecte; el lèxic ha canviat des d'aleshores):
-
-| Sistema | Exactes | BLEU | chrF | TER | WER |
-|---|---|---|---|---|---|
-| Motor + FLOR-760M (sistema principal aleshores) | 227/458 (49,6 %) | 90,88 | 96,34 | 5,61 | 6,01 |
-| Motor sol | 214/458 (46,7 %) | 90,39 | 96,10 | 5,91 | 6,30 |
-
-En eixa mesura, en les frases de l'AVL encertava exactament el 92 %. En
-les del BOE les frases exactes baixen (13 %) perquè la traducció oficial
-reformula molt (futur on el català usa present, sinònims no
-dialectals...), però el TER es queda en 9: una paraula de cada deu. Tots
-els benchmarks i mètriques, en
+Totes les mesures anteriors, en
 [`pipeline/03_seleccio_de_model/resultats_benchmarks_cat_val.md`](pipeline/03_seleccio_de_model/resultats_benchmarks_cat_val.md).
 
 ## Benchmarks
