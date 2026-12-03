@@ -21,7 +21,7 @@ Canviar-la o llevar-ne alguna cosa exigix una versió major; afegir-ne, una
 menor. La resta de mòduls són interns.
 """
 
-__version__ = "2.0.1"
+__version__ = "3.0.0"
 
 _API = {
     "translate_cat_val": "traductor_cat_val",

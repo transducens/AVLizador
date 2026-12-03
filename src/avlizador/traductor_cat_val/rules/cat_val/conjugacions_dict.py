@@ -40,9 +40,9 @@ vore la hoja de ruta).
 
 **Homògrafs segons el diccionari (22/10/2026, decisió de l'usuari)**: el
 filtre POS ja no s'aplica a totes les formes. `conjugaciones_general.json`
-porta dins de `morfologia` les lectures no verbals de cada forma ("estat":
-`['n','m','sg']` + `['pp','m','sg']`; "través", "obres", "moro"...; vore
-`carrega_homografs_conjugacions`). Una forma AMB lectura no verbal només es
+porta dins de `morfologia` les lectures no verbals de cada forma ("obres":
+nom i verb; "través", "moro"...; vore `carrega_homografs_conjugacions`;
+"estat" -> "sigut" ja no és en el lèxic des de la 3.0.0). Una forma AMB lectura no verbal només es
 tradueix si spaCy diu verb (o participi); una forma SENSE, sempre, llevat
 que spaCy diga nom propi (PROPN: "París", "Mano", "Camino" -- noms i
 castellà que coincidixen amb formes verbals). Substituïx les llistes a mà
@@ -136,8 +136,8 @@ def carrega_homografs_conjugacions(path: Path = DEFAULT_CONJUGACIONS_PATH) -> fr
     una lectura no verbal dins de `morfologia`.
 
     >>> h = carrega_homografs_conjugacions()
-    >>> sorted(w for w in ("estat", "través", "obres", "moro", "sigui", "hagi", "pugui") if w in h)
-    ['estat', 'moro', 'obres', 'través']
+    >>> sorted(w for w in ("través", "obres", "moro", "sigui", "hagi", "pugui") if w in h)
+    ['moro', 'obres', 'través']
     """
     dades = json.loads(Path(path).read_text(encoding="utf-8"))
     homografs: set[str] = set()
