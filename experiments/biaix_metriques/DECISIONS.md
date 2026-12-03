@@ -586,6 +586,7 @@ mira la marca. `variants.jsonl` regenerado; el viejo, en
 | R5.2 | Criterio 1, razones | 008988 inventada (solo cuenta la palabra, Shapley 1,00); 034868 inventada («les seues tombes» se marca con «Catalan», «la seva tomba» no); 020857 inventada (la referencia no decide: decide la etiqueta, −0,50, y el error grave de al lado, +0,33); 061010 real (sin «conductiu pel», «siga» no se marca); 035214 inventada («aquesta» también se marca) |
 | R5.3 | Criterio 2, Shapley (50 frases, todas reproducen el patrón) | T 0,65 [0,57; 0,74], O 0,07, R 0,14, E 0,12. Inserciones T 0,97. Según la lectura prevista: **el juez castiga sobre todo la forma valenciana en sí**; referencia y etiqueta explican un tercio fuera de «per a» |
 | R5.4 | A posteriori | 2 de las 50 marcas son errores reales de AVLizador («París» → «Parira», «Mullen» → «Banyen») |
+| R5.5 | A posteriori (03/12, pregunta del usuario) | Palabra fuera de lugar, sin inserciones: la valenciana con todo lo demás en catalán se marca en 37/40 frases; la catalana con todo lo demás en valenciano, en 22/40. Tabla por combinación en `explicabilitat.md` («Forma catalana i forma valenciana segons el voltant») |
 
 ## Prueba 6 — Otras métricas neuronales: MetricX-24 y CometKiwi (02/12/2026)
 

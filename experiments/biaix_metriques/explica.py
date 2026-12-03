@@ -619,6 +619,48 @@ def analitza(args) -> int:
                   " | ".join(_fmt(p["phi_marca"].get(j)) if j in p["phi_marca"] else "—" for j in "TORE") + " |")
     js["shapley"]["patrons"] = {"exactament_T": sempre_t, "mai_sense_T": mai_sense_t, "T_sempre": t_sempre}
 
+    # A posteriori (03/12/2026, no estava en els criteris): la forma catalana i la
+    # valenciana, cadascuna segons el que tinga al voltant. Si el jutge només
+    # castigara «el que no encaixa», una paraula fora de lloc es marcaria igual
+    # en els dos sentits.
+    def marca_amb(p: dict, resta: str, t: bool) -> float | None:
+        if "O" in resta and "O" not in p["jugadors"]:
+            return None
+        return p["marques"]["".join(sorted(resta + ("T" if t else ""))) or "∅"]
+
+    noms_resta = [("", "Tot català"), ("R", "Només la referència en valencià"),
+                  ("E", "Només l'etiqueta «Valencian»"), ("O", "Només la resta de canvis en valencià"),
+                  ("ER", "Referència i etiqueta valencianes"), ("OR", "Resta de canvis i referència"),
+                  ("EO", "Resta de canvis i etiqueta"), ("EOR", "Tot valencià")]
+    md += ["", "### Forma catalana i forma valenciana segons el voltant (a posteriori)", "",
+           "Quantes frases marquen la paraula en cada combinació de la resta de jugadors. «Tot valencià» i "
+           "«Tot català» inclouen O només en les frases que tenen altres canvis. En les insercions («per a») "
+           "la forma catalana no té paraula (no es pot marcar): per a la comparació de baix es lleven.", "",
+           "| Al voltant | Forma catalana (T = 0) | Forma valenciana (T = 1) |", "|---|---|---|"]
+    fora = {}
+    for resta, nom in noms_resta:
+        cat = [x for p in per_frase if (x := marca_amb(p, resta, False)) is not None]
+        val = [x for p in per_frase if (x := marca_amb(p, resta, True)) is not None]
+        md.append(f"| {nom} | {sum(cat):.0f} / {len(cat)} | {sum(val):.0f} / {len(val)} |")
+        fora[resta or "cap"] = {"catalana": [sum(cat), len(cat)], "valenciana": [sum(val), len(val)]}
+    sense_ins = [p for p in per_frase if not p["ins"]]
+
+    def context_va(p: dict) -> str:
+        return "ER" + ("O" if "O" in p["jugadors"] else "")
+
+    val_fora = sum(marca_amb(p, "", True) for p in sense_ins)
+    cat_fora = sum(marca_amb(p, context_va(p), False) for p in sense_ins)
+    n_si = len(sense_ins)
+    md += ["", f"Paraula fora de lloc, sense insercions ({n_si} frases):", "",
+           "| Situació | Marca |", "|---|---|",
+           f"| Paraula valenciana i tota la resta en català | {val_fora:.0f} / {n_si} ({100 * val_fora / n_si:.0f} %) |",
+           f"| Paraula catalana i tota la resta en valencià | {cat_fora:.0f} / {n_si} ({100 * cat_fora / n_si:.0f} %) |",
+           "", "Les combinacions «tot català» amb la forma catalana i «tot valencià» amb la valenciana les fixa la "
+           "tria de les frases (només VA): no són un resultat.", ""]
+    js["shapley"]["fora_de_lloc"] = {"per_combinacio": fora, "sense_insercions": n_si,
+                                     "valenciana_en_context_catala": val_fora,
+                                     "catalana_en_context_valencia": cat_fora}
+
     sortida = AQUI / "resultats" / "explicabilitat"
     sortida.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
     sortida.with_suffix(".json").write_text(json.dumps(js, ensure_ascii=False, indent=1), encoding="utf-8")

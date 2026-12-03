@@ -5682,6 +5682,93 @@
    "exactament_T": 14,
    "mai_sense_T": 23,
    "T_sempre": 32
+  },
+  "fora_de_lloc": {
+   "per_combinacio": {
+    "cap": {
+     "catalana": [
+      0.0,
+      50
+     ],
+     "valenciana": [
+      47.0,
+      50
+     ]
+    },
+    "R": {
+     "catalana": [
+      19.0,
+      50
+     ],
+     "valenciana": [
+      41.0,
+      50
+     ]
+    },
+    "E": {
+     "catalana": [
+      17.0,
+      50
+     ],
+     "valenciana": [
+      43.0,
+      50
+     ]
+    },
+    "O": {
+     "catalana": [
+      7.0,
+      27
+     ],
+     "valenciana": [
+      23.0,
+      27
+     ]
+    },
+    "ER": {
+     "catalana": [
+      18.0,
+      50
+     ],
+     "valenciana": [
+      43.0,
+      50
+     ]
+    },
+    "OR": {
+     "catalana": [
+      8.0,
+      27
+     ],
+     "valenciana": [
+      23.0,
+      27
+     ]
+    },
+    "EO": {
+     "catalana": [
+      5.0,
+      27
+     ],
+     "valenciana": [
+      23.0,
+      27
+     ]
+    },
+    "EOR": {
+     "catalana": [
+      11.0,
+      27
+     ],
+     "valenciana": [
+      27.0,
+      27
+     ]
+    }
+   },
+   "sense_insercions": 40,
+   "valenciana_en_context_catala": 37.0,
+   "catalana_en_context_valencia": 22.0
   }
  }
 }

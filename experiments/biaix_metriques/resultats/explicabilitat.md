@@ -266,3 +266,28 @@ Per a cada frase, el conjunt de jugadors amb què el jutge marca la paraula. Res
 | A:AINA-080601 | subjuntiu present | plogui → ploga | TRE | T, ET, RT, ERT | 1,00 | — | 0,00 | 0,00 |
 | B:AINA-018524 | subjuntiu present | destrossis → destrosses | TORE | T, RT, EOR, EOT, ERT, ORT, EORT | 0,58 | 0,08 | 0,25 | 0,08 |
 | B:AINA-031894 | subjuntiu present | esperis → esperes | TRE | E, R, T, ER, ET, RT, ERT | 0,33 | — | 0,33 | 0,33 |
+
+### Forma catalana i forma valenciana segons el voltant (a posteriori)
+
+Quantes frases marquen la paraula en cada combinació de la resta de jugadors. «Tot valencià» i «Tot català» inclouen O només en les frases que tenen altres canvis. En les insercions («per a») la forma catalana no té paraula (no es pot marcar): per a la comparació de baix es lleven.
+
+| Al voltant | Forma catalana (T = 0) | Forma valenciana (T = 1) |
+|---|---|---|
+| Tot català | 0 / 50 | 47 / 50 |
+| Només la referència en valencià | 19 / 50 | 41 / 50 |
+| Només l'etiqueta «Valencian» | 17 / 50 | 43 / 50 |
+| Només la resta de canvis en valencià | 7 / 27 | 23 / 27 |
+| Referència i etiqueta valencianes | 18 / 50 | 43 / 50 |
+| Resta de canvis i referència | 8 / 27 | 23 / 27 |
+| Resta de canvis i etiqueta | 5 / 27 | 23 / 27 |
+| Tot valencià | 11 / 27 | 27 / 27 |
+
+Paraula fora de lloc, sense insercions (40 frases):
+
+| Situació | Marca |
+|---|---|
+| Paraula valenciana i tota la resta en català | 37 / 40 (92 %) |
+| Paraula catalana i tota la resta en valencià | 22 / 40 (55 %) |
+
+Les combinacions «tot català» amb la forma catalana i «tot valencià» amb la valenciana les fixa la tria de les frases (només VA): no són un resultat.
+

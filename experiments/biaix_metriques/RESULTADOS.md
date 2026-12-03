@@ -75,7 +75,7 @@ cambia el dialecto, y la referencia cambia igual.
 | 10 | **Con la etiqueta «Catalan» corrige además las formas valencianas que sí conoce** (posesivos, demostrativos, incoativos, subjuntivo): es lo que hace que la etiqueta cambie qué marca (conclusión 6) | Firme en la dirección; recuentos pequeños por fenómeno |
 | 11 | **El juez reconoce las formas valencianas pero las penaliza igual**: en sus explicaciones dice que «seua», «siga» o «esta» son válidas en valenciano y aun así las marca como registro o arcaísmo; las explicaciones justifican la marca a posteriori, a veces con reglas inventadas (sección 4.1) | Provisional: 5 casos elegidos a mano |
 | 12 | **Las razones que da el juez casi nunca son la causa de la marca**: en 4 de 5 casos, al quitar lo que decía que era el problema la marca sigue (o depende de otra cosa: la etiqueta, la posición). Solo en uno (el error real de al lado) decía la verdad (sección 5) | Moderada: 5 casos elegidos a mano, pero el resultado es claro en cada uno |
-| 13 | **Lo que más causa la marca es la forma valenciana en sí**: dos tercios de la marca (Shapley 0,65 [0,57; 0,74]); referencia 0,14, etiqueta 0,12, resto de cambios 0,07. «per a» es casi solo la palabra (0,97); en el subjuntivo imperfecto la referencia pesa tanto como la palabra (sección 5) | Moderada: 50 frases, solo las marcas «solo VA dirigidas» |
+| 13 | **Lo que más causa la marca es la forma valenciana en sí**: dos tercios de la marca (Shapley 0,65 [0,57; 0,74]); referencia 0,14, etiqueta 0,12, resto de cambios 0,07. «per a» es casi solo la palabra (0,97); en el subjuntivo imperfecto la referencia pesa tanto como la palabra. Fuera de lugar, la palabra valenciana se marca en el 92 % de las frases y la catalana en el 55 % (a posteriori): el juez castiga en parte lo que no encaja, pero sobre todo la forma valenciana (sección 5) | Moderada: 50 frases, solo las marcas «solo VA dirigidas» |
 | 14 | **El juez es determinista**: 160/160 respuestas idénticas al repetirlas. La inestabilidad de la conclusión 7 es sensibilidad al prompt, no azar | Firme |
 
 **Sin controlar todavía:**
@@ -553,6 +553,28 @@ Lectura:
    marca lo que se aparta de la referencia o de lo que espera según la
    etiqueta, en las dos direcciones. Solo en 14 marca exactamente cuando está
    la forma valenciana y nunca sin ella.
+   **¿Castiga igual la palabra fuera de lugar en los dos sentidos?** (a
+   posteriori, no estaba en los criterios). Si solo castigara «lo que no
+   encaja», una palabra fuera de lugar se marcaría igual en los dos sentidos.
+   No es así (sin las 10 inserciones, en las que la forma catalana no tiene
+   palabra que marcar):
+
+   | Situación | La marca |
+   |---|---|
+   | Palabra valenciana, todo lo demás en catalán | 37 / 40 (92 %) |
+   | Palabra catalana, todo lo demás en valenciano | 22 / 40 (55 %) |
+
+   Y con el contexto a medias: la forma catalana se marca en 19 de 50 frases
+   solo con poner la referencia en valenciano y en 17 solo con la etiqueta
+   «Valencian»; la valenciana, en 41 y 43 de 50 con esos mismos cambios hacia
+   el valenciano. Darle a la palabra valenciana referencia y etiqueta
+   valencianas casi no la salva (43 de 50). Hay dos cosas a la vez: una parte
+   simétrica (castiga lo que no coincide con la referencia o la etiqueta,
+   también la forma catalana; es el tercio de R y E) y una asimétrica, la
+   mayor, que es el sesgo: la forma valenciana le parece un error en sí misma.
+   Ojo: «todo catalán» con la forma catalana (0/50) y «todo valenciano» con la
+   valenciana (50/50) los fija la elección de las frases, no son un resultado.
+   Tabla completa en `explicabilitat.md`.
 4. **El subjuntivo imperfecto** (anés → anara, pagués → pagara, fossis →
    fores) es el más «simétrico»: la referencia pesa tanto como la palabra
    (0,35 frente a 0,32) y marca también «anés» o «pagués» cuando la referencia
