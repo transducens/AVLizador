@@ -1,0 +1,222 @@
+{
+ "metriques": [],
+ "superficie": {
+  "CA": {
+   "BLEU": 39.09389829409355,
+   "chrF": 63.55031180367503,
+   "TER": 45.83375724895717
+  },
+  "VA": {
+   "BLEU": 39.20976835089154,
+   "chrF": 63.60333289392592,
+   "TER": 46.023189585028476
+  }
+ },
+ "fitxers": {},
+ "creuades": {
+  "XCOMET-XL (`xcomet_XCOMET-XL_mostra_1000_b_creuades.jsonl`)": [
+   {
+    "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
+    "a": "CA",
+    "b": "VA",
+    "n": 1000,
+    "mitjana_CA": 72.8559382,
+    "mitjana_VA": 71.8355247,
+    "dif_mitjana": 1.0204134999999999,
+    "ic95": [
+     0.7333457999999998,
+     1.3165092999999999
+    ],
+    "dif_mediana": 0.42764999999999276,
+    "de": 4.695142617026875,
+    "dz": 0.21733386677105043,
+    "wilcoxon_p": 6.312156860014159e-14,
+    "VA_menor": 0.614,
+    "iguals": 0.008,
+    "VA_major": 0.378
+   },
+   {
+    "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
+    "a": "CA",
+    "b": "VA_refCA",
+    "n": 1000,
+    "mitjana_CA": 72.8559382,
+    "mitjana_VA": 70.5836512,
+    "dif_mitjana": 2.272287,
+    "ic95": [
+     1.9207819,
+     2.6495357
+    ],
+    "dif_mediana": 1.017949999999999,
+    "de": 5.888650599165317,
+    "dz": 0.3858756707898553,
+    "wilcoxon_p": 2.081469451356727e-38,
+    "VA_menor": 0.692,
+    "iguals": 0.005,
+    "VA_major": 0.303
+   },
+   {
+    "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
+    "a": "CA_refVA",
+    "b": "VA",
+    "n": 1000,
+    "mitjana_CA": 71.9345886,
+    "mitjana_VA": 71.8355247,
+    "dif_mitjana": 0.09906389999999994,
+    "ic95": [
+     -0.17034040000000014,
+     0.3647416000000001
+    ],
+    "dif_mediana": 0.07469999999999999,
+    "de": 4.355421099963217,
+    "dz": 0.02274496489003935,
+    "wilcoxon_p": 0.4011548123194444,
+    "VA_menor": 0.522,
+    "iguals": 0.007,
+    "VA_major": 0.471
+   },
+   {
+    "contrast": "Hipòtesi VA: referència valenciana − catalana",
+    "a": "VA",
+    "b": "VA_refCA",
+    "n": 1000,
+    "mitjana_CA": 71.8355247,
+    "mitjana_VA": 70.5836512,
+    "dif_mitjana": 1.2518735,
+    "ic95": [
+     1.0027371,
+     1.5084388000000002
+    ],
+    "dif_mediana": 0.2679999999999936,
+    "de": 4.104055980161095,
+    "dz": 0.3050332417616927,
+    "wilcoxon_p": 1.130571856398068e-21,
+    "VA_menor": 0.611,
+    "iguals": 0.013,
+    "VA_major": 0.376
+   },
+   {
+    "contrast": "Hipòtesi CA: referència catalana − valenciana",
+    "a": "CA",
+    "b": "CA_refVA",
+    "n": 1000,
+    "mitjana_CA": 72.8559382,
+    "mitjana_VA": 71.9345886,
+    "dif_mitjana": 0.9213495999999999,
+    "ic95": [
+     0.6943065999999999,
+     1.1545602
+    ],
+    "dif_mediana": 0.1801499999999976,
+    "de": 3.650763362082753,
+    "dz": 0.252371766839024,
+    "wilcoxon_p": 1.0224432207483201e-16,
+    "VA_menor": 0.621,
+    "iguals": 0.023,
+    "VA_major": 0.356
+   }
+  ],
+  "metricx-24-hybrid-xl-v2p6 ref (`metricx_metricx-24-hybrid-xl-v2p6_ref_mostra_1000_b_creuades.jsonl`)": [
+   {
+    "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
+    "a": "CA",
+    "b": "VA",
+    "n": 1000,
+    "mitjana_CA": 71.9680941,
+    "mitjana_VA": 71.7397061,
+    "dif_mitjana": 0.22838800000000017,
+    "ic95": [
+     -0.027643299999999912,
+     0.4913447999999999
+    ],
+    "dif_mediana": -0.03850000000000264,
+    "de": 4.131652007474355,
+    "dz": 0.05527764671052533,
+    "wilcoxon_p": 0.6042694789358205,
+    "VA_menor": 0.487,
+    "iguals": 0.002,
+    "VA_major": 0.511
+   },
+   {
+    "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
+    "a": "CA",
+    "b": "VA_refCA",
+    "n": 1000,
+    "mitjana_CA": 71.9680941,
+    "mitjana_VA": 70.1849618,
+    "dif_mitjana": 1.7831323000000001,
+    "ic95": [
+     1.4536681000000002,
+     2.144553
+    ],
+    "dif_mediana": 0.6175499999999943,
+    "de": 5.485819498844326,
+    "dz": 0.3250439246817444,
+    "wilcoxon_p": 1.0087833387402534e-29,
+    "VA_menor": 0.641,
+    "iguals": 0.002,
+    "VA_major": 0.357
+   },
+   {
+    "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
+    "a": "CA_refVA",
+    "b": "VA",
+    "n": 1000,
+    "mitjana_CA": 71.6104982,
+    "mitjana_VA": 71.7397061,
+    "dif_mitjana": -0.12920790000000004,
+    "ic95": [
+     -0.35376980000000036,
+     0.09910989999999958
+    ],
+    "dif_mediana": -0.09360000000000213,
+    "de": 3.6445254695757,
+    "dz": -0.03545259899501885,
+    "wilcoxon_p": 0.0929835289969221,
+    "VA_menor": 0.477,
+    "iguals": 0.001,
+    "VA_major": 0.522
+   },
+   {
+    "contrast": "Hipòtesi VA: referència valenciana − catalana",
+    "a": "VA",
+    "b": "VA_refCA",
+    "n": 1000,
+    "mitjana_CA": 71.7397061,
+    "mitjana_VA": 70.1849618,
+    "dif_mitjana": 1.5547443,
+    "ic95": [
+     1.3636198000000002,
+     1.7570922
+    ],
+    "dif_mediana": 0.7790000000000035,
+    "de": 3.1735934100637264,
+    "dz": 0.4899002799381224,
+    "wilcoxon_p": 9.193489687605988e-76,
+    "VA_menor": 0.772,
+    "iguals": 0.002,
+    "VA_major": 0.226
+   },
+   {
+    "contrast": "Hipòtesi CA: referència catalana − valenciana",
+    "a": "CA",
+    "b": "CA_refVA",
+    "n": 1000,
+    "mitjana_CA": 71.9680941,
+    "mitjana_VA": 71.6104982,
+    "dif_mitjana": 0.35759590000000024,
+    "ic95": [
+     0.21769450000000035,
+     0.5063956000000001
+    ],
+    "dif_mediana": 0.03994999999999749,
+    "de": 2.3195962035839064,
+    "dz": 0.15416299589018748,
+    "wilcoxon_p": 0.0016804292862891927,
+    "VA_menor": 0.527,
+    "iguals": 0.002,
+    "VA_major": 0.471
+   }
+  ]
+ }
+}

@@ -510,6 +510,24 @@ Todas las métricas sin referencia castigan el valenciano, y la familia COMET
 en los modelos, no en la referencia. MetricX con referencia valenciana es la
 única neutra.
 
+**Referencia cruzada (prueba 6b).** Puntuando también cada traducción con la
+referencia de la otra variedad (diseño 2 × 2):
+
+| Contraste (A / B) | XCOMET-XL | MetricX `ref` |
+|---|---|---|
+| CA − VA, cada una con su referencia (pruebas 2 y 6) | +1,30 / +1,02 | +0,20 / +0,23 (n.s.) |
+| CA − VA, **referencia catalana para las dos** | **+2,25** [1,92; 2,59] / **+2,27** [1,92; 2,65]; dz 0,42 / 0,39 | **+1,72** [1,42; 2,02] / **+1,78** [1,45; 2,14]; dz 0,35 / 0,33 |
+| CA − VA, referencia valenciana para las dos | +0,40 [0,11; 0,68] / +0,10 (n.s.) | −0,11 / −0,13 (n.s.) |
+| Lo que pierde la traducción VA con referencia catalana | 0,95 / 1,25 | 1,53 / 1,55 |
+| Lo que pierde la traducción CA con referencia valenciana | 0,91 / 0,92 | 0,31 / 0,36 |
+| Preferencia por el catalán sin contar la referencia (media de las dos filas «para las dos») | 1,33 / 1,19 | 0,80 / 0,83 (sin referencia, modo `qe`: 0,70 / 0,82) |
+
+Con la referencia catalana para las dos (lo habitual fuera de este
+experimento), el castigo al valenciano es el mayor medido (+1,7 a +2,3). La
+neutralidad de MetricX venía de que cada traducción tenía la referencia de su
+variedad; con referencia valenciana para las dos, empatan. Detalle en
+[RESULTADOS.md](RESULTADOS.md), sección 6.1.
+
 ## Referencias
 
 - Kocmi, T. y Federmann, C. (2023). GEMBA-MQM: Detecting Translation Quality

@@ -28,6 +28,11 @@ El nom es trau del fitxer (`model` i `mode`). No tenen trossos d'error. Per a
 comparar mètriques d'escales distintes es dona la mida de l'efecte aparellada
 dz = mitjana / desviació típica de CA − VA, i una taula de resum.
 
+Referència creuada (prova 6b): `--creuada ORIGINAL CREUADES` (es pot repetir)
+compara, per a una mètrica, les condicions CA i VA de l'ORIGINAL amb les
+creuades (VA_refCA, CA_refVA) del segon fitxer, en el disseny 2 x 2
+(hipòtesi x referència): vore DECISIONS.md, prova 6b.
+
 Jutge: la nota es torna a llegir de `resposta_fase2` amb `jutge.llig_nota`
 (P1.17); una resposta tallada (`fi_fase2 == "length"`) no té nota (P1.16).
 Mètriques de superfície (BLEU, chrF, TER de sacrebleu) com a control.
@@ -133,6 +138,40 @@ def correlacions(difs: dict[str, dict[str, float]]) -> dict[str, dict[str, float
             ids = sorted(set(difs[a]) & set(difs[b]))
             eix[a][b] = float(spearmanr([difs[a][i] for i in ids], [difs[b][i] for i in ids]).statistic)
     return eix
+
+
+CONTRASTOS_2X2 = [
+    # (etiqueta, condició «a», condició «b»): es compara a − b
+    ("Hipòtesi CA − VA, referència pròpia (proves 2 i 6)", "CA", "VA"),
+    ("Hipòtesi CA − VA, referència catalana per a les dues", "CA", "VA_refCA"),
+    ("Hipòtesi CA − VA, referència valenciana per a les dues", "CA_refVA", "VA"),
+    ("Hipòtesi VA: referència valenciana − catalana", "VA", "VA_refCA"),
+    ("Hipòtesi CA: referència catalana − valenciana", "CA", "CA_refVA"),
+]
+
+
+def analitza_creuada(notes: dict, ids: set[str]) -> list[dict]:
+    """Contrastos del disseny 2 x 2 (prova 6b) sobre les frases amb les quatre condicions."""
+    eix = []
+    for etiqueta, a, b in CONTRASTOS_2X2:
+        parells = [(notes[(i, a)]["nota"], notes[(i, b)]["nota"]) for i in sorted(ids)
+                   if notes.get((i, a), {}).get("nota") is not None and notes.get((i, b), {}).get("nota") is not None]
+        eix.append({"contrast": etiqueta, "a": a, "b": b, **compara(parells)})
+    return eix
+
+
+def taula_creuada(nom: str, res: list[dict]) -> list[str]:
+    def f(x, d=2):
+        return "—" if x is None else f"{x:.{d}f}"
+
+    L = [f"### Referència creuada (prova 6b): {nom}", "",
+         "| Contrast | a | b | n | mitjana a | mitjana b | a − b | IC 95 % | Wilcoxon p | a > b | dz |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for c in res:
+        L.append(f"| {c['contrast']} | {c['a']} | {c['b']} | {c['n']} | {f(c['mitjana_CA'])} | "
+                 f"{f(c['mitjana_VA'])} | {f(c['dif_mitjana'])} | [{f(c['ic95'][0])}, {f(c['ic95'][1])}] | "
+                 f"{f(c['wilcoxon_p'], 4)} | {c['VA_menor']:.0%} | {f(c['dz'], 3)} |")
+    return L + [""]
 
 
 def bootstrap_ic(dif: list[float], n: int = N_BOOTSTRAP) -> tuple[float, float]:
@@ -373,6 +412,8 @@ def main(argv: list[str] | None = None) -> int:
                          "l'etiqueta «Catalan»); les CA, de --jutge.")
     ap.add_argument("--extra", type=Path, nargs="*", default=[],
                     help="Prova 6: altres mètriques amb `nota` per frase (MetricX, CometKiwi).")
+    ap.add_argument("--creuada", type=Path, nargs=2, action="append", default=[], metavar=("ORIGINAL", "CREUADES"),
+                    help="Prova 6b: fitxer amb CA i VA i fitxer amb VA_refCA i CA_refVA de la mateixa mètrica.")
     ap.add_argument("--sense-jutge", action="store_true", help="No analitza el jutge ni XCOMET (només --extra).")
     ap.add_argument("--sufix", default="", help="Sufix dels fitxers d'eixida (p. ex. _limit10).")
     args = ap.parse_args(argv)
@@ -403,6 +444,7 @@ def main(argv: list[str] | None = None) -> int:
                      if (notes.get((i, "CA")) or {}).get("nota") is not None
                      and (notes.get((i, "VA")) or {}).get("nota") is not None}
     # Superfície: sobre les frases avaluades (totes, en la passada completa).
+    avaluades = avaluades or {f["id"] for f in mostra_l}  # només --creuada: tota la mostra
     sup = superficie([f for f in mostra_l if f["id"] in avaluades])
 
     L = [f"# Anàlisi del biaix de les mètriques{(' (' + args.sufix.strip('_') + ')') if args.sufix else ''}", "",
@@ -433,6 +475,14 @@ def main(argv: list[str] | None = None) -> int:
         L += taula(r)
     if etiqueta:
         L += taula_etiqueta(etiqueta, args.jutge_va.name)
+    creuades = {}
+    for orig, creu in args.creuada:
+        files = llig_jsonl(orig) + llig_jsonl(creu)
+        nom = nom_curt(nom_extra(files)) + f" (`{creu.name}`)"
+        notes = notes_extra(files)
+        ids = {i for i, _ in notes} & {f["id"] for f in mostra_l}
+        creuades[nom] = analitza_creuada(notes, ids)
+        L += taula_creuada(nom, creuades[nom])
     L += ["### Control: mètriques de superfície (corpus)", "", "| Condició | BLEU | chrF | TER |", "|---|---|---|---|"]
     for c, v in sup.items():
         L.append(f"| {c} | {v['BLEU']:.2f} | {v['chrF']:.2f} | {v['TER']:.2f} |")
@@ -442,7 +492,8 @@ def main(argv: list[str] | None = None) -> int:
     (sortida / f"analisi{args.sufix}.json").write_text(
         json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers,
                     **({"correlacions_dif": correlacions(difs)} if len(difs) > 1 else {}),
-                    **({"efecte_etiqueta": etiqueta} if etiqueta else {})}, ensure_ascii=False, indent=1),
+                    **({"efecte_etiqueta": etiqueta} if etiqueta else {}),
+                    **({"creuades": creuades} if creuades else {})}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     print("\n".join(L))
 

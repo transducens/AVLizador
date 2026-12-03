@@ -718,6 +718,30 @@ replica si sale en A y B con el mismo signo y el IC sin el 0).
 5. Límite: la referencia VA no es humana; sale de AVLizador sobre la catalana
    (`va_ref` = AVLizador(`ca`)).
 
+### Resultados (03/12/2026)
+
+MetricX en Abaco: prueba de 10 frases (job 3632) y tandas A (3633) y B (3634),
+~35 s por condición. XCOMET en caimán: prueba (3317), A (3318) y B (3319), ~55 s
+por condición. Sin errores. `analitza.py --creuada ORIGINAL CREUADES` →
+`resultats/analisi_creuades.{md,json}` (A) y `resultats/analisi_b_creuades.{md,json}`
+(B). Interpretación en RESULTADOS.md, sección 6.1.
+
+| Contraste (A / B) | XCOMET-XL | MetricX `ref` |
+|---|---|---|
+| CA − VA, cada una con su referencia (pruebas 2 y 6) | +1,30 / +1,02 | +0,20 / +0,23 (n.s.) |
+| CA − VA, **referencia catalana para las dos** | **+2,25** [1,92; 2,59] / **+2,27** [1,92; 2,65]; dz 0,42 / 0,39 | **+1,72** [1,42; 2,02] / **+1,78** [1,45; 2,14]; dz 0,35 / 0,33 |
+| CA − VA, referencia valenciana para las dos | +0,40 [0,11; 0,68] / +0,10 (n.s.) | −0,11 / −0,13 (n.s.) |
+| Lo que pierde la traducción VA con referencia catalana | 0,95 / 1,25 | 1,53 / 1,55 |
+| Lo que pierde la traducción CA con referencia valenciana | 0,91 / 0,92 | 0,31 / 0,36 |
+| Preferencia por el catalán sin contar la referencia (media de las dos filas «para las dos») | 1,33 / 1,19 | 0,80 / 0,83 (sin referencia, modo `qe`: 0,70 / 0,82) |
+
+| # | Criterio | Resultado |
+|---|---|---|
+| R6b.1 | Criterio 3 (MetricX) | CA − VA_refCA +1,72 / +1,78, IC sin el 0 en las dos tandas: **la neutralidad de MetricX `ref` venía de que la referencia coincidía con la hipótesis VA** |
+| R6b.2 | Criterio 4 (XCOMET) | CA_refVA − VA +0,40 [0,11; 0,68] en A, +0,10 [−0,17; 0,36] en B: **no se replica**. Con referencia valenciana para las dos, empatan: la referencia compensa la preferencia del modelo, pero no la invierte |
+| R6b.3 | Criterio 2 | Coincidir con la referencia vale ~0,9-1,1 puntos en las dos métricas; en MetricX solo le hace falta a la traducción VA (1,53 frente a 0,31), en XCOMET a las dos por igual |
+| R6b.4 | A posteriori | Preferencia de MetricX por el catalán sin contar la referencia (media de las dos referencias) 0,80 / 0,83, casi la misma que en modo `qe` (0,70 / 0,82) |
+
 ## Prueba 7 — Jugar con el prompt del juez: etiquetas cruzadas, norma con ejemplos y ejemplos resueltos (03/12/2026)
 
 Petición del usuario (03/12/2026), antes de analizar las pruebas 5 y 6: tres

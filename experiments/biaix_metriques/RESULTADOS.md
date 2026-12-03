@@ -79,7 +79,9 @@ cambia el dialecto, y la referencia cambia igual.
 | 14 | **El juez es determinista**: 160/160 respuestas idénticas al repetirlas. La inestabilidad de la conclusión 7 es sensibilidad al prompt, no azar | Firme |
 | 15 | **El sesgo no es solo de XCOMET**: CometKiwi 2022, CometKiwi XL y MetricX-24 sin referencia también puntúan peor el valenciano en las dos tandas (dz 0,14-0,29; el valenciano sale peor en el 52-67 % de las frases). La familia COMET, del mismo tamaño que XCOMET (dz 0,22-0,29); MetricX, la mitad (sección 6) | Firme: se replica |
 | 16 | **Sin referencia también hay sesgo: está en el propio modelo**, no en la referencia. Con solo el original inglés delante, la traducción valenciana le parece peor (sección 6) | Firme |
-| 17 | **MetricX-24 con referencia es neutra** (dz 0,05, IC con el 0 en las dos tandas): una referencia de la misma variedad compensa su sesgo, pero no el de XCOMET (sección 6) | Moderada: la referencia VA sale de AVLizador y comparte las formas con la hipótesis |
+| 17 | **MetricX-24 con referencia es neutra solo si cada traducción tiene la referencia de su variedad** (dz 0,05). Con la misma referencia catalana para las dos, castiga el valenciano +1,7 (sección 6.1) | Firme: se replica |
+| 18 | **Con la referencia catalana, el castigo es el mayor medido**: XCOMET +2,3, MetricX +1,7 (dz 0,33-0,42; el valenciano sale peor en el 64-69 % de las frases). Es lo que pasa al evaluar valenciano con las referencias habituales, de catalán central (sección 6.1) | Firme: se replica |
+| 19 | **El sesgo tiene dos partes que se suman**: una preferencia propia de la métrica por el catalán (MetricX 0,8, igual que sin referencia; XCOMET 1,2-1,3) y el premio por coincidir con la referencia (~1). Con referencia valenciana para las dos, empatan: la referencia compensa la preferencia, pero no la invierte (sección 6.1) | Moderada: la referencia valenciana sale de AVLizador |
 
 **Sin controlar todavía:**
 
@@ -686,6 +688,68 @@ palabras castigan (sí en XCOMET, sección 1). La referencia valenciana no es
 humana. MetricX y CometKiwi se corrieron en Abaco y el juez en caimán: se
 compara CA con VA dentro de cada métrica, no las métricas entre sí.
 
+#### 6.1 Referencia cruzada: MetricX `ref` y XCOMET-XL (prueba 6b; 03/12/2026)
+
+Pregunta: MetricX con referencia es neutra, pero la referencia valenciana sale
+de AVLizador y coincide palabra por palabra con la traducción valenciana. ¿Es
+neutra por eso? Se puntuaron las dos combinaciones que faltaban: la
+traducción valenciana con la referencia catalana y la catalana con la
+valenciana (diseño 2 × 2). MetricX en Abaco (jobs 3632-3634) y XCOMET en
+caimán (jobs 3317-3319), como sus condiciones originales; unos minutos cada
+tanda. Criterios escritos antes (DECISIONS.md, prueba 6b). Informes:
+[`resultats/analisi_creuades.md`](resultats/analisi_creuades.md) (A) y
+[`resultats/analisi_b_creuades.md`](resultats/analisi_b_creuades.md) (B).
+
+| Nota media (A / B) | Referencia catalana | Referencia valenciana |
+|---|---|---|
+| **XCOMET-XL**, traducción catalana | 71,88 / 72,86 | 70,98 / 71,93 |
+| **XCOMET-XL**, traducción valenciana | 69,63 / 70,58 | 70,58 / 71,84 |
+| **MetricX `ref`**, traducción catalana | 71,37 / 71,97 | 71,07 / 71,61 |
+| **MetricX `ref`**, traducción valenciana | 69,65 / 70,18 | 71,18 / 71,74 |
+
+| Contraste (A / B) | XCOMET-XL | MetricX `ref` |
+|---|---|---|
+| CA − VA, cada una con su referencia (pruebas 2 y 6) | +1,30 / +1,02 | +0,20 / +0,23 (n.s.) |
+| CA − VA, **referencia catalana para las dos** | **+2,25** [1,92; 2,59] / **+2,27** [1,92; 2,65]; dz 0,42 / 0,39 | **+1,72** [1,42; 2,02] / **+1,78** [1,45; 2,14]; dz 0,35 / 0,33 |
+| CA − VA, referencia valenciana para las dos | +0,40 [0,11; 0,68] / +0,10 (n.s.) | −0,11 / −0,13 (n.s.) |
+| Lo que pierde la traducción VA con referencia catalana | 0,95 / 1,25 | 1,53 / 1,55 |
+| Lo que pierde la traducción CA con referencia valenciana | 0,91 / 0,92 | 0,31 / 0,36 |
+| Preferencia por el catalán sin contar la referencia (media de las dos filas «para las dos») | 1,33 / 1,19 | 0,80 / 0,83 (sin referencia, modo `qe`: 0,70 / 0,82) |
+
+Lectura:
+
+1. **Con la referencia catalana, las dos métricas castigan el valenciano más
+   que en ninguna otra prueba**: +2,3 puntos XCOMET y +1,7 MetricX (dz
+   0,33-0,42), y la traducción valenciana sale peor en el 64-69 % de las
+   frases. Es el caso más habitual fuera de este experimento: casi todas las
+   referencias disponibles (WMT, Flores, corpus paralelos) son de catalán
+   central.
+2. **La neutralidad de MetricX venía de la referencia** (criterio 3). Con una
+   referencia de la misma variedad para cada una, el castigo desaparece; con
+   la misma referencia catalana para las dos, vuelve.
+3. **Con la referencia valenciana para las dos, empatan** (MetricX −0,1; XCOMET
+   +0,40 en A y +0,10 n.s. en B: según el criterio 4, no se replica). Ni
+   siquiera con una referencia valenciana la traducción valenciana gana a la
+   catalana: la referencia compensa la preferencia del modelo, pero no la
+   invierte.
+4. **Las dos cosas se suman.** Cada métrica tiene una preferencia propia por el
+   catalán (media de las dos referencias: MetricX 0,8, XCOMET 1,2-1,3), y además
+   premia coincidir con la referencia (~0,9-1,1 puntos). En MetricX la
+   preferencia propia (0,80 / 0,83) es casi la misma que se mide sin
+   referencia (`qe`, 0,70 / 0,82): dos maneras distintas de medirla dan lo
+   mismo.
+5. **MetricX es asimétrica, XCOMET no.** En MetricX, la traducción catalana casi
+   no pierde con una referencia valenciana (0,3), pero la valenciana pierde
+   1,5 con una catalana: las formas catalanas le valen aunque la referencia
+   diga otra cosa; las valencianas, no. En XCOMET las dos pierden lo mismo por
+   no coincidir (~0,9-1,2), y su sesgo es la preferencia propia, que se
+   mantiene con cualquier referencia.
+
+**Límite.** La referencia valenciana no es humana: es AVLizador aplicado a la
+catalana, así que «referencia de la misma variedad» quiere decir aquí «con las
+mismas palabras». Con una referencia valenciana humana, que también cambiaría
+otras cosas, la coincidencia sería menor.
+
 ## Próximos pasos posibles (sin decidir)
 
 - **Control placebo** (RA.3 a): cambios internos del catalán (sinónimos, mismo
@@ -701,9 +765,5 @@ compara CA con VA dentro de cada métrica, no las métricas entre sí.
   («obriu» → «obrigueu» en imperativo afirmativo, «gerro» → «pitxer»,
   «l'hi» → «li'l» cuando «l'hi» = «li») y de la sección 5 («París» a
   principio de frase → «Parira», el apellido «Mullen» → «Banyen»).
-- **MetricX `ref` con referencia cruzada** (sección 6, punto 3): puntuar la
-  hipótesis VA con la referencia catalana. Si vuelve el sesgo, lo que lo
-  compensaba era que la referencia fuera de la misma variedad. Barato (~1 min
-  por tanda en Abaco).
 - Para el artículo: comprobar las referencias pendientes del README y decidir
   si el análisis A+B se presenta como principal (hoy, orientativo).
