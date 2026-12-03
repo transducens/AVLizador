@@ -594382,24 +594382,6 @@
     "id": "38948"
   },
   {
-    "verbo": "ser",
-    "catalan": "estat",
-    "valenciano": "sigut",
-    "morfologia": [
-      [
-        "n",
-        "m",
-        "sg"
-      ],
-      [
-        "pp",
-        "m",
-        "sg"
-      ]
-    ],
-    "id": "38949"
-  },
-  {
     "verbo": "serialitzar",
     "catalan": "serialitzéssim",
     "valenciano": "serialitzàrem",
