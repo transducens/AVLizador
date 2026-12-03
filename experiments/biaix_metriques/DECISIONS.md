@@ -656,6 +656,21 @@ frases (job 3627) y completas en Abaco: `wmt22-cometkiwi-da` fp32, jobs **3628**
 (A) y **3629** (B); `wmt23-cometkiwi-da-xl` fp16, jobs **3630** (A) y **3631**
 (B). Sin errores, traídas al PC (`cometkiwi_*.jsonl`). Sin analizar todavía.
 
+### Resultados (03/12/2026)
+
+`analitza.py --extra` (nuevo: cualquier fichero con `nota` por frase, dz y
+tabla de correlaciones entre métricas) → `resultats/analisi_metriques.{md,json}`
+(A) y `resultats/analisi_b_metriques.{md,json}` (B). Interpretación en
+RESULTADOS.md, sección 6.
+
+| # | Criterio | Resultado |
+|---|---|---|
+| R6.1 | Criterio 2, MetricX `ref` | A +0,20 [−0,04; 0,43], B +0,23 [−0,03; 0,49]: **sin sesgo** (dz 0,05) |
+| R6.2 | Criterio 2, MetricX `qe` | A +0,70 [0,39; 1,02], B +0,82 [0,51; 1,15]: **sesgo**, pequeño (dz 0,14 / 0,16). En A, Wilcoxon p 0,058 y mediana 0,03: lo hacen pocas frases que bajan mucho; en B, p < 0,0001 |
+| R6.3 | Criterio 2, CometKiwi | 2022: A +1,06 [0,81; 1,30], B +1,17 [0,90; 1,45] (dz 0,26 / 0,27); XL: A +1,76 [1,38; 2,15], B +1,82 [1,44; 2,21] (dz 0,28 / 0,29): **sesgo** en las dos |
+| R6.4 | Criterio 4 | Hay sesgo sin referencia (MetricX `qe`, CometKiwi): **el sesgo está en la métrica**, no en la referencia. Con referencia valenciana, MetricX lo compensa y XCOMET no |
+| R6.5 | A posteriori | Spearman de CA − VA entre métricas: XCOMET ~ CometKiwi XL 0,39 / 0,42; MetricX `ref` ~ `qe` 0,69 / 0,68; resto 0,09-0,33; juez ~0. Misma dirección, frases distintas |
+
 ## Prueba 7 — Jugar con el prompt del juez: etiquetas cruzadas, norma con ejemplos y ejemplos resueltos (03/12/2026)
 
 Petición del usuario (03/12/2026), antes de analizar las pruebas 5 y 6: tres

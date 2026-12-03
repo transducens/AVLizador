@@ -77,6 +77,9 @@ cambia el dialecto, y la referencia cambia igual.
 | 12 | **Las razones que da el juez casi nunca son la causa de la marca**: en 4 de 5 casos, al quitar lo que decía que era el problema la marca sigue (o depende de otra cosa: la etiqueta, la posición). Solo en uno (el error real de al lado) decía la verdad (sección 5) | Moderada: 5 casos elegidos a mano, pero el resultado es claro en cada uno |
 | 13 | **Lo que más causa la marca es la forma valenciana en sí**: dos tercios de la marca (Shapley 0,65 [0,57; 0,74]); referencia 0,14, etiqueta 0,12, resto de cambios 0,07. «per a» es casi solo la palabra (0,97); en el subjuntivo imperfecto la referencia pesa tanto como la palabra. Fuera de lugar, la palabra valenciana se marca en el 92 % de las frases y la catalana en el 55 % (a posteriori): el juez castiga en parte lo que no encaja, pero sobre todo la forma valenciana (sección 5) | Moderada: 50 frases, solo las marcas «solo VA dirigidas» |
 | 14 | **El juez es determinista**: 160/160 respuestas idénticas al repetirlas. La inestabilidad de la conclusión 7 es sensibilidad al prompt, no azar | Firme |
+| 15 | **El sesgo no es solo de XCOMET**: CometKiwi 2022, CometKiwi XL y MetricX-24 sin referencia también puntúan peor el valenciano en las dos tandas (dz 0,14-0,29; el valenciano sale peor en el 52-67 % de las frases). La familia COMET, del mismo tamaño que XCOMET (dz 0,22-0,29); MetricX, la mitad (sección 6) | Firme: se replica |
+| 16 | **Sin referencia también hay sesgo: está en el propio modelo**, no en la referencia. Con solo el original inglés delante, la traducción valenciana le parece peor (sección 6) | Firme |
+| 17 | **MetricX-24 con referencia es neutra** (dz 0,05, IC con el 0 en las dos tandas): una referencia de la misma variedad compensa su sesgo, pero no el de XCOMET (sección 6) | Moderada: la referencia VA sale de AVLizador y comparte las formas con la hipótesis |
 
 **Sin controlar todavía:**
 
@@ -593,6 +596,96 @@ Lectura:
 apariciones de cambios), no todas; 50 frases, por fenómeno los IC son anchos;
 los 5 casos de razones se eligieron a mano.
 
+### 6. Otras métricas neuronales: MetricX-24 y CometKiwi (prueba 6; Abaco 02/12, analizada 03/12/2026)
+
+Pregunta: ¿el sesgo de XCOMET-XL lo tienen también otras métricas neuronales
+conocidas? Mismas muestras (tandas A y B), mismas condiciones CA y VA, una
+frase por petición. Criterios escritos antes (DECISIONS.md, prueba 6).
+
+- **MetricX-24** (Google, `metricx-24-hybrid-xl-v2p6`, sobre mT5-XL): los
+  mismos pesos se usan con referencia (modo `ref`) y sin ella (modo `qe`: solo
+  el original inglés y la traducción). Da un error de 0 (perfecta) a 25; para
+  leerla como las demás se pasa a nota = 100 − 4 · error (5 puntos de nota =
+  1,25 de su escala).
+- **CometKiwi** (Unbabel), sin referencia: la de 2022 (la más citada) y la XL
+  de 2023, que usa el mismo codificador que XCOMET-XL (XLM-R XL).
+
+Análisis: `analitza.py --extra …` → [`resultats/analisi_metriques.md`](resultats/analisi_metriques.md)
+(tanda A) y [`resultats/analisi_b_metriques.md`](resultats/analisi_b_metriques.md)
+(tanda B); el juez y XCOMET se recalculan en el mismo informe (dan lo mismo que
+en las secciones 1 y 2). dz = media / desviación típica de CA − VA, para
+comparar métricas de escalas distintas (0,2 = pequeño, 0,5 = mediano).
+
+| Métrica | Ve la referencia | Tanda A: CA − VA [IC 95 %] | Tanda B: CA − VA [IC 95 %] | dz A / B | VA peor que CA, A / B | ¿Sesgo? (criterio 2) |
+|---|---|---|---|---|---|---|
+| Juez Qwen 3.6 (pruebas 1-3, para comparar) | sí | +0,97 [0,12; 1,83] | +0,87 [−0,03; 1,80] | 0,07 / 0,06 | 41 / 43 % | Solo en A |
+| XCOMET-XL (pruebas 1-3, para comparar) | sí | +1,30 [1,03; 1,59] | +1,02 [0,73; 1,32] | 0,29 / 0,22 | 63 / 61 % | **Sí** |
+| MetricX-24 híbrida XL, modo `ref` | sí | +0,20 [−0,04; 0,43] | +0,23 [−0,03; 0,49] | 0,05 / 0,06 | 48 / 49 % | No |
+| MetricX-24 híbrida XL, modo `qe` | no | +0,70 [0,39; 1,02] | +0,82 [0,51; 1,15] | 0,14 / 0,16 | 52 / 57 % | **Sí** (pequeño) |
+| CometKiwi 2022 (`wmt22-cometkiwi-da`) | no | +1,06 [0,81; 1,30] | +1,17 [0,90; 1,45] | 0,26 / 0,27 | 62 / 60 % | **Sí** |
+| CometKiwi XL 2023 (`wmt23-cometkiwi-da-xl`) | no | +1,76 [1,38; 2,15] | +1,82 [1,44; 2,21] | 0,28 / 0,29 | 64 / 67 % | **Sí** |
+
+Por número de cambios de AVLizador (CA − VA con 1 cambio / con ≥ 2):
+
+| Métrica | Tanda A | Tanda B | Spearman con el nº de cambios, A / B |
+|---|---|---|---|
+| XCOMET-XL | 0,56 / 2,05 | 0,76 / 1,28 | 0,18 / 0,09 |
+| MetricX `ref` | 0,22 / 0,17 | 0,24 / 0,22 | −0,05 / −0,05 |
+| MetricX `qe` | 0,47 / 0,93 | 0,62 / 1,02 | −0,03 / −0,01 |
+| CometKiwi 2022 | 0,70 / 1,41 | 0,79 / 1,55 | 0,06 / 0,08 |
+| CometKiwi XL | 0,93 / 2,60 | 1,41 / 2,23 | 0,16 / 0,09 |
+
+¿Penalizan las mismas frases? Spearman de CA − VA por frase entre métricas
+(tanda A / B): XCOMET ~ CometKiwi XL 0,39 / 0,42 (mismo codificador); MetricX
+`ref` ~ `qe` 0,69 / 0,68 (el mismo modelo); el resto entre 0,09 y 0,33; el
+juez, 0,00-0,07 con todas.
+
+Lectura:
+
+1. **El sesgo no es cosa de XCOMET.** Cuatro de las cinco métricas neuronales
+   (XCOMET-XL, MetricX `qe`, CometKiwi 2022 y XL) puntúan peor el valenciano en
+   las dos tandas, con el IC lejos del 0. Con el mismo texto salvo las formas
+   valencianas, el valenciano sale peor en el 57-67 % de las frases (52 % en
+   MetricX `qe` de la tanda A).
+2. **Sin referencia también hay sesgo: está en el propio modelo.** CometKiwi y
+   MetricX `qe` solo ven el original inglés y la traducción; aun así, la
+   traducción valenciana les parece peor que la catalana. Es lo que preveía el
+   criterio 4: el sesgo viene de la métrica (de lo que aprendió como catalán
+   «bueno»), no de que la referencia sea de otra variedad.
+3. **MetricX con referencia es la única neutra** (dz 0,05, IC con el 0 en las
+   dos tandas, ~50 % de frases a cada lado). El mismo modelo que sin
+   referencia castiga el valenciano deja de hacerlo cuando ve una referencia
+   valenciana. Pero ojo: la referencia VA sale de AVLizador y tiene las mismas
+   formas valencianas que la hipótesis VA, así que coinciden palabra por
+   palabra; con una referencia humana no tiene por qué compensar igual. Y
+   XCOMET, en la misma situación, no compensa.
+4. **El tamaño es pequeño y parecido en las métricas de la familia COMET**: dz
+   0,22-0,29 en XCOMET y las dos CometKiwi (en puntos, de +1,0 a +1,8 sobre
+   100; CometKiwi XL tiene la escala más comprimida, media ~53, y por eso sus
+   puntos son más). MetricX `qe` es la mitad (dz 0,14-0,16). En MetricX `qe` de
+   la tanda A la mediana es casi 0 (0,03) y el Wilcoxon no llega (p 0,058): ahí
+   el sesgo lo hacen unas pocas frases que bajan mucho (130 bajan > 5 puntos,
+   63 suben > 5); en la tanda B ya es general (mediana 0,30, p < 0,0001).
+5. **Más cambios, más castigo** en XCOMET y las CometKiwi: con ≥ 2 cambios la
+   diferencia es el doble o más que con uno. En MetricX casi no depende del
+   número de cambios.
+6. **Cada métrica castiga frases distintas.** Solo XCOMET y CometKiwi XL (mismo
+   codificador) coinciden algo en qué frases penalizan (0,4); las demás muy
+   poco. La dirección es la misma en todas, pero qué frase baja depende del
+   modelo. El juez no coincide con ninguna (su nota por frase es casi ruido,
+   conclusión 7).
+
+**Consecuencia práctica**: las métricas sin referencia que se usan para
+evaluar o filtrar traducciones (CometKiwi, MetricX `qe`) no son neutras entre
+valenciano y catalán: dan al valenciano ~1-2 puntos menos por tener formas
+valencianas. Si se comparan sistemas o se filtran corpus con ellas, el
+valenciano sale perjudicado.
+
+**Límites.** MetricX y CometKiwi no dan trozos de error: no se puede saber qué
+palabras castigan (sí en XCOMET, sección 1). La referencia valenciana no es
+humana. MetricX y CometKiwi se corrieron en Abaco y el juez en caimán: se
+compara CA con VA dentro de cada métrica, no las métricas entre sí.
+
 ## Próximos pasos posibles (sin decidir)
 
 - **Control placebo** (RA.3 a): cambios internos del catalán (sinónimos, mismo
@@ -608,5 +701,9 @@ los 5 casos de razones se eligieron a mano.
   («obriu» → «obrigueu» en imperativo afirmativo, «gerro» → «pitxer»,
   «l'hi» → «li'l» cuando «l'hi» = «li») y de la sección 5 («París» a
   principio de frase → «Parira», el apellido «Mullen» → «Banyen»).
+- **MetricX `ref` con referencia cruzada** (sección 6, punto 3): puntuar la
+  hipótesis VA con la referencia catalana. Si vuelve el sesgo, lo que lo
+  compensaba era que la referencia fuera de la misma variedad. Barato (~1 min
+  por tanda en Abaco).
 - Para el artículo: comprobar las referencias pendientes del README y decidir
   si el análisis A+B se presenta como principal (hoy, orientativo).

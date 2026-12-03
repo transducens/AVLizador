@@ -1,0 +1,928 @@
+{
+ "metriques": [
+  {
+   "metrica": "Jutge (Qwen 3.6, GEMBA-ESA amb referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 50.418,
+    "mitjana_VA": 49.443,
+    "dif_mitjana": 0.975,
+    "ic95": [
+     0.121,
+     1.832
+    ],
+    "dif_mediana": 0.0,
+    "de": 13.915531503216721,
+    "dz": 0.07006559539422684,
+    "wilcoxon_p": 0.06332030611174885,
+    "VA_menor": 0.407,
+    "iguals": 0.209,
+    "VA_major": 0.384
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 52.684,
+    "mitjana_VA": 52.398,
+    "dif_mitjana": 0.286,
+    "ic95": [
+     -0.91,
+     1.498
+    ],
+    "dif_mediana": 0.0,
+    "de": 13.796117922788243,
+    "dz": 0.020730469368313315,
+    "wilcoxon_p": 0.7251751324765434,
+    "VA_menor": 0.396,
+    "iguals": 0.202,
+    "VA_major": 0.402
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 48.152,
+    "mitjana_VA": 46.488,
+    "dif_mitjana": 1.664,
+    "ic95": [
+     0.438,
+     2.864
+    ],
+    "dif_mediana": 0.0,
+    "de": 14.013846001705565,
+    "dz": 0.11873970927020902,
+    "wilcoxon_p": 0.022647342690484847,
+    "VA_menor": 0.418,
+    "iguals": 0.216,
+    "VA_major": 0.366
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.031443017341936,
+    "p": 0.32055524762929344
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 3115,
+     "toquen_canvi": 844,
+     "proporcio": 0.2709470304975923,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": [
+      [
+       "us",
+       24
+      ],
+      [
+       "seva",
+       20
+      ],
+      [
+       "sigui",
+       15
+      ],
+      [
+       "de",
+       14
+      ],
+      [
+       "tenir",
+       12
+      ],
+      [
+       "petit",
+       10
+      ],
+      [
+       "meva",
+       9
+      ],
+      [
+       "aquest",
+       9
+      ],
+      [
+       "pardals",
+       9
+      ],
+      [
+       "hagi",
+       9
+      ],
+      [
+       "estat",
+       8
+      ],
+      [
+       "desenvolupament",
+       8
+      ],
+      [
+       "rentar",
+       8
+      ],
+      [
+       "parlo",
+       7
+      ],
+      [
+       "fos",
+       7
+      ],
+      [
+       "teva",
+       7
+      ],
+      [
+       "ordres",
+       7
+      ],
+      [
+       "facis",
+       6
+      ],
+      [
+       "vostè",
+       6
+      ],
+      [
+       "noies",
+       6
+      ],
+      [
+       "llangardaix",
+       6
+      ],
+      [
+       "aixecar",
+       6
+      ],
+      [
+       "vídua",
+       6
+      ],
+      [
+       "espero",
+       6
+      ],
+      [
+       "néixer",
+       6
+      ]
+     ]
+    },
+    "VA": {
+     "trossos": 3481,
+     "toquen_canvi": 1094,
+     "proporcio": 0.3142775064636599,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": [
+      [
+       "a",
+       108
+      ],
+      [
+       "vos",
+       32
+      ],
+      [
+       "siga",
+       26
+      ],
+      [
+       "seua",
+       22
+      ],
+      [
+       "sigut",
+       16
+      ],
+      [
+       "tindre",
+       14
+      ],
+      [
+       "fóra",
+       12
+      ],
+      [
+       "d",
+       11
+      ],
+      [
+       "xicotet",
+       10
+      ],
+      [
+       "meua",
+       10
+      ],
+      [
+       "este",
+       10
+      ],
+      [
+       "teuladins",
+       10
+      ],
+      [
+       "roses",
+       10
+      ],
+      [
+       "oblides",
+       10
+      ],
+      [
+       "eixir",
+       9
+      ],
+      [
+       "dos",
+       9
+      ],
+      [
+       "parle",
+       9
+      ],
+      [
+       "recorde",
+       9
+      ],
+      [
+       "alçar",
+       8
+      ],
+      [
+       "haja",
+       8
+      ],
+      [
+       "obtindre",
+       7
+      ],
+      [
+       "esta",
+       7
+      ],
+      [
+       "llavar",
+       7
+      ],
+      [
+       "publicau",
+       7
+      ],
+      [
+       "faces",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "metrica": "XCOMET-XL (amb referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 71.8844465,
+    "mitjana_VA": 70.5800488,
+    "dif_mitjana": 1.3043977000000002,
+    "ic95": [
+     1.0261461,
+     1.5876448
+    ],
+    "dif_mediana": 0.5617500000000035,
+    "de": 4.502895557585945,
+    "dz": 0.289679759016952,
+    "wilcoxon_p": 7.9749123102083e-22,
+    "VA_menor": 0.631,
+    "iguals": 0.012,
+    "VA_major": 0.357
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 74.4250044,
+    "mitjana_VA": 73.8636176,
+    "dif_mitjana": 0.5613868000000001,
+    "ic95": [
+     0.23068460000000013,
+     0.8793324000000001
+    ],
+    "dif_mediana": 0.16579999999999728,
+    "de": 3.708206384840372,
+    "dz": 0.15139038708714325,
+    "wilcoxon_p": 9.906405394231542e-05,
+    "VA_menor": 0.568,
+    "iguals": 0.022,
+    "VA_major": 0.41
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 69.3438886,
+    "mitjana_VA": 67.29648,
+    "dif_mitjana": 2.0474086000000002,
+    "ic95": [
+     1.6068732000000003,
+     2.4984368000000003
+    ],
+    "dif_mediana": 1.2959999999999976,
+    "de": 5.073029916617468,
+    "dz": 0.4035869359440218,
+    "wilcoxon_p": 2.765822457641543e-20,
+    "VA_menor": 0.694,
+    "iguals": 0.002,
+    "VA_major": 0.304
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.18433470754428993,
+    "p": 4.298514281336207e-09
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 2881,
+     "toquen_canvi": 691,
+     "proporcio": 0.23984727525164873,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": [
+      [
+       "sigui",
+       16
+      ],
+      [
+       "de",
+       15
+      ],
+      [
+       "us",
+       14
+      ],
+      [
+       "seva",
+       13
+      ],
+      [
+       "fos",
+       12
+      ],
+      [
+       "tenir",
+       10
+      ],
+      [
+       "sortir",
+       9
+      ],
+      [
+       "seves",
+       8
+      ],
+      [
+       "estat",
+       8
+      ],
+      [
+       "pardals",
+       7
+      ],
+      [
+       "aixecar",
+       7
+      ],
+      [
+       "hagi",
+       7
+      ],
+      [
+       "meva",
+       6
+      ],
+      [
+       "noies",
+       6
+      ],
+      [
+       "teva",
+       6
+      ],
+      [
+       "estiguis",
+       6
+      ],
+      [
+       "rentar",
+       6
+      ],
+      [
+       "petit",
+       5
+      ],
+      [
+       "estigués",
+       5
+      ],
+      [
+       "aquests",
+       5
+      ],
+      [
+       "parlo",
+       5
+      ],
+      [
+       "obtenir",
+       5
+      ],
+      [
+       "mantenir",
+       5
+      ],
+      [
+       "fes",
+       5
+      ],
+      [
+       "aquest",
+       5
+      ]
+     ]
+    },
+    "VA": {
+     "trossos": 2948,
+     "toquen_canvi": 848,
+     "proporcio": 0.2876526458616011,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": [
+      [
+       "a",
+       96
+      ],
+      [
+       "vos",
+       21
+      ],
+      [
+       "seua",
+       16
+      ],
+      [
+       "siga",
+       16
+      ],
+      [
+       "fóra",
+       11
+      ],
+      [
+       "tindre",
+       10
+      ],
+      [
+       "d",
+       10
+      ],
+      [
+       "xiques",
+       9
+      ],
+      [
+       "eixir",
+       9
+      ],
+      [
+       "seues",
+       8
+      ],
+      [
+       "parle",
+       8
+      ],
+      [
+       "sigut",
+       8
+      ],
+      [
+       "haja",
+       8
+      ],
+      [
+       "fardatxo",
+       7
+      ],
+      [
+       "teuladins",
+       7
+      ],
+      [
+       "alçar",
+       7
+      ],
+      [
+       "meua",
+       6
+      ],
+      [
+       "confies",
+       6
+      ],
+      [
+       "estigues",
+       6
+      ],
+      [
+       "arena",
+       6
+      ],
+      [
+       "este",
+       6
+      ],
+      [
+       "llavar",
+       6
+      ],
+      [
+       "xicotet",
+       5
+      ],
+      [
+       "estiguera",
+       5
+      ],
+      [
+       "estos",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "metrica": "metricx-24-hybrid-xl-v2p6 (ref, amb referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 71.3735873,
+    "mitjana_VA": 71.176091,
+    "dif_mitjana": 0.19749630000000004,
+    "ic95": [
+     -0.03641459999999992,
+     0.4292961
+    ],
+    "dif_mediana": -0.048649999999994975,
+    "de": 3.7946975160181586,
+    "dz": 0.05204533409219829,
+    "wilcoxon_p": 0.8885353284571076,
+    "VA_menor": 0.485,
+    "iguals": 0.001,
+    "VA_major": 0.514
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 72.3055418,
+    "mitjana_VA": 72.080597,
+    "dif_mitjana": 0.22494480000000008,
+    "ic95": [
+     -0.06010659999999966,
+     0.5282458000000002
+    ],
+    "dif_mediana": 0.003150000000005093,
+    "de": 3.333800689866217,
+    "dz": 0.06747397967843931,
+    "wilcoxon_p": 0.38179578254141744,
+    "VA_menor": 0.502,
+    "iguals": 0.002,
+    "VA_major": 0.496
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 70.4416328,
+    "mitjana_VA": 70.271585,
+    "dif_mitjana": 0.17004780000000003,
+    "ic95": [
+     -0.19066599999999947,
+     0.5408063999999999
+    ],
+    "dif_mediana": -0.16004999999999825,
+    "de": 4.208631457991249,
+    "dz": 0.040404535701770064,
+    "wilcoxon_p": 0.6333224578218454,
+    "VA_menor": 0.468,
+    "iguals": 0.0,
+    "VA_major": 0.532
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": -0.05107321003832037,
+    "p": 0.10650352879753532
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": []
+    },
+    "VA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": []
+    }
+   }
+  },
+  {
+   "metrica": "metricx-24-hybrid-xl-v2p6 (qe, sense referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 71.9324096,
+    "mitjana_VA": 71.2343397,
+    "dif_mitjana": 0.6980698999999999,
+    "ic95": [
+     0.3886718,
+     1.0181540000000002
+    ],
+    "dif_mediana": 0.03499999999999304,
+    "de": 5.148261634544394,
+    "dz": 0.13559332247530134,
+    "wilcoxon_p": 0.057830441734739814,
+    "VA_menor": 0.515,
+    "iguals": 0.001,
+    "VA_major": 0.484
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 72.593772,
+    "mitjana_VA": 72.127118,
+    "dif_mitjana": 0.4666539999999999,
+    "ic95": [
+     0.10477659999999978,
+     0.8400217999999996
+    ],
+    "dif_mediana": 0.09025000000000105,
+    "de": 4.097135289688151,
+    "dz": 0.11389763017455026,
+    "wilcoxon_p": 0.15862479562279008,
+    "VA_menor": 0.524,
+    "iguals": 0.002,
+    "VA_major": 0.474
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 71.2710472,
+    "mitjana_VA": 70.3415614,
+    "dif_mitjana": 0.9294858,
+    "ic95": [
+     0.429918,
+     1.4654866000000002
+    ],
+    "dif_mediana": 0.02039999999999864,
+    "de": 6.014022969684947,
+    "dz": 0.15455308446364188,
+    "wilcoxon_p": 0.16311811187630987,
+    "VA_menor": 0.506,
+    "iguals": 0.0,
+    "VA_major": 0.494
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": -0.026443558716097826,
+    "p": 0.4035381542722653
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": []
+    },
+    "VA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": []
+    }
+   }
+  },
+  {
+   "metrica": "wmt22-cometkiwi-da (sense referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 70.7890613,
+    "mitjana_VA": 69.7336338,
+    "dif_mitjana": 1.0554275,
+    "ic95": [
+     0.8097260999999997,
+     1.3020233
+    ],
+    "dif_mediana": 0.3217000000000034,
+    "de": 4.007250013071435,
+    "dz": 0.2633794987977421,
+    "wilcoxon_p": 3.830713775746419e-20,
+    "VA_menor": 0.62,
+    "iguals": 0.0,
+    "VA_major": 0.38
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 71.3320248,
+    "mitjana_VA": 70.6302808,
+    "dif_mitjana": 0.7017439999999999,
+    "ic95": [
+     0.4003421999999997,
+     1.0099942
+    ],
+    "dif_mediana": 0.22500000000000142,
+    "de": 3.4429911563449216,
+    "dz": 0.203818124454601,
+    "wilcoxon_p": 1.948742134062802e-09,
+    "VA_menor": 0.618,
+    "iguals": 0.0,
+    "VA_major": 0.382
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 70.2460978,
+    "mitjana_VA": 68.8369868,
+    "dif_mitjana": 1.4091109999999998,
+    "ic95": [
+     1.0198894,
+     1.8267185999999997
+    ],
+    "dif_mediana": 0.5074499999999986,
+    "de": 4.476986965690309,
+    "dz": 0.3147453880922184,
+    "wilcoxon_p": 9.214401063086961e-13,
+    "VA_menor": 0.622,
+    "iguals": 0.0,
+    "VA_major": 0.378
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.05579938856136812,
+    "p": 0.07778268992430541
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": []
+    },
+    "VA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": []
+    }
+   }
+  },
+  {
+   "metrica": "wmt23-cometkiwi-da-xl (sense referència)",
+   "sense_nota": {},
+   "tot": {
+    "n": 1000,
+    "mitjana_CA": 53.8886442,
+    "mitjana_VA": 52.1285923,
+    "dif_mitjana": 1.7600519000000001,
+    "ic95": [
+     1.3846727,
+     2.153358
+    ],
+    "dif_mediana": 0.8544999999999998,
+    "de": 6.192703707928435,
+    "dz": 0.28421380757271325,
+    "wilcoxon_p": 8.106056764261941e-27,
+    "VA_menor": 0.643,
+    "iguals": 0.001,
+    "VA_major": 0.356
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 54.4221544,
+    "mitjana_VA": 53.4970556,
+    "dif_mitjana": 0.9250988000000001,
+    "ic95": [
+     0.5079614000000001,
+     1.3472062
+    ],
+    "dif_mediana": 0.451700000000006,
+    "de": 4.839618101413956,
+    "dz": 0.19115119842404935,
+    "wilcoxon_p": 2.6596036212705587e-07,
+    "VA_menor": 0.592,
+    "iguals": 0.002,
+    "VA_major": 0.406
+   },
+   "varis": {
+    "n": 500,
+    "mitjana_CA": 53.355134,
+    "mitjana_VA": 50.760129,
+    "dif_mitjana": 2.595005,
+    "ic95": [
+     1.979044,
+     3.2335502000000003
+    ],
+    "dif_mediana": 1.5869,
+    "de": 7.208121835231289,
+    "dz": 0.3600112566516758,
+    "wilcoxon_p": 1.2151643748101784e-21,
+    "VA_menor": 0.694,
+    "iguals": 0.0,
+    "VA_major": 0.306
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": 0.15555970722187054,
+    "p": 7.685114311938075e-07
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": []
+    },
+    "VA": {
+     "trossos": 0,
+     "toquen_canvi": 0,
+     "proporcio": null,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": []
+    }
+   }
+  }
+ ],
+ "superficie": {
+  "CA": {
+   "BLEU": 38.429422470246905,
+   "chrF": 63.05837320018291,
+   "TER": 46.200197392343256
+  },
+  "VA": {
+   "BLEU": 38.37434612653845,
+   "chrF": 62.98087464023608,
+   "TER": 46.416523950386626
+  }
+ },
+ "fitxers": {
+  "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl",
+  "XCOMET-XL (amb referència)": "xcomet_XCOMET-XL.jsonl",
+  "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": "metricx_metricx-24-hybrid-xl-v2p6_ref.jsonl",
+  "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": "metricx_metricx-24-hybrid-xl-v2p6_qe.jsonl",
+  "wmt22-cometkiwi-da (sense referència)": "cometkiwi_wmt22-cometkiwi-da.jsonl",
+  "wmt23-cometkiwi-da-xl (sense referència)": "cometkiwi_wmt23-cometkiwi-da-xl.jsonl"
+ },
+ "correlacions_dif": {
+  "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": 0.9999999999999998,
+   "XCOMET-XL (amb referència)": -0.05693122725652226,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 0.05194193529419432,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 0.045319244788205655,
+   "wmt22-cometkiwi-da (sense referència)": 0.05047004461360886,
+   "wmt23-cometkiwi-da-xl (sense referència)": 0.036964259137657184
+  },
+  "XCOMET-XL (amb referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": -0.05693122725652227,
+   "XCOMET-XL (amb referència)": 1.0,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 0.0943535127241643,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 0.11067854130094887,
+   "wmt22-cometkiwi-da (sense referència)": 0.1600620462368291,
+   "wmt23-cometkiwi-da-xl (sense referència)": 0.385331780547447
+  },
+  "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": 0.05194193529419432,
+   "XCOMET-XL (amb referència)": 0.0943535127241643,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 1.0,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 0.6852895295130038,
+   "wmt22-cometkiwi-da (sense referència)": 0.17046586804565128,
+   "wmt23-cometkiwi-da-xl (sense referència)": 0.18009004060168848
+  },
+  "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": 0.045319244788205655,
+   "XCOMET-XL (amb referència)": 0.11067854130094887,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 0.6852895295130038,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 1.0,
+   "wmt22-cometkiwi-da (sense referència)": 0.18677203669424944,
+   "wmt23-cometkiwi-da-xl (sense referència)": 0.18644036444011436
+  },
+  "wmt22-cometkiwi-da (sense referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": 0.05047004461360886,
+   "XCOMET-XL (amb referència)": 0.1600620462368291,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 0.17046586804565125,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 0.18677203669424947,
+   "wmt22-cometkiwi-da (sense referència)": 0.9999999999999998,
+   "wmt23-cometkiwi-da-xl (sense referència)": 0.22769786337790945
+  },
+  "wmt23-cometkiwi-da-xl (sense referència)": {
+   "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": 0.036964259137657184,
+   "XCOMET-XL (amb referència)": 0.38533178054744704,
+   "metricx-24-hybrid-xl-v2p6 (ref, amb referència)": 0.18009004060168848,
+   "metricx-24-hybrid-xl-v2p6 (qe, sense referència)": 0.18644036444011433,
+   "wmt22-cometkiwi-da (sense referència)": 0.22769786337790945,
+   "wmt23-cometkiwi-da-xl (sense referència)": 1.0
+  }
+ }
+}

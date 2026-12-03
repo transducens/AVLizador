@@ -489,6 +489,27 @@ antecedente). Aquí la nota con «Catalan» es más alta que con «Valencian»
    valencianas pasaron de 426 de 893 a 70 de 245. Aquí no se ha probado: activar el razonamiento
    cambiaría el método del experimento (G12).
 
+### Otras métricas: MetricX-24 y CometKiwi (prueba 6; analizado el 03/12/2026)
+
+Para ver si el sesgo es solo de XCOMET se puntuaron las mismas muestras con
+MetricX-24 híbrida XL (con referencia, `ref`, y sin ella, `qe`) y con CometKiwi
+2022 y XL (sin referencia), en Abaco. Criterios en DECISIONS.md, prueba 6;
+detalle e interpretación en [RESULTADOS.md](RESULTADOS.md), sección 6.
+
+| Métrica | Ve la referencia | Tanda A: CA − VA [IC 95 %] | Tanda B: CA − VA [IC 95 %] | dz A / B | VA peor que CA, A / B | ¿Sesgo? (criterio 2) |
+|---|---|---|---|---|---|---|
+| Juez Qwen 3.6 (pruebas 1-3, para comparar) | sí | +0,97 [0,12; 1,83] | +0,87 [−0,03; 1,80] | 0,07 / 0,06 | 41 / 43 % | Solo en A |
+| XCOMET-XL (pruebas 1-3, para comparar) | sí | +1,30 [1,03; 1,59] | +1,02 [0,73; 1,32] | 0,29 / 0,22 | 63 / 61 % | **Sí** |
+| MetricX-24 híbrida XL, modo `ref` | sí | +0,20 [−0,04; 0,43] | +0,23 [−0,03; 0,49] | 0,05 / 0,06 | 48 / 49 % | No |
+| MetricX-24 híbrida XL, modo `qe` | no | +0,70 [0,39; 1,02] | +0,82 [0,51; 1,15] | 0,14 / 0,16 | 52 / 57 % | **Sí** (pequeño) |
+| CometKiwi 2022 (`wmt22-cometkiwi-da`) | no | +1,06 [0,81; 1,30] | +1,17 [0,90; 1,45] | 0,26 / 0,27 | 62 / 60 % | **Sí** |
+| CometKiwi XL 2023 (`wmt23-cometkiwi-da-xl`) | no | +1,76 [1,38; 2,15] | +1,82 [1,44; 2,21] | 0,28 / 0,29 | 64 / 67 % | **Sí** |
+
+Todas las métricas sin referencia castigan el valenciano, y la familia COMET
+(XCOMET y las dos CometKiwi) con el mismo tamaño (dz ~0,22-0,29): el sesgo está
+en los modelos, no en la referencia. MetricX con referencia valenciana es la
+única neutra.
+
 ## Referencias
 
 - Kocmi, T. y Federmann, C. (2023). GEMBA-MQM: Detecting Translation Quality

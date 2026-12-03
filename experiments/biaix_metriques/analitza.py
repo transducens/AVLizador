@@ -22,6 +22,12 @@ Per a cada mètrica:
   que en CA, la mètrica castiga el valencià en si.
 - Formes valencianes més marcades.
 
+Altres mètriques (prova 6): `--extra FITXER ...` amb qualsevol eixida que
+porte `nota` per frase i condició (MetricX-24 en els dos modes, CometKiwi).
+El nom es trau del fitxer (`model` i `mode`). No tenen trossos d'error. Per a
+comparar mètriques d'escales distintes es dona la mida de l'efecte aparellada
+dz = mitjana / desviació típica de CA − VA, i una taula de resum.
+
 Jutge: la nota es torna a llegir de `resposta_fase2` amb `jutge.llig_nota`
 (P1.17); una resposta tallada (`fi_fase2 == "length"`) no té nota (P1.16).
 Mètriques de superfície (BLEU, chrF, TER de sacrebleu) com a control.
@@ -29,6 +35,7 @@ Mètriques de superfície (BLEU, chrF, TER de sacrebleu) com a control.
 Ús (des de l'arrel del repositori):
     python experiments/biaix_metriques/analitza.py
     python experiments/biaix_metriques/analitza.py --jutge FITXER --xcomet FITXER --sufix _limit10
+    python experiments/biaix_metriques/analitza.py --extra dades/.../metricx_*_ref.jsonl ... --sufix _metriques
 """
 from __future__ import annotations
 
@@ -80,6 +87,54 @@ def notes_xcomet(files: list[dict]) -> dict[tuple[str, str], dict]:
     return {(d["id"], d["condicio"]): {"nota": d["nota"], "spans": d.get("spans", [])} for d in files}
 
 
+def notes_extra(files: list[dict]) -> dict[tuple[str, str], dict]:
+    """Mètriques sense trossos d'error (prova 6): només la nota."""
+    return {(d["id"], d["condicio"]): {"nota": d["nota"], "spans": []} for d in files}
+
+
+def nom_extra(files: list[dict]) -> str:
+    """Nom d'una mètrica de la prova 6 a partir del contingut del fitxer.
+
+    >>> nom_extra([{"model": "google/metricx-24-hybrid-xl-v2p6", "mode": "qe"}])
+    'metricx-24-hybrid-xl-v2p6 (qe, sense referència)'
+    >>> nom_extra([{"model": "Unbabel/wmt22-cometkiwi-da"}])
+    'wmt22-cometkiwi-da (sense referència)'
+    """
+    d = files[0]
+    model = d["model"].split("/")[-1]
+    if "mode" in d:
+        return f"{model} ({d['mode']}, {'amb' if d['mode'] == 'ref' else 'sense'} referència)"
+    return f"{model} (sense referència)"
+
+
+def nom_curt(nom: str) -> str:
+    """Nom curt per a la taula de correlacions.
+
+    >>> nom_curt("metricx-24-hybrid-xl-v2p6 (qe, sense referència)")
+    'metricx-24-hybrid-xl-v2p6 qe'
+    >>> nom_curt("XCOMET-XL (amb referència)")
+    'XCOMET-XL'
+    """
+    curt = nom.split(" (")[0].split(" — ")[0]
+    for mode in ("ref", "qe"):
+        if f"({mode}," in nom:
+            curt += f" {mode}"
+    return curt
+
+
+def correlacions(difs: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """Spearman de la diferència CA − VA per frase entre cada parell de mètriques (frases comunes)."""
+    from scipy.stats import spearmanr
+
+    eix = {}
+    for a in difs:
+        eix[a] = {}
+        for b in difs:
+            ids = sorted(set(difs[a]) & set(difs[b]))
+            eix[a][b] = float(spearmanr([difs[a][i] for i in ids], [difs[b][i] for i in ids]).statistic)
+    return eix
+
+
 def bootstrap_ic(dif: list[float], n: int = N_BOOTSTRAP) -> tuple[float, float]:
     """IC del 95 % de la mitjana per bootstrap (percentils).
 
@@ -116,6 +171,8 @@ def compara(parells: list[tuple[float, float]]) -> dict:
         "mitjana_VA": statistics.mean(va for _, va in parells),
         "dif_mitjana": statistics.mean(dif), "ic95": ic,
         "dif_mediana": statistics.median(dif),
+        "de": statistics.stdev(dif) if n > 1 else 0.0,
+        "dz": statistics.mean(dif) / statistics.stdev(dif) if n > 1 and statistics.stdev(dif) else None,
         "wilcoxon_p": wilcoxon(dif),
         "VA_menor": sum(d > 0 for d in dif) / n, "iguals": sum(d == 0 for d in dif) / n,
         "VA_major": sum(d < 0 for d in dif) / n,
@@ -288,6 +345,11 @@ def taula(res: dict) -> list[str]:
     if "spearman_dif_vs_canvis" in res:
         s = res["spearman_dif_vs_canvis"]
         L.append(f"Spearman (CA − VA) ~ trossos canviats en la hipòtesi: rho {s['rho']:.3f}, p {s['p']:.4f}.")
+    t = res["tot"]
+    if t.get("dz") is not None:
+        L.append(f"Mida de l'efecte aparellada: DE de CA − VA {t['de']:.2f}, dz {t['dz']:.3f}.")
+    if not any(res["on_cauen"][c]["trossos"] for c in ("CA", "VA")):
+        return L + [""]
     L += ["", "| Condició | Trossos d'error | Toquen una paraula canviada | Proporció | Esperat per atzar |",
           "|---|---|---|---|---|"]
     for c in ("CA", "VA"):
@@ -309,14 +371,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--jutge-va", type=Path,
                     help="Prova 4: les notes VA del jutge es prenen d'este fitxer (p. ex. el de "
                          "l'etiqueta «Catalan»); les CA, de --jutge.")
+    ap.add_argument("--extra", type=Path, nargs="*", default=[],
+                    help="Prova 6: altres mètriques amb `nota` per frase (MetricX, CometKiwi).")
+    ap.add_argument("--sense-jutge", action="store_true", help="No analitza el jutge ni XCOMET (només --extra).")
     ap.add_argument("--sufix", default="", help="Sufix dels fitxers d'eixida (p. ex. _limit10).")
     args = ap.parse_args(argv)
 
     mostra_l = llig_jsonl(args.mostra)
-    resultats, fitxers, avaluades = [], {}, set()
+    resultats, fitxers, avaluades, difs = [], {}, set(), {}
     etiqueta = None
-    for nom, fitxer, lector in (("Jutge (Qwen 3.6, GEMBA-ESA amb referència)", args.jutge, notes_jutge),
-                                ("XCOMET-XL (amb referència)", args.xcomet, notes_xcomet)):
+    base = [] if args.sense_jutge else [("Jutge (Qwen 3.6, GEMBA-ESA amb referència)", args.jutge, notes_jutge),
+                                        ("XCOMET-XL (amb referència)", args.xcomet, notes_xcomet)]
+    extres = [(nom_extra(llig_jsonl(f)), f, notes_extra) for f in args.extra]
+    for nom, fitxer, lector in base + extres:
         if not fitxer.exists():
             print(f"(no hi ha {fitxer}: se salta {nom})")
             continue
@@ -332,6 +399,9 @@ def main(argv: list[str] | None = None) -> int:
         mostra = {f["id"]: f for f in mostra_l if f["id"] in ids}
         resultats.append(analitza_metrica(nom, notes, mostra))
         fitxers[nom] = fitxer.name
+        difs[nom] = {i: notes[(i, "CA")]["nota"] - notes[(i, "VA")]["nota"] for i in mostra
+                     if (notes.get((i, "CA")) or {}).get("nota") is not None
+                     and (notes.get((i, "VA")) or {}).get("nota") is not None}
     # Superfície: sobre les frases avaluades (totes, en la passada completa).
     sup = superficie([f for f in mostra_l if f["id"] in avaluades])
 
@@ -339,6 +409,26 @@ def main(argv: list[str] | None = None) -> int:
          f"Generat per `analitza.py` el {datetime.now():%d/%m/%Y %H:%M}. Fitxers: "
          + ", ".join(f"`{v}`" for v in fitxers.values()) + ".",
          "", "CA − VA positiu = la mètrica puntua pitjor el valencià. IC: bootstrap de 10.000 remostrejos.", ""]
+    if len(resultats) > 1:
+        def g(x, d=2):
+            return "—" if x is None else f"{x:.{d}f}"
+        L += ["### Resum (totes les frases)", "",
+              "| Mètrica | CA | VA | CA − VA | IC 95 % | Wilcoxon p | VA < CA | dz | 1 canvi | ≥ 2 canvis | "
+              "Spearman rho |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in resultats:
+            t, rho = r["tot"], r.get("spearman_dif_vs_canvis", {}).get("rho")
+            L.append(f"| {r['metrica']} | {g(t['mitjana_CA'])} | {g(t['mitjana_VA'])} | {g(t['dif_mitjana'])} | "
+                     f"[{g(t['ic95'][0])}, {g(t['ic95'][1])}] | {g(t['wilcoxon_p'], 4)} | {t['VA_menor']:.0%} | "
+                     f"{g(t['dz'], 3)} | {g(r['un'].get('dif_mitjana'))} | {g(r['varis'].get('dif_mitjana'))} | "
+                     f"{g(rho, 3)} |")
+        L.append("")
+        corr = correlacions(difs)
+        noms = list(difs)
+        L += ["### Penalitzen les mateixes frases? Spearman de CA − VA entre mètriques", "",
+              "| | " + " | ".join(nom_curt(n) for n in noms) + " |", "|---" * (len(noms) + 1) + "|"]
+        for a in noms:
+            L.append(f"| {nom_curt(a)} | " + " | ".join(f"{corr[a][b]:.2f}" for b in noms) + " |")
+        L.append("")
     for r in resultats:
         L += taula(r)
     if etiqueta:
@@ -351,6 +441,7 @@ def main(argv: list[str] | None = None) -> int:
     (sortida / f"analisi{args.sufix}.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     (sortida / f"analisi{args.sufix}.json").write_text(
         json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers,
+                    **({"correlacions_dif": correlacions(difs)} if len(difs) > 1 else {}),
                     **({"efecte_etiqueta": etiqueta} if etiqueta else {})}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     print("\n".join(L))
