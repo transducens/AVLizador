@@ -240,20 +240,21 @@ revisadas a mano).
 
 | Benchmark | chrF++ KenLM + clasificador (por defecto) | WER ↓ KenLM + clasificador | chrF++ motor solo | WER ↓ motor solo |
 |---|---|---|---|---|
-| Manual mezcla (458) | **95,71** | **6,11** | 95,43 | 6,42 |
-| Manual BOE (246) | **92,73** | **9,97** | 92,55 | 10,20 |
-| Manual AVL (212) | **99,18** | **0,63** | 98,77 | 1,04 |
-| Homógrafos v1 (151 + homógrafos, 235) | **99,31** | **0,46** | 95,23 | 1,80 |
-| Homógrafos v2 (128) | **97,51** | **1,84** | 92,15 | 6,43 |
-| 151 (154) | **99,52** | **0,43** | 99,45 | 0,57 |
+| Manual mezcla (458) | **95,59** | **6,31** | 95,31 | 6,62 |
+| Manual BOE (246) | **92,54** | **10,24** | 92,36 | 10,48 |
+| Manual AVL (212) | **99,14** | **0,72** | 98,72 | 1,13 |
+| Homógrafos v1 (151 + homógrafos, 235) | **99,27** | **0,52** | 95,19 | 1,86 |
+| Homógrafos v2 (128) | **97,43** | **1,94** | 92,07 | 6,53 |
+| 151 (154) | **99,47** | **0,50** | 99,39 | 0,64 |
 
 Respecto a la 2.0.1 (manual mezcla: chrF++ 95,93, WER 5,96; BOE 92,82 /
-9,87; AVL 99,53 / 0,41), la diferencia viene de dos cambios, no del
+9,87; AVL 99,53 / 0,41), la diferencia viene de tres cambios, no del
 modelo: Apertium como etiquetador (detalle en
 [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md))
 y la retirada de «estat» → «sigut» del léxico de conjugaciones (decisión
 del equipo): «estat» ya no se traduce nunca, y las referencias que
-escriben «ha sigut» dejan de coincidir en 17 frases del manual. FLOR-760M
+escriben «ha sigut» dejan de coincidir en 17 frases del manual. El tercero es la retirada de
+la regla «per» + infinitivo → «per a» + infinitivo (decisión del equipo). FLOR-760M
 (el modelo de antes, hasta la 1.2.0, ya no incluido) daba un WER de 5,97
 en el manual el 13/11/2026, con el léxico de entonces.
 

@@ -238,20 +238,21 @@ mescla** (458 frases del BOE i de l'AVL, revisades a mà).
 
 | Benchmark | chrF++ KenLM + classificador (per defecte) | WER ↓ KenLM + classificador | chrF++ motor sol | WER ↓ motor sol |
 |---|---|---|---|---|
-| Manual mescla (458) | **95,71** | **6,11** | 95,43 | 6,42 |
-| Manual BOE (246) | **92,73** | **9,97** | 92,55 | 10,20 |
-| Manual AVL (212) | **99,18** | **0,63** | 98,77 | 1,04 |
-| Homògrafs v1 (151 + homògrafs, 235) | **99,31** | **0,46** | 95,23 | 1,80 |
-| Homògrafs v2 (128) | **97,51** | **1,84** | 92,15 | 6,43 |
-| 151 (154) | **99,52** | **0,43** | 99,45 | 0,57 |
+| Manual mescla (458) | **95,59** | **6,31** | 95,31 | 6,62 |
+| Manual BOE (246) | **92,54** | **10,24** | 92,36 | 10,48 |
+| Manual AVL (212) | **99,14** | **0,72** | 98,72 | 1,13 |
+| Homògrafs v1 (151 + homògrafs, 235) | **99,27** | **0,52** | 95,19 | 1,86 |
+| Homògrafs v2 (128) | **97,43** | **1,94** | 92,07 | 6,53 |
+| 151 (154) | **99,47** | **0,50** | 99,39 | 0,64 |
 
 Respecte de la 2.0.1 (manual mescla: chrF++ 95,93, WER 5,96; BOE 92,82 /
-9,87; AVL 99,53 / 0,41), la diferència ve de dos canvis, no del model:
+9,87; AVL 99,53 / 0,41), la diferència ve de tres canvis, no del model:
 Apertium com a etiquetador (detall en
 [`documentacio/resultats_apertium_etiquetador.md`](documentacio/resultats_apertium_etiquetador.md))
 i la retirada de «estat» → «sigut» del lèxic de conjugacions (decisió de
 l'equip): «estat» ja no es tradueix mai, i les referències que escriuen
-«ha sigut» deixen de coincidir en 17 frases del manual. FLOR-760M (el
+«ha sigut» deixen de coincidir en 17 frases del manual. El tercer és la retirada de
+la regla «per» + infinitiu → «per a» + infinitiu (decisió de l'equip). FLOR-760M (el
 model d'abans, fins a la 1.2.0, ja no inclòs) donava un WER de 5,97 en el
 manual el 13/11/2026, amb el lèxic d'aquell moment.
 
