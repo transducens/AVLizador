@@ -59,7 +59,7 @@ cambia el dialecto, y la referencia cambia igual.
 
 ---
 
-## Estado actual (02/12/2026)
+## Estado actual (03/12/2026)
 
 | # | Conclusión | Solidez |
 |---|---|---|
@@ -74,6 +74,9 @@ cambia el dialecto, y la referencia cambia igual.
 | 9 | **El juez marca de más el valenciano en el 8,6 % de las apariciones de cambios** (solo VA − solo CA; A 8,6 %, B 8,7 %), y en el 13,1 % si se le dice que es catalán. Se concentra en pocas formas normativas que no reconoce como valencianas: «per a» + infinitivo (65 %), «sigut», «-au», «vos», «dos» con femenino (sección 4) | Firme: se replica casi exacto en las dos tandas |
 | 10 | **Con la etiqueta «Catalan» corrige además las formas valencianas que sí conoce** (posesivos, demostrativos, incoativos, subjuntivo): es lo que hace que la etiqueta cambie qué marca (conclusión 6) | Firme en la dirección; recuentos pequeños por fenómeno |
 | 11 | **El juez reconoce las formas valencianas pero las penaliza igual**: en sus explicaciones dice que «seua», «siga» o «esta» son válidas en valenciano y aun así las marca como registro o arcaísmo; las explicaciones justifican la marca a posteriori, a veces con reglas inventadas (sección 4.1) | Provisional: 5 casos elegidos a mano |
+| 12 | **Las razones que da el juez casi nunca son la causa de la marca**: en 4 de 5 casos, al quitar lo que decía que era el problema la marca sigue (o depende de otra cosa: la etiqueta, la posición). Solo en uno (el error real de al lado) decía la verdad (sección 5) | Moderada: 5 casos elegidos a mano, pero el resultado es claro en cada uno |
+| 13 | **Lo que más causa la marca es la forma valenciana en sí**: dos tercios de la marca (Shapley 0,65 [0,57; 0,74]); referencia 0,14, etiqueta 0,12, resto de cambios 0,07. «per a» es casi solo la palabra (0,97); en el subjuntivo imperfecto la referencia pesa tanto como la palabra (sección 5) | Moderada: 50 frases, solo las marcas «solo VA dirigidas» |
+| 14 | **El juez es determinista**: 160/160 respuestas idénticas al repetirlas. La inestabilidad de la conclusión 7 es sensibilidad al prompt, no azar | Firme |
 
 **Sin controlar todavía:**
 
@@ -493,6 +496,81 @@ razonamiento.
    formas valencianas pasaron de 426 de 893 a 70 de 245. Aquí no se ha probado,
    porque cambiaría el método (G12).
 
+### 5. Qué causa las marcas del juez: prueba de las razones y Shapley (prueba 5; lanzada 02/12, analizada 03/12/2026)
+
+Job 3228 en caimán (664 peticiones, 6,5 s cada una, sin errores). Mismo juez,
+prompts y parámetros que las pruebas 1-4. Análisis: `explica.py analitza` →
+[`resultats/explicabilitat.md`](resultats/explicabilitat.md) (y `.json`).
+Criterios en DECISIONS.md, prueba 5, escritos antes.
+
+**Reproducibilidad.** Las 160 versiones que ya se habían puntuado dan,
+otra vez, exactamente la misma respuesta: mismo texto de la fase 1, misma marca
+y misma nota (160/160). El juez es determinista en caimán. Por tanto, lo que la
+prueba 4 llamaba «ruido» (el 46-49 % de las frases cambia ≥ 10 puntos con otra
+etiqueta) no es azar: es que el juez reacciona mucho a cualquier cambio del
+prompt, por pequeño que sea.
+
+**Prueba de las razones (5 casos).** En cada caso se quitó justo lo que el
+juez decía que era el problema (tabla completa en `explicabilitat.md`):
+
+| Caso | Lo que decía el juez | Qué pasa al quitarlo | ¿Razón real? |
+|---|---|---|---|
+| AINA-008988 | «esta» se aparta de la referencia / es arcaica | Con la referencia en «esta» o en «aquesta», «esta» se marca siempre y «aquesta» nunca (Shapley de la palabra 1,00; referencia y etiqueta 0) | **Inventada**: la causa es la forma «esta» |
+| AINA-034868 | «la seua tomba» no concuerda con el plural «els morts» (con «Catalan») | Con «Catalan», «les seues tombes» (plural) se sigue marcando y «la seva tomba» no | **Inventada**: la causa es «seua», no la concordancia |
+| AINA-020857 | «seua» desentona porque la referencia es catalán estándar (con «Catalan») | Con la referencia valenciana, «seua» se marca igual si hay un error grave cerca; con «Valencian» nunca se marca | **Inventada**: lo que cuenta es la etiqueta «Catalan» (Shapley −0,50 para «Valencian») y tener al lado un error grave (+0,33), no la referencia (−0,17) |
+| AINA-061010 | «siga» está bien; el error es «conductiu pel» | Con «favorable al», «siga» deja de marcarse; con «conductiu pel», el trozo «siga conductiu pel» la arrastra | **Real**: el error está al lado y el trozo se come la palabra |
+| AINA-035214 | a «esta» le falta el acento / es dialectal | «aquesta» también se marca, en las 4 versiones (como «inconsistency» o «mistranslation») | **Inventada**: marca la posición del demostrativo, sea cual sea la forma |
+
+Una razón real de cinco. Cuando explica por qué marca una forma valenciana, el
+juez casi siempre da una razón que no es la que la causa: en dos casos la
+causa es la propia forma valenciana, en uno la etiqueta «Catalan» y en otro la
+posición, no la forma.
+
+**Shapley en 50 frases** («solo VA-val, marca dirigida»: el juez marca la forma
+valenciana en VA y no marca la catalana en CA). Las 50 reproducen el patrón
+(marca en VA «Valencian», nada en CA); 44 marcan también en VA «Catalan».
+Reparto de la marca entre cuatro «jugadores» (media e IC 95 %):
+
+| Grupo | n | T la palabra | O el resto de cambios | R la referencia | E la etiqueta |
+|---|---|---|---|---|---|
+| Todas | 50 | **0,65** [0,57; 0,74] | 0,07 [0,04; 0,12] | 0,14 [0,09; 0,21] | 0,12 [0,07; 0,18] |
+| Inserciones («per a») | 10 | **0,97** [0,93; 1,00] | −0,01 | 0,03 | 0,01 |
+| Sin inserciones | 40 | **0,57** [0,48; 0,66] | 0,10 | 0,17 [0,10; 0,25] | 0,15 [0,09; 0,22] |
+| Subjuntivo imperfecto | 5 | 0,32 | 0,12 | **0,35** | 0,22 |
+
+Lectura:
+
+1. **La mayor parte de la marca la causa la forma valenciana en sí** (dos
+   tercios). No es cómo se le pregunta (etiqueta) ni el contexto valenciano
+   que la rodea (resto de cambios, 0,07): es la palabra.
+2. **«per a» es el caso extremo**: casi toda la marca (0,97) es la «a»; la
+   referencia y la etiqueta no cambian nada. En 9 de 10 frases marca «per a»
+   con cualquier referencia y cualquier etiqueta. Es una forma que el juez
+   tiene por error siempre.
+3. **En las demás formas, referencia y etiqueta pesan juntas un tercio.** En
+   27 de las 50 frases marca alguna vez también la forma catalana (con la
+   referencia valenciana o la etiqueta «Valencian»): en esas palabras el juez
+   marca lo que se aparta de la referencia o de lo que espera según la
+   etiqueta, en las dos direcciones. Solo en 14 marca exactamente cuando está
+   la forma valenciana y nunca sin ella.
+4. **El subjuntivo imperfecto** (anés → anara, pagués → pagara, fossis →
+   fores) es el más «simétrico»: la referencia pesa tanto como la palabra
+   (0,35 frente a 0,32) y marca también «anés» o «pagués» cuando la referencia
+   es valenciana. Ahí la marca es más de desajuste con la referencia que de
+   rechazo del valenciano.
+5. **La nota casi no se mueve**: la palabra resta 2,2 puntos de media
+   [−4,7; 0,1] (sin inserciones, −2,7 [−5,7; −0,1]) y «per a», que se marca
+   siempre, solo −0,6. Confirma la conclusión 7: los trozos de error responden
+   al valenciano mucho más que la nota.
+6. **Dos de las 50 marcas son errores reales de AVLizador**, no del juez:
+   «París» a principio de frase → «Parira» (AINA-020775) y el apellido
+   «Mullen» → «Banyen» (AINA-076838, forma de «mullar» → «banyar»). La muestra
+   no está limpia de errores del sistema; para el compañero y para nosotros.
+
+**Límites.** Explica solo las marcas «solo VA dirigidas» (16 % de las
+apariciones de cambios), no todas; 50 frases, por fenómeno los IC son anchos;
+los 5 casos de razones se eligieron a mano.
+
 ## Próximos pasos posibles (sin decidir)
 
 - **Control placebo** (RA.3 a): cambios internos del catalán (sinónimos, mismo
@@ -501,11 +579,12 @@ razonamiento.
 - **Revisión humana** (RA.3 c): 50-100 formas valencianas marcadas como error,
   para confirmar que son correctas. La página `paraules.html` ya permite
   hacerla: filtro «Solo VA «Valencian», marca dirigida», pareja a pareja.
-- **Juez con la norma explícita y razonamiento** (sección 4.1): volver a
-  puntuar las frases con marcas «solo VA» y ver si dejan de marcarse. Sería un
-  juez distinto, no un control de este (cambia G12).
+- **Juez con la norma explícita** (sección 4.1): EN MARCHA desde el 03/12
+  como prueba 7 (prompt `norma`, prompt `exemples` y etiquetas cruzadas;
+  DECISIONS.md). Sin razonamiento, para que sea comparable.
 - Pasar al compañero del léxico los fallos de AVLizador de la sección 4
   («obriu» → «obrigueu» en imperativo afirmativo, «gerro» → «pitxer»,
-  «l'hi» → «li'l» cuando «l'hi» = «li»).
+  «l'hi» → «li'l» cuando «l'hi» = «li») y de la sección 5 («París» a
+  principio de frase → «Parira», el apellido «Mullen» → «Banyen»).
 - Para el artículo: comprobar las referencias pendientes del README y decidir
   si el análisis A+B se presenta como principal (hoy, orientativo).

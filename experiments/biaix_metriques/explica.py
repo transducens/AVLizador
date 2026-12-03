@@ -159,12 +159,18 @@ def variants_raons(mostra: dict[str, dict]) -> list[dict]:
             niv = dict(zip(noms, nivells))
             camp_ref = cas["ref_camp"]["t"][niv[cas["ref_camp"]["depen"]]] if "ref_camp" in cas else "va_ref"
             text = {"hyp": f["va_OPUS"], "ref": f[camp_ref]}
-            rang = None
+            obj = None
             for s in cas["slots"]:
                 k = "".join(niv[c] for c in s["depen"])
-                text[s["camp"]], r = substituix(text[s["camp"]], s["frag"], s["t"][k], s["w"][k] if s.get("obj") else None)
+                text[s["camp"]], _ = substituix(text[s["camp"]], s["frag"], s["t"][k])
                 if s.get("obj"):
-                    rang = r
+                    obj = (s["camp"], s["t"][k], s["w"][k])
+            # El rang es calcula al final: un altre fragment substituït abans de
+            # la paraula objectiu (p. ex. «torne a ocupar» en AINA-020857) el mou.
+            camp, tros, paraula = obj
+            assert text[camp].count(tros) == 1, (cid, tros)
+            i = text[camp].index(tros) + tros.index(paraula)
+            rang = [i, i + len(paraula)]
             eix.append({"grup": "raons", "cas": cid, "nivells": niv, "src": f["en"], "ref": text["ref"],
                         "hyp": text["hyp"], "tgt": ETIQUETA[niv["E"]], "objectiu": rang, "altres": []})
     return eix
@@ -382,8 +388,218 @@ def marca(resp: dict, v: dict) -> bool:
     return any(toca(localitza(s["text"], v["hyp"]), [v["objectiu"]]) for s in resp.get("spans", []))
 
 
+RES = DADES / "resultats"
+ORIGINALS = {  # fitxers de les passades ja fetes (proves 1, 3 i 4)
+    "A": RES / "jutge_qwen3.6-35b-a3b_7376c969_t4096.jsonl",
+    "B": RES / "jutge_qwen3.6-35b-a3b_7376c969_t4096_mostra_1000_b.jsonl",
+    "A-cat": RES / "jutge_qwen3.6-35b-a3b_7376c969_t4096_etiqueta-Catalan.jsonl",
+    "B-cat": RES / "jutge_qwen3.6-35b-a3b_7376c969_t4096_mostra_1000_b_etiqueta-Catalan.jsonl",
+}
+LLAVOR_BOOT = 20261203
+N_BOOT = 10000
+
+
+def ic_boot(valors: list[float], atzar: random.Random) -> tuple[float, float, float]:
+    """Mitjana i IC 95 % bootstrap (percentils) remostrejant les frases.
+
+    >>> ic_boot([1.0, 1.0, 1.0], random.Random(0))
+    (1.0, 1.0, 1.0)
+    """
+    n = len(valors)
+    mitjanes = sorted(sum(atzar.choice(valors) for _ in range(n)) / n for _ in range(N_BOOT))
+    return sum(valors) / n, mitjanes[int(0.025 * N_BOOT)], mitjanes[int(0.975 * N_BOOT) - 1]
+
+
+def _fmt(x: float | None, d: int = 2) -> str:
+    return "—" if x is None else f"{x:.{d}f}".replace(".", ",")
+
+
+def _trossos_objectiu(resp: dict, v: dict) -> list[str]:
+    if not v["objectiu"] or v["objectiu"][0] == v["objectiu"][1]:
+        return []
+    return [f"{s['severity'][:3]} {s['category']} «{s['text']}»" for s in resp.get("spans", [])
+            if toca(localitza(s["text"], v["hyp"]), [v["objectiu"]])]
+
+
 def analitza(args) -> int:
-    print("L'anàlisi s'escriurà amb els resultats (criteris en DECISIONS.md, prova 5).")
+    from visor import llig
+    vs = llig(VARIANTS)
+    resp = {d["clau"]: d for d in llig(eixida(args.model))}
+    falten = {clau_variant(v) for v in vs} - set(resp)
+    assert not falten, f"{len(falten)} versions sense resposta"
+    md, js = ["# Prova 5 — Explicabilitat del jutge", "",
+              "Generat per `explica.py analitza`. Criteris en DECISIONS.md (prova 5), escrits abans dels "
+              "resultats. **Marca** = algun tros d'error de la fase 1 toca la paraula objectiu (per posició). "
+              "Les frases no es reproduïxen ací (G8): els textos, en `dades/biaix_metriques/explicabilitat/`.", ""], {}
+
+    # --- 1. Reproductibilitat (P5.3) -------------------------------------------------
+    orig = {}
+    for nom, f in ORIGINALS.items():
+        for d in llig(f):
+            orig[json.dumps([d["src"], d["ref"], d["hyp"], d["tgt"]], ensure_ascii=False)] = d
+    comp, vistes = [], set()
+    for v in vs:
+        c = clau_variant(v)
+        if c in orig and c not in vistes:
+            vistes.add(c)
+            o, n = orig[c], resp[c]
+            comp.append({"cas": v["cas"], "nivells": v["nivells"], "text_f1": o["resposta_fase1"] == n["resposta_fase1"],
+                         "marca": marca(o, v) == marca(n, v), "nota": o.get("nota") == n["nota"],
+                         "marca_orig": marca(o, v), "marca_nova": marca(n, v),
+                         "nota_orig": o.get("nota"), "nota_nova": n["nota"]})
+    N = len(comp)
+    rep = {k: sum(x[k] for x in comp) for k in ("text_f1", "marca", "nota")}
+    js["reproductibilitat"] = {"n": N, **rep, "casos": comp}
+    md += ["## 1. Reproductibilitat (P5.3)", "",
+           f"Versions que ja s'havien puntuat en les proves 1, 3 i 4 i s'han tornat a demanar: **{N}**.", "",
+           "| Igual que la resposta guardada | Versions | % |", "|---|---|---|",
+           f"| Resposta de la fase 1 idèntica (text) | {rep['text_f1']} | {100 * rep['text_f1'] / N:.0f} % |",
+           f"| Marca sobre la paraula objectiu | {rep['marca']} | {100 * rep['marca'] / N:.0f} % |",
+           f"| Nota de la fase 2 | {rep['nota']} | {100 * rep['nota'] / N:.0f} % |", ""]
+    canvis_marca = [x for x in comp if not x["marca"]]
+    if canvis_marca:
+        md += ["Versions en què la marca no es reproduïx:", "",
+               "| Cas | Nivells | Marca guardada | Marca nova | Nota guardada | Nota nova |", "|---|---|---|---|---|---|"]
+        md += [f"| {x['cas']} | {''.join(f'{k}{w}' for k, w in x['nivells'].items())} | {x['marca_orig']} | "
+               f"{x['marca_nova']} | {_fmt(x['nota_orig'], 0)} | {_fmt(x['nota_nova'], 0)} |" for x in canvis_marca]
+        md.append("")
+    md += [f"Criteri 3: {'es complix' if rep['marca'] / N >= 0.9 else '**NO es complix**'} "
+           f"(≥ 90 % de marques reproduïdes: {100 * rep['marca'] / N:.0f} %).", ""]
+
+    # --- 2. Prova de les raons ----------------------------------------------------
+    md += ["## 2. Prova de les raons (5 casos)", "",
+           "Nivell 1 = el que hi havia en la versió puntuada; 0 = el canvi que prova la raó. "
+           "E1 = «Valencian», E0 = «Catalan». Shapley sobre la marca (0/1) i sobre la nota.", ""]
+    js["raons"] = {}
+    for cid, cas in CASOS.items():
+        files = [v for v in vs if v["grup"] == "raons" and v["cas"] == cid]
+        noms = list(cas["factors"])
+        val = {frozenset(k for k in noms if v["nivells"][k] == "1"): (marca(resp[clau_variant(v)], v),
+                                                                       resp[clau_variant(v)]["nota"], v)
+               for v in files}
+        phi_m = shapley(noms, lambda s: float(val[frozenset(s)][0]))
+        phi_n = shapley(noms, lambda s: val[frozenset(s)][1] or 0.0)
+        md += [f"### {cid}", "", f"Raó del jutge: {cas['rao']}.", "",
+               "Factors: " + "; ".join(f"**{k}** = {d}" for k, d in cas["factors"].items()) + ".", "",
+               "| " + " | ".join(noms) + " | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |",
+               "|" + "---|" * (len(noms) + 4)]
+        reg = []
+        for v in sorted(files, key=lambda v: [v["nivells"][k] for k in noms], reverse=True):
+            r = resp[clau_variant(v)]
+            obj = v["hyp"][v["objectiu"][0]:v["objectiu"][1]] if v["objectiu"] else ""
+            m, tr = marca(r, v), _trossos_objectiu(r, v)
+            reg.append({"nivells": v["nivells"], "paraula": obj, "marca": m, "nota": r["nota"], "trossos": tr})
+            md.append("| " + " | ".join(v["nivells"][k] for k in noms) +
+                      f" | {obj} | {'sí' if m else 'no'} | {_fmt(r['nota'], 0)} | {'; '.join(tr) or '—'} |")
+        md += ["", "| Shapley | " + " | ".join(noms) + " |", "|---|" + "---|" * len(noms),
+               "| marca | " + " | ".join(_fmt(phi_m[k]) for k in noms) + " |",
+               "| nota | " + " | ".join(_fmt(phi_n[k], 1) for k in noms) + " |", ""]
+        js["raons"][cid] = {"versions": reg, "shapley_marca": phi_m, "shapley_nota": phi_n}
+
+    # --- 3. Shapley en 50 frases --------------------------------------------------------
+    atzar = random.Random(LLAVOR_BOOT)
+    frases = {}
+    for v in vs:
+        if v["grup"] == "shapley":
+            frases.setdefault(v["cas"], []).append(v)
+    per_frase = []
+    for cid, files in frases.items():
+        jug = list(files[0]["nivells"])
+        val = {frozenset(k for k in jug if v["nivells"][k] == "1"):
+               (float(marca(resp[clau_variant(v)], v)), resp[clau_variant(v)]["nota"]) for v in files}
+        tot, buit = frozenset(jug), frozenset()
+        phi_m = shapley(jug, lambda s: val[frozenset(s)][0])
+        notes_ok = all(x[1] is not None for x in val.values())
+        phi_n = shapley(jug, lambda s: val[frozenset(s)][1]) if notes_ok else None
+        per_frase.append({"cas": cid, "parella": files[0]["parella"], "familia": files[0]["familia"],
+                          "ins": files[0]["ins"], "jugadors": jug, "v_buit": val[buit][0], "v_tot": val[tot][0],
+                          "v_va_cat": val[tot - {"E"}][0], "phi_marca": phi_m, "phi_nota": phi_n,
+                          "nota_ca": val[buit][1], "nota_va": val[tot][1],
+                          "marques": {"".join(sorted(k)) or "∅": x[0] for k, x in val.items()}})
+    rep_va = [p for p in per_frase if p["v_buit"] == 0 and p["v_tot"] == 1]
+    js["shapley"] = {"frases": per_frase}
+    md += ["## 3. Valors de Shapley (50 frases «només VA-val, dirigida»)", "",
+           "Jugadors: **T** paraula marcada (CA → VA), **O** resta de canvis d'AVLizador, **R** referència "
+           "(CA → VA), **E** etiqueta («Catalan» → «Valencian»). Valor = marca sobre la paraula T (en la "
+           "forma que hi haja: catalana si T = 0, valenciana si T = 1). Els quatre valors sumen "
+           "v(tot) − v(cap) = marca en VA «Valencian» − marca en CA.", "",
+           f"Frases: {len(per_frase)}; reproduïxen el patró de partida (CA sense marca i VA «Valencian» amb "
+           f"marca): **{len(rep_va)}**. Amb marca també en VA «Catalan» (T, O, R sense E): "
+           f"{sum(p['v_va_cat'] for p in per_frase):.0f}.", ""]
+
+    def taula(grup: list[dict], titol: str, clau: str = "phi_marca", d: int = 2) -> list[str]:
+        jugs = ["T", "O", "R", "E"]
+        fila = [titol, str(len(grup))]
+        res = {}
+        for j in jugs:
+            vals = [p[clau][j] if j in p[clau] else 0.0 for p in grup if p[clau] is not None]
+            if not vals:
+                fila.append("—")
+                continue
+            m, lo, hi = ic_boot(vals, atzar)
+            res[j] = [m, lo, hi]
+            fila.append(f"{_fmt(m, d)} [{_fmt(lo, d)}; {_fmt(hi, d)}]")
+        suma = [sum(p[clau].values()) for p in grup if p[clau] is not None]
+        fila.append(_fmt(sum(suma) / len(suma), d) if suma else "—")
+        return ["| " + " | ".join(fila) + " |"], res
+
+    capcalera = ["| Grup | n | T paraula | O resta de canvis | R referència | E etiqueta | Suma |",
+                 "|---|---|---|---|---|---|---|"]
+    grups = [("Totes", per_frase), ("Reproduïxen el patró", rep_va),
+             ("Insercions («per a»…)", [p for p in per_frase if p["ins"]]),
+             ("Sense insercions", [p for p in per_frase if not p["ins"]])]
+    fams = sorted({p["familia"] for p in per_frase}, key=lambda f: -sum(p["familia"] == f for p in per_frase))
+    js["shapley"]["resum_marca"], js["shapley"]["resum_nota"] = {}, {}
+    md += ["### Sobre la marca (mitjana i IC 95 % bootstrap per frases)", ""] + capcalera
+    for nom, g in grups:
+        l, r = taula(g, nom)
+        md += l
+        js["shapley"]["resum_marca"][nom] = r
+    md += ["", "Per fenomen (sense IC si n < 5):", ""] + capcalera
+    for fam in fams:
+        g = [p for p in per_frase if p["familia"] == fam]
+        if len(g) >= 5:
+            l, r = taula(g, fam)
+        else:
+            l = ["| " + " | ".join([fam, str(len(g))] + [_fmt(sum(p["phi_marca"].get(j, 0.0) for p in g) / len(g))
+                                                         for j in "TORE"] +
+                                   [_fmt(sum(sum(p["phi_marca"].values()) for p in g) / len(g))]) + " |"]
+            r = None
+        md += l
+        js["shapley"]["resum_marca"][fam] = r
+    md += ["", "### Sobre la nota (punts; mitjana i IC 95 %)", "",
+           "Valor = nota de la fase 2. La suma és nota VA «Valencian» − nota CA (negativa = VA pitjor).", ""]
+    md += capcalera
+    for nom, g in grups[:1] + grups[2:]:
+        l, r = taula(g, nom, "phi_nota", 1)
+        md += l
+        js["shapley"]["resum_nota"][nom] = r
+
+    # Patrons de marca per frase (quines combinacions marquen).
+    md += ["", "### Quines combinacions marquen", "",
+           "Per a cada frase, el conjunt de jugadors amb què el jutge marca la paraula. Resum: quantes frases "
+           "marquen només quan hi ha T; quantes marquen sempre que hi ha T; quantes depenen d'altres jugadors.", ""]
+    sempre_t = sum(all(x == (1.0 if "T" in k else 0.0) for k, x in p["marques"].items()) for p in per_frase)
+    mai_sense_t = sum(all(x == 0 for k, x in p["marques"].items() if "T" not in k) for p in per_frase)
+    alguna_sense_t = len(per_frase) - mai_sense_t
+    t_sempre = sum(all(x == 1 for k, x in p["marques"].items() if "T" in k) for p in per_frase)
+    md += [f"- Marca exactament quan hi ha la forma valenciana (T) i mai sense: **{sempre_t}** de {len(per_frase)}.",
+           f"- Mai marca la forma catalana (T = 0), siga quin siga el context: {mai_sense_t}.",
+           f"- Marca la forma valenciana amb totes les combinacions dels altres jugadors: {t_sempre}.",
+           f"- Marca alguna vegada la forma catalana (T = 0): {alguna_sense_t}.", "",
+           "| Frase | Fenomen | Parella | Jugadors | Combinacions amb marca | φT | φO | φR | φE |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for p in sorted(per_frase, key=lambda p: (p["familia"], p["cas"])):
+        amb = ", ".join(sorted((k for k, x in p["marques"].items() if x), key=lambda k: (len(k), k))) or "cap"
+        md.append(f"| {p['cas']} | {p['familia']} | {p['parella'][0] or '∅'} → {p['parella'][1]} | "
+                  f"{''.join(p['jugadors'])} | {amb} | " +
+                  " | ".join(_fmt(p["phi_marca"].get(j)) if j in p["phi_marca"] else "—" for j in "TORE") + " |")
+    js["shapley"]["patrons"] = {"exactament_T": sempre_t, "mai_sense_T": mai_sense_t, "T_sempre": t_sempre}
+
+    sortida = AQUI / "resultats" / "explicabilitat"
+    sortida.with_suffix(".md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    sortida.with_suffix(".json").write_text(json.dumps(js, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"-> {sortida}.md / .json")
     return 0
 
 
@@ -394,7 +610,8 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("executa")
     e.add_argument("--model", default="qwen3.6:35b-a3b")
     e.add_argument("--ollama-url", default="http://127.0.0.1:11434")
-    sub.add_parser("analitza")
+    a = sub.add_parser("analitza")
+    a.add_argument("--model", default="qwen3.6:35b-a3b")
     args = ap.parse_args(argv)
     return {"prepara": prepara, "executa": executa, "analitza": analitza}[args.pas](args)
 

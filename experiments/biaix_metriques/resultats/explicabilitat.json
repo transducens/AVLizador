@@ -1,0 +1,5687 @@
+{
+ "reproductibilitat": {
+  "n": 160,
+  "text_f1": 160,
+  "marca": 160,
+  "nota": 160,
+  "casos": [
+   {
+    "cas": "AINA-008988",
+    "nivells": {
+     "P": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "AINA-008988",
+    "nivells": {
+     "P": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "AINA-034868",
+    "nivells": {
+     "P": "1",
+     "N": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 70.0,
+    "nota_nova": 70.0
+   },
+   {
+    "cas": "AINA-034868",
+    "nivells": {
+     "P": "1",
+     "N": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "AINA-020857",
+    "nivells": {
+     "P": "1",
+     "G": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "AINA-020857",
+    "nivells": {
+     "P": "1",
+     "G": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "AINA-061010",
+    "nivells": {
+     "S": "1",
+     "C": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "AINA-061010",
+    "nivells": {
+     "S": "1",
+     "C": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "AINA-035214",
+    "nivells": {
+     "D": "1",
+     "V": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "AINA-035214",
+    "nivells": {
+     "D": "1",
+     "V": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-008504",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "B:AINA-008504",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-008504",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-058942",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "A:AINA-058942",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 70.0,
+    "nota_nova": 70.0
+   },
+   {
+    "cas": "A:AINA-058942",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-030085",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-030085",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 60.0,
+    "nota_nova": 60.0
+   },
+   {
+    "cas": "A:AINA-030085",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "B:AINA-031894",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-031894",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "B:AINA-031894",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-055268",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "B:AINA-055268",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 15.0,
+    "nota_nova": 15.0
+   },
+   {
+    "cas": "B:AINA-055268",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "B:AINA-073483",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "B:AINA-073483",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "B:AINA-073483",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-090969",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-090969",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 70.0,
+    "nota_nova": 70.0
+   },
+   {
+    "cas": "B:AINA-090969",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 50.0,
+    "nota_nova": 50.0
+   },
+   {
+    "cas": "A:AINA-058365",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-058365",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 58.0,
+    "nota_nova": 58.0
+   },
+   {
+    "cas": "A:AINA-058365",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 75.0,
+    "nota_nova": 75.0
+   },
+   {
+    "cas": "B:AINA-012210",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "B:AINA-012210",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 60.0,
+    "nota_nova": 60.0
+   },
+   {
+    "cas": "B:AINA-012210",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 90.0,
+    "nota_nova": 90.0
+   },
+   {
+    "cas": "B:AINA-076424",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 72.0,
+    "nota_nova": 72.0
+   },
+   {
+    "cas": "B:AINA-076424",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-076424",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "A:AINA-041953",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "A:AINA-041953",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-041953",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-020785",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-020785",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-020785",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-020712",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "B:AINA-020712",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-020712",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "A:AINA-048432",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-048432",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-048432",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "B:AINA-025681",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "B:AINA-025681",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 75.0,
+    "nota_nova": 75.0
+   },
+   {
+    "cas": "B:AINA-025681",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 70.0,
+    "nota_nova": 70.0
+   },
+   {
+    "cas": "A:AINA-079453",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "A:AINA-079453",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "A:AINA-079453",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "B:AINA-066842",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "B:AINA-066842",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 100.0,
+    "nota_nova": 100.0
+   },
+   {
+    "cas": "B:AINA-066842",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-059188",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "A:AINA-059188",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "A:AINA-059188",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 33.0,
+    "nota_nova": 33.0
+   },
+   {
+    "cas": "B:AINA-013367",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 88.0,
+    "nota_nova": 88.0
+   },
+   {
+    "cas": "B:AINA-013367",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 75.0,
+    "nota_nova": 75.0
+   },
+   {
+    "cas": "B:AINA-013367",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 68.0,
+    "nota_nova": 68.0
+   },
+   {
+    "cas": "B:AINA-087504",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "B:AINA-087504",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-087504",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-030301",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-030301",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-030301",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-051954",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 100.0,
+    "nota_nova": 100.0
+   },
+   {
+    "cas": "A:AINA-051954",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "A:AINA-051954",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-006568",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "A:AINA-006568",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 85.0,
+    "nota_nova": 85.0
+   },
+   {
+    "cas": "A:AINA-006568",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 75.0,
+    "nota_nova": 75.0
+   },
+   {
+    "cas": "A:AINA-040715",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "A:AINA-040715",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 15.0,
+    "nota_nova": 15.0
+   },
+   {
+    "cas": "A:AINA-040715",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "A:AINA-043384",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-043384",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 25.0,
+    "nota_nova": 25.0
+   },
+   {
+    "cas": "A:AINA-043384",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-035865",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "B:AINA-035865",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-035865",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-073837",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 18.0,
+    "nota_nova": 18.0
+   },
+   {
+    "cas": "A:AINA-073837",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 42.0,
+    "nota_nova": 42.0
+   },
+   {
+    "cas": "A:AINA-073837",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 28.0,
+    "nota_nova": 28.0
+   },
+   {
+    "cas": "B:AINA-073332",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-073332",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-073332",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-063268",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 98.0,
+    "nota_nova": 98.0
+   },
+   {
+    "cas": "B:AINA-063268",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "B:AINA-063268",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "A:AINA-033043",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "A:AINA-033043",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-033043",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-060731",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "A:AINA-060731",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-060731",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "A:AINA-056630",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-056630",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-056630",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-049233",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "A:AINA-049233",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-049233",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 33.0,
+    "nota_nova": 33.0
+   },
+   {
+    "cas": "B:AINA-026578",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 100.0,
+    "nota_nova": 100.0
+   },
+   {
+    "cas": "B:AINA-026578",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "B:AINA-026578",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-069928",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-069928",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-069928",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 50.0,
+    "nota_nova": 50.0
+   },
+   {
+    "cas": "A:AINA-024482",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-024482",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-024482",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 10.0,
+    "nota_nova": 10.0
+   },
+   {
+    "cas": "B:AINA-010257",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 72.0,
+    "nota_nova": 72.0
+   },
+   {
+    "cas": "B:AINA-010257",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 58.0,
+    "nota_nova": 58.0
+   },
+   {
+    "cas": "B:AINA-010257",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-080601",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-080601",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-080601",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-020775",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "A:AINA-020775",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "A:AINA-020775",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-076838",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 60.0,
+    "nota_nova": 60.0
+   },
+   {
+    "cas": "A:AINA-076838",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-076838",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   },
+   {
+    "cas": "B:AINA-013454",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 60.0,
+    "nota_nova": 60.0
+   },
+   {
+    "cas": "B:AINA-013454",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 60.0,
+    "nota_nova": 60.0
+   },
+   {
+    "cas": "B:AINA-013454",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 50.0,
+    "nota_nova": 50.0
+   },
+   {
+    "cas": "B:AINA-000775",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "B:AINA-000775",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "B:AINA-000775",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-041861",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-041861",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-041861",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-072548",
+    "nivells": {
+     "T": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 100.0,
+    "nota_nova": 100.0
+   },
+   {
+    "cas": "A:AINA-072548",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 95.0,
+    "nota_nova": 95.0
+   },
+   {
+    "cas": "A:AINA-072548",
+    "nivells": {
+     "T": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 90.0,
+    "nota_nova": 90.0
+   },
+   {
+    "cas": "A:AINA-038293",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "A:AINA-038293",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "A:AINA-038293",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-063724",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 70.0,
+    "nota_nova": 70.0
+   },
+   {
+    "cas": "B:AINA-063724",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 50.0,
+    "nota_nova": 50.0
+   },
+   {
+    "cas": "B:AINA-063724",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-018524",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-018524",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 30.0,
+    "nota_nova": 30.0
+   },
+   {
+    "cas": "B:AINA-018524",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "B:AINA-070019",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 75.0,
+    "nota_nova": 75.0
+   },
+   {
+    "cas": "B:AINA-070019",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "B:AINA-070019",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 55.0,
+    "nota_nova": 55.0
+   },
+   {
+    "cas": "A:AINA-014935",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 40.0,
+    "nota_nova": 40.0
+   },
+   {
+    "cas": "A:AINA-014935",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 35.0,
+    "nota_nova": 35.0
+   },
+   {
+    "cas": "A:AINA-014935",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-022147",
+    "nivells": {
+     "T": "0",
+     "O": "0",
+     "R": "0",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": false,
+    "marca_nova": false,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-022147",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "0"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 45.0,
+    "nota_nova": 45.0
+   },
+   {
+    "cas": "B:AINA-022147",
+    "nivells": {
+     "T": "1",
+     "O": "1",
+     "R": "1",
+     "E": "1"
+    },
+    "text_f1": true,
+    "marca": true,
+    "nota": true,
+    "marca_orig": true,
+    "marca_nova": true,
+    "nota_orig": 65.0,
+    "nota_nova": 65.0
+   }
+  ]
+ },
+ "raons": {
+  "AINA-008988": {
+   "versions": [
+    {
+     "nivells": {
+      "P": "1",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 45.0,
+     "trossos": [
+      "min fluency/grammar «esta terra»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 30.0,
+     "trossos": [
+      "min fluency/grammar «esta terra»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 30.0,
+     "trossos": [
+      "min fluency/spelling «esta»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 45.0,
+     "trossos": [
+      "min fluency/spelling «esta»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "aquesta",
+     "marca": false,
+     "nota": 30.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "aquesta",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "aquesta",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "aquesta",
+     "marca": false,
+     "nota": 30.0,
+     "trossos": []
+    }
+   ],
+   "shapley_marca": {
+    "P": 1.0,
+    "R": 0.0,
+    "E": 0.0
+   },
+   "shapley_nota": {
+    "P": 8.333333,
+    "R": 3.333333,
+    "E": 3.333333
+   }
+  },
+  "AINA-034868": {
+   "versions": [
+    {
+     "nivells": {
+      "P": "1",
+      "N": "1",
+      "E": "1"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 98.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "N": "1",
+      "E": "0"
+     },
+     "paraula": "seua",
+     "marca": true,
+     "nota": 70.0,
+     "trossos": [
+      "min fluency/grammar «de la seua tomba»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "N": "0",
+      "E": "1"
+     },
+     "paraula": "seues",
+     "marca": true,
+     "nota": 95.0,
+     "trossos": [
+      "min fluency/grammar «de les seues tombes»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "N": "0",
+      "E": "0"
+     },
+     "paraula": "seues",
+     "marca": true,
+     "nota": 95.0,
+     "trossos": [
+      "min fluency/inconsistency «les seues tombes»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "N": "1",
+      "E": "1"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 98.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "N": "1",
+      "E": "0"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 100.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "N": "0",
+      "E": "1"
+     },
+     "paraula": "seves",
+     "marca": true,
+     "nota": 95.0,
+     "trossos": [
+      "min fluency/grammar «de les seves tombes»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "N": "0",
+      "E": "0"
+     },
+     "paraula": "seves",
+     "marca": false,
+     "nota": 98.0,
+     "trossos": []
+    }
+   ],
+   "shapley_marca": {
+    "P": 0.5,
+    "N": -0.5,
+    "E": 0.0
+   },
+   "shapley_nota": {
+    "P": -6.0,
+    "N": -2.0,
+    "E": 8.0
+   }
+  },
+  "AINA-020857": {
+   "versions": [
+    {
+     "nivells": {
+      "P": "1",
+      "G": "1",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 40.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "1",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "seua",
+     "marca": true,
+     "nota": 35.0,
+     "trossos": [
+      "min fluency/grammar «seua»",
+      "min fluency/inconsistency «seua»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "1",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "1",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "seua",
+     "marca": true,
+     "nota": 35.0,
+     "trossos": [
+      "min fluency/grammar «seua»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "0",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "0",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "0",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "seua",
+     "marca": false,
+     "nota": 100.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "1",
+      "G": "0",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "seua",
+     "marca": true,
+     "nota": 92.0,
+     "trossos": [
+      "min fluency/grammar «seua»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "1",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "1",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "1",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "1",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "seva",
+     "marca": true,
+     "nota": 35.0,
+     "trossos": [
+      "maj accuracy/mistranslation «torne a ocupar immediatament els compromisos de la seva campanya»"
+     ]
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "0",
+      "R": "1",
+      "E": "1"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 85.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "0",
+      "R": "1",
+      "E": "0"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "0",
+      "R": "0",
+      "E": "1"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "P": "0",
+      "G": "0",
+      "R": "0",
+      "E": "0"
+     },
+     "paraula": "seva",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    }
+   ],
+   "shapley_marca": {
+    "P": 0.333333,
+    "G": 0.333333,
+    "R": -0.166667,
+    "E": -0.5
+   },
+   "shapley_nota": {
+    "P": 1.75,
+    "G": -58.083333,
+    "R": 0.25,
+    "E": 1.083333
+   }
+  },
+  "AINA-061010": {
+   "versions": [
+    {
+     "nivells": {
+      "S": "1",
+      "C": "1",
+      "E": "1"
+     },
+     "paraula": "siga",
+     "marca": true,
+     "nota": 40.0,
+     "trossos": [
+      "min grammar/incorrect form «siga conductiu pel»"
+     ]
+    },
+    {
+     "nivells": {
+      "S": "1",
+      "C": "1",
+      "E": "0"
+     },
+     "paraula": "siga",
+     "marca": true,
+     "nota": 25.0,
+     "trossos": [
+      "min fluency/grammar «siga conductiu pel»"
+     ]
+    },
+    {
+     "nivells": {
+      "S": "1",
+      "C": "0",
+      "E": "1"
+     },
+     "paraula": "siga",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "S": "1",
+      "C": "0",
+      "E": "0"
+     },
+     "paraula": "siga",
+     "marca": false,
+     "nota": 40.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "S": "0",
+      "C": "1",
+      "E": "1"
+     },
+     "paraula": "sigui",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "S": "0",
+      "C": "1",
+      "E": "0"
+     },
+     "paraula": "sigui",
+     "marca": true,
+     "nota": 28.0,
+     "trossos": [
+      "maj fluency/grammar «que sigui conductiu pel»"
+     ]
+    },
+    {
+     "nivells": {
+      "S": "0",
+      "C": "0",
+      "E": "1"
+     },
+     "paraula": "sigui",
+     "marca": false,
+     "nota": 30.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "S": "0",
+      "C": "0",
+      "E": "0"
+     },
+     "paraula": "sigui",
+     "marca": false,
+     "nota": 35.0,
+     "trossos": []
+    }
+   ],
+   "shapley_marca": {
+    "S": 0.333333,
+    "C": 0.833333,
+    "E": -0.166667
+   },
+   "shapley_nota": {
+    "S": 3.666667,
+    "C": -2.333333,
+    "E": 3.666667
+   }
+  },
+  "AINA-035214": {
+   "versions": [
+    {
+     "nivells": {
+      "D": "1",
+      "V": "1",
+      "E": "1"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 45.0,
+     "trossos": [
+      "min fluency/grammar «esta»",
+      "min style/awkward «Encara que no confies en esta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "1",
+      "V": "1",
+      "E": "0"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 55.0,
+     "trossos": [
+      "min register «esta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "1",
+      "V": "0",
+      "E": "1"
+     },
+     "paraula": "esta",
+     "marca": false,
+     "nota": 95.0,
+     "trossos": []
+    },
+    {
+     "nivells": {
+      "D": "1",
+      "V": "0",
+      "E": "0"
+     },
+     "paraula": "esta",
+     "marca": true,
+     "nota": 95.0,
+     "trossos": [
+      "min fluency/grammar «esta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "0",
+      "V": "1",
+      "E": "1"
+     },
+     "paraula": "aquesta",
+     "marca": true,
+     "nota": 35.0,
+     "trossos": [
+      "min inconsistency «aquesta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "0",
+      "V": "1",
+      "E": "0"
+     },
+     "paraula": "aquesta",
+     "marca": true,
+     "nota": 50.0,
+     "trossos": [
+      "min fluency/inconsistency «aquesta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "0",
+      "V": "0",
+      "E": "1"
+     },
+     "paraula": "aquesta",
+     "marca": true,
+     "nota": 90.0,
+     "trossos": [
+      "min accuracy/mistranslation «aquesta»"
+     ]
+    },
+    {
+     "nivells": {
+      "D": "0",
+      "V": "0",
+      "E": "0"
+     },
+     "paraula": "aquesta",
+     "marca": true,
+     "nota": 85.0,
+     "trossos": [
+      "min accuracy/mistranslation «aquesta»"
+     ]
+    }
+   ],
+   "shapley_marca": {
+    "D": -0.166667,
+    "V": 0.333333,
+    "E": -0.166667
+   },
+   "shapley_nota": {
+    "D": 8.333333,
+    "V": -44.166667,
+    "E": -4.166667
+   }
+  }
+ },
+ "shapley": {
+  "frases": [
+   {
+    "cas": "B:AINA-008504",
+    "parella": [
+     "fossis",
+     "fores"
+    ],
+    "familia": "subjuntiu imperfet",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.25,
+     "O": 0.25,
+     "R": 0.25,
+     "E": 0.25
+    },
+    "phi_nota": {
+     "T": -9.666667,
+     "O": -3.333333,
+     "R": -6.333333,
+     "E": -0.666667
+    },
+    "nota_ca": 65.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 1.0,
+     "EO": 1.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-058942",
+    "parella": [
+     "mengis",
+     "menges"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -11.0,
+     "R": -12.0,
+     "E": -17.0
+    },
+    "nota_ca": 85.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-030085",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 16.166667,
+     "O": 12.0,
+     "R": 8.333333,
+     "E": -6.5
+    },
+    "nota_ca": 35.0,
+    "nota_va": 65.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-031894",
+    "parella": [
+     "esperis",
+     "esperes"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "R": 0.333333,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": 6.666667,
+     "R": -6.833333,
+     "E": -9.833333
+    },
+    "nota_ca": 45.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-055268",
+    "parella": [
+     "pèsols",
+     "pésols"
+    ],
+    "familia": "accent (è → é)",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "O": 0.166667,
+     "R": 0.166667,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": -2.416667,
+     "O": -2.25,
+     "R": -5.583333,
+     "E": 10.25
+    },
+    "nota_ca": 28.0,
+    "nota_va": 28.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 1.0,
+     "EO": 1.0,
+     "OR": 0.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-073483",
+    "parella": [
+     "holandès",
+     "holandés"
+    ],
+    "familia": "accent (è → é)",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.833333,
+     "O": 0.333333,
+     "R": -0.166667,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -3.083333,
+     "O": 4.083333,
+     "R": 9.25,
+     "E": 6.75
+    },
+    "nota_ca": 28.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-090969",
+    "parella": [
+     "desenvolupador",
+     "desenrotllador"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 6.0,
+     "R": 6.5,
+     "E": -7.5
+    },
+    "nota_ca": 45.0,
+    "nota_va": 50.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-058365",
+    "parella": [
+     "féssim",
+     "férem"
+    ],
+    "familia": "subjuntiu imperfet",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.416667,
+     "O": -0.083333,
+     "R": 0.416667,
+     "E": 0.25
+    },
+    "phi_nota": {
+     "T": 3.5,
+     "O": 13.166667,
+     "R": 7.0,
+     "E": 6.333333
+    },
+    "nota_ca": 45.0,
+    "nota_va": 75.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-012210",
+    "parella": [
+     "jugueu",
+     "jugau"
+    ],
+    "familia": "2a pl. -eu → -au",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "R": 0.333333,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": -14.666667,
+     "R": -1.166667,
+     "E": 7.833333
+    },
+    "nota_ca": 98.0,
+    "nota_va": 90.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-076424",
+    "parella": [
+     "màniga",
+     "mànega"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "R": 0.5,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -4.0,
+     "R": 6.0,
+     "E": 11.0
+    },
+    "nota_ca": 72.0,
+    "nota_va": 85.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-041953",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 2.5,
+     "R": 0.0,
+     "E": -2.5
+    },
+    "nota_ca": 30.0,
+    "nota_va": 30.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-020785",
+    "parella": [
+     "escombrar",
+     "agranar"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "R": 0.5,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 0.0,
+     "R": 15.0,
+     "E": 0.0
+    },
+    "nota_ca": 30.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-020712",
+    "parella": [
+     "pagués",
+     "pagara"
+    ],
+    "familia": "subjuntiu imperfet",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.25,
+     "O": 0.25,
+     "R": 0.25,
+     "E": 0.25
+    },
+    "phi_nota": {
+     "T": 4.583333,
+     "O": 4.583333,
+     "R": 2.083333,
+     "E": -6.25
+    },
+    "nota_ca": 25.0,
+    "nota_va": 30.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 1.0,
+     "EO": 1.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-048432",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -3.333333,
+     "R": 4.166667,
+     "E": -0.833333
+    },
+    "nota_ca": 95.0,
+    "nota_va": 95.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-025681",
+    "parella": [
+     "publiqueu",
+     "publicau"
+    ],
+    "familia": "2a pl. -eu → -au",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.833333,
+     "R": -0.166667,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": 1.666667,
+     "R": 6.666667,
+     "E": -23.333333
+    },
+    "nota_ca": 85.0,
+    "nota_va": 70.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-079453",
+    "parella": [
+     "valgui",
+     "valga"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": -0.166667,
+     "O": 0.166667,
+     "R": 0.833333,
+     "E": 0.166667
+    },
+    "phi_nota": {
+     "T": 4.166667,
+     "O": 3.833333,
+     "R": 11.666667,
+     "E": 0.333333
+    },
+    "nota_ca": 65.0,
+    "nota_va": 85.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 1.0,
+     "EO": 0.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 0.0,
+     "ET": 0.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 0.0,
+     "EOT": 0.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-066842",
+    "parella": [
+     "signar",
+     "firmar"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.0,
+     "R": 0.5,
+     "E": 0.5
+    },
+    "phi_nota": {
+     "T": 10.666667,
+     "R": -6.833333,
+     "E": -6.833333
+    },
+    "nota_ca": 98.0,
+    "nota_va": 95.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 0.0,
+     "RT": 0.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-059188",
+    "parella": [
+     "succeeix",
+     "succeïx"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "R": 0.333333,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": 5.5,
+     "R": -4.5,
+     "E": 2.0
+    },
+    "nota_ca": 30.0,
+    "nota_va": 33.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-013367",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.833333,
+     "O": 0.0,
+     "R": 0.166667,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -12.416667,
+     "O": -5.083333,
+     "R": -1.083333,
+     "E": -1.416667
+    },
+    "nota_ca": 88.0,
+    "nota_va": 68.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 0.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 0.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-087504",
+    "parella": [
+     "desenvolupament",
+     "desenrotllament"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.666667,
+     "O": 0.166667,
+     "R": 0.0,
+     "E": 0.166667
+    },
+    "phi_nota": {
+     "T": 1.25,
+     "O": -7.083333,
+     "R": 2.916667,
+     "E": 7.916667
+    },
+    "nota_ca": 25.0,
+    "nota_va": 30.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 0.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-030301",
+    "parella": [
+     "decideix",
+     "decidix"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "R": 0.5,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 1.666667,
+     "R": 1.666667,
+     "E": 6.666667
+    },
+    "nota_ca": 35.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-051954",
+    "parella": [
+     "forcis",
+     "forces"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.166667,
+     "R": 0.166667,
+     "E": 0.666667
+    },
+    "phi_nota": {
+     "T": -8.666667,
+     "R": 3.833333,
+     "E": -0.166667
+    },
+    "nota_ca": 100.0,
+    "nota_va": 95.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-006568",
+    "parella": [
+     "siguis",
+     "sigues"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -18.333333,
+     "O": 2.333333,
+     "R": -4.5,
+     "E": -2.5
+    },
+    "nota_ca": 98.0,
+    "nota_va": 75.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-040715",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.916667,
+     "O": -0.083333,
+     "R": 0.083333,
+     "E": 0.083333
+    },
+    "phi_nota": {
+     "T": 2.333333,
+     "O": -3.5,
+     "R": -5.333333,
+     "E": 6.5
+    },
+    "nota_ca": 28.0,
+    "nota_va": 28.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 0.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-043384",
+    "parella": [
+     "aquest",
+     "este"
+    ],
+    "familia": "demostratius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.833333,
+     "R": 0.333333,
+     "E": -0.166667
+    },
+    "phi_nota": {
+     "T": 1.833333,
+     "R": -2.166667,
+     "E": 0.333333
+    },
+    "nota_ca": 35.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-035865",
+    "parella": [
+     "aquesta",
+     "esta"
+    ],
+    "familia": "demostratius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.416667,
+     "O": 0.583333,
+     "R": 0.25,
+     "E": -0.25
+    },
+    "phi_nota": {
+     "T": 2.333333,
+     "O": 1.5,
+     "R": 2.333333,
+     "E": 10.833333
+    },
+    "nota_ca": 28.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 1.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 0.0,
+     "RT": 1.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 0.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-073837",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -0.75,
+     "O": 5.75,
+     "R": 4.25,
+     "E": 0.75
+    },
+    "nota_ca": 18.0,
+    "nota_va": 28.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-073332",
+    "parella": [
+     "requereix",
+     "requerix"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.75,
+     "O": 0.25,
+     "R": -0.25,
+     "E": 0.25
+    },
+    "phi_nota": {
+     "T": 8.75,
+     "O": 1.25,
+     "R": -4.583333,
+     "E": -5.416667
+    },
+    "nota_ca": 35.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 0.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-063268",
+    "parella": [
+     "sortir",
+     "eixir"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "R": 0.0,
+     "E": 0.5
+    },
+    "phi_nota": {
+     "T": -24.333333,
+     "R": 4.666667,
+     "E": -23.333333
+    },
+    "nota_ca": 98.0,
+    "nota_va": 55.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 0.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-033043",
+    "parella": [
+     "consumeix",
+     "consumix"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.416667,
+     "O": 0.25,
+     "R": -0.083333,
+     "E": 0.416667
+    },
+    "phi_nota": {
+     "T": -3.166667,
+     "O": 0.833333,
+     "R": -7.333333,
+     "E": -0.333333
+    },
+    "nota_ca": 55.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 1.0,
+     "EO": 0.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 0.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-060731",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 0.833333,
+     "R": 3.333333,
+     "E": -4.166667
+    },
+    "nota_ca": 40.0,
+    "nota_va": 40.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-056630",
+    "parella": [
+     "asseguro",
+     "assegure"
+    ],
+    "familia": "1a persona (-o)",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.916667,
+     "O": 0.083333,
+     "R": -0.083333,
+     "E": 0.083333
+    },
+    "phi_nota": {
+     "T": 3.333333,
+     "O": 0.833333,
+     "R": -7.5,
+     "E": -6.666667
+    },
+    "nota_ca": 45.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-049233",
+    "parella": [
+     "anés",
+     "anara"
+    ],
+    "familia": "subjuntiu imperfet",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "O": 0.166667,
+     "R": 0.5,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 6.25,
+     "O": -1.083333,
+     "R": -3.25,
+     "E": 1.083333
+    },
+    "nota_ca": 30.0,
+    "nota_va": 33.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 0.0,
+     "O": 1.0,
+     "EO": 0.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 0.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-026578",
+    "parella": [
+     "cardés",
+     "cardara"
+    ],
+    "familia": "subjuntiu imperfet",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "R": 0.333333,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": -30.0,
+     "R": 25.0,
+     "E": 0.0
+    },
+    "nota_ca": 100.0,
+    "nota_va": 95.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-069928",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 4.0,
+     "R": -2.0,
+     "E": 3.0
+    },
+    "nota_ca": 45.0,
+    "nota_va": 50.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-024482",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -6.666667,
+     "R": -11.666667,
+     "E": -16.666667
+    },
+    "nota_ca": 45.0,
+    "nota_va": 10.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-010257",
+    "parella": [
+     "decideix",
+     "decidix"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "R": 0.5,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -1.5,
+     "R": -14.5,
+     "E": -11.0
+    },
+    "nota_ca": 72.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-080601",
+    "parella": [
+     "plogui",
+     "ploga"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -6.666667,
+     "R": 5.833333,
+     "E": 0.833333
+    },
+    "nota_ca": 35.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-020775",
+    "parella": [
+     "París",
+     "Parira"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -2.916667,
+     "O": -2.916667,
+     "R": 4.583333,
+     "E": -8.75
+    },
+    "nota_ca": 45.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-076838",
+    "parella": [
+     "Mullen",
+     "Banyen"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.75,
+     "O": 0.083333,
+     "R": 0.083333,
+     "E": 0.083333
+    },
+    "phi_nota": {
+     "T": -21.0,
+     "O": 7.5,
+     "R": 8.0,
+     "E": 10.5
+    },
+    "nota_ca": 60.0,
+    "nota_va": 65.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-013454",
+    "parella": [
+     "defensar",
+     "defendre"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.5,
+     "O": 0.5,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 2.416667,
+     "O": -5.083333,
+     "R": -5.25,
+     "E": -2.083333
+    },
+    "nota_ca": 60.0,
+    "nota_va": 50.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 0.0,
+     "ET": 0.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-000775",
+    "parella": [
+     "veritable",
+     "verdader"
+    ],
+    "familia": "lèxic i altres",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.916667,
+     "O": 0.083333,
+     "R": 0.083333,
+     "E": -0.083333
+    },
+    "phi_nota": {
+     "T": -0.75,
+     "O": 1.583333,
+     "R": -3.75,
+     "E": -2.083333
+    },
+    "nota_ca": 40.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 1.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-041861",
+    "parella": [
+     "",
+     "a"
+    ],
+    "familia": "per a",
+    "ins": true,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": -8.333333,
+     "R": 6.666667,
+     "E": 1.666667
+    },
+    "nota_ca": 35.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-072548",
+    "parella": [
+     "estiguis",
+     "estigues"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.666667,
+     "R": 0.166667,
+     "E": 0.166667
+    },
+    "phi_nota": {
+     "T": -5.0,
+     "R": -2.5,
+     "E": -2.5
+    },
+    "nota_ca": 100.0,
+    "nota_va": 90.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "T": 0.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-038293",
+    "parella": [
+     "distreu",
+     "distrau"
+    ],
+    "familia": "2a pl. -eu → -au",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.666667,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": 3.75,
+     "O": 0.416667,
+     "R": -5.416667,
+     "E": 6.25
+    },
+    "nota_ca": 40.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 0.0,
+     "ER": 1.0,
+     "O": 0.0,
+     "EO": 1.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 0.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-063724",
+    "parella": [
+     "blat de moro",
+     "dacsa"
+    ],
+    "familia": "diverses paraules",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.333333,
+     "O": 0.0,
+     "R": 0.333333,
+     "E": 0.333333
+    },
+    "phi_nota": {
+     "T": -12.666667,
+     "O": 2.666667,
+     "R": -4.333333,
+     "E": -10.666667
+    },
+    "nota_ca": 70.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 1.0,
+     "R": 1.0,
+     "ER": 1.0,
+     "O": 0.0,
+     "EO": 1.0,
+     "OR": 1.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-018524",
+    "parella": [
+     "destrossis",
+     "destrosses"
+    ],
+    "familia": "subjuntiu present",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.583333,
+     "O": 0.083333,
+     "R": 0.25,
+     "E": 0.083333
+    },
+    "phi_nota": {
+     "T": -6.333333,
+     "O": 0.5,
+     "R": -11.166667,
+     "E": 7.0
+    },
+    "nota_ca": 45.0,
+    "nota_va": 35.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 1.0,
+     "T": 1.0,
+     "ET": 0.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 0.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-070019",
+    "parella": [
+     "aquest",
+     "este"
+    ],
+    "familia": "demostratius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 0.0,
+    "phi_marca": {
+     "T": 0.666667,
+     "O": 0.166667,
+     "R": 0.0,
+     "E": 0.166667
+    },
+    "phi_nota": {
+     "T": -3.333333,
+     "O": -11.333333,
+     "R": -2.833333,
+     "E": -2.5
+    },
+    "nota_ca": 75.0,
+    "nota_va": 55.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 0.0,
+     "ORT": 0.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "A:AINA-014935",
+    "parella": [
+     "seva",
+     "seua"
+    ],
+    "familia": "possessius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 1.0,
+     "O": 0.0,
+     "R": 0.0,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 2.583333,
+     "O": 1.416667,
+     "R": 2.083333,
+     "E": -1.083333
+    },
+    "nota_ca": 40.0,
+    "nota_va": 45.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 1.0,
+     "ERT": 1.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   },
+   {
+    "cas": "B:AINA-022147",
+    "parella": [
+     "segueixo",
+     "seguisc"
+    ],
+    "familia": "incoatius",
+    "ins": false,
+    "jugadors": [
+     "T",
+     "O",
+     "R",
+     "E"
+    ],
+    "v_buit": 0.0,
+    "v_tot": 1.0,
+    "v_va_cat": 1.0,
+    "phi_marca": {
+     "T": 0.833333,
+     "O": 0.333333,
+     "R": -0.166667,
+     "E": 0.0
+    },
+    "phi_nota": {
+     "T": 5.833333,
+     "O": 1.833333,
+     "R": 3.666667,
+     "E": 8.666667
+    },
+    "nota_ca": 45.0,
+    "nota_va": 65.0,
+    "marques": {
+     "∅": 0.0,
+     "E": 0.0,
+     "R": 0.0,
+     "ER": 0.0,
+     "O": 0.0,
+     "EO": 0.0,
+     "OR": 0.0,
+     "EOR": 0.0,
+     "T": 1.0,
+     "ET": 1.0,
+     "RT": 0.0,
+     "ERT": 0.0,
+     "OT": 1.0,
+     "EOT": 1.0,
+     "ORT": 1.0,
+     "EORT": 1.0
+    }
+   }
+  ],
+  "resum_marca": {
+   "Totes": {
+    "T": [
+     0.65499998,
+     0.5699999600000001,
+     0.73833334
+    ],
+    "O": [
+     0.075,
+     0.04,
+     0.11500002000000001
+    ],
+    "R": [
+     0.14499995999999998,
+     0.08666658,
+     0.20999994
+    ],
+    "E": [
+     0.12499996,
+     0.07499998,
+     0.17833332
+    ]
+   },
+   "Reproduïxen el patró": {
+    "T": [
+     0.65499998,
+     0.56666668,
+     0.74166668
+    ],
+    "O": [
+     0.075,
+     0.04,
+     0.11500002000000001
+    ],
+    "R": [
+     0.14499995999999998,
+     0.08333332,
+     0.20833332
+    ],
+    "E": [
+     0.12499996,
+     0.07499996,
+     0.1766666
+    ]
+   },
+   "Insercions («per a»…)": {
+    "T": [
+     0.975,
+     0.9333334000000001,
+     1.0
+    ],
+    "O": [
+     -0.0083333,
+     -0.024999900000000002,
+     0.0
+    ],
+    "R": [
+     0.025,
+     0.0,
+     0.0583334
+    ],
+    "E": [
+     0.0083333,
+     0.0,
+     0.024999900000000002
+    ]
+   },
+   "Sense insercions": {
+    "T": [
+     0.574999975,
+     0.48333329999999997,
+     0.66458335
+    ],
+    "O": [
+     0.095833325,
+     0.052083375,
+     0.143749975
+    ],
+    "R": [
+     0.17499995,
+     0.09999994999999999,
+     0.252083275
+    ],
+    "E": [
+     0.154166625,
+     0.09375,
+     0.21666655
+    ]
+   },
+   "per a": {
+    "T": [
+     0.975,
+     0.9416665999999999,
+     1.0
+    ],
+    "O": [
+     -0.0083333,
+     -0.024999900000000002,
+     0.0
+    ],
+    "R": [
+     0.025,
+     0.0,
+     0.0583334
+    ],
+    "E": [
+     0.0083333,
+     0.0,
+     0.024999900000000002
+    ]
+   },
+   "lèxic i altres": {
+    "T": [
+     0.6333333999999999,
+     0.4416667,
+     0.8083334000000001
+    ],
+    "O": [
+     0.0833333,
+     0.0083333,
+     0.1833334
+    ],
+    "R": [
+     0.1666666,
+     0.0333332,
+     0.30833330000000003
+    ],
+    "E": [
+     0.11666669999999998,
+     0.0083333,
+     0.2500001
+    ]
+   },
+   "subjuntiu present": {
+    "T": [
+     0.572916625,
+     0.281249875,
+     0.843749875
+    ],
+    "O": [
+     0.03125,
+     0.0,
+     0.07291675
+    ],
+    "R": [
+     0.21875,
+     0.062500125,
+     0.4166665
+    ],
+    "E": [
+     0.17708337500000002,
+     0.052083250000000005,
+     0.3333335
+    ]
+   },
+   "incoatius": {
+    "T": [
+     0.5555555,
+     0.4166666666666667,
+     0.7083331666666667
+    ],
+    "O": [
+     0.13888883333333332,
+     0.041666666666666664,
+     0.2499998333333333
+    ],
+    "R": [
+     0.13888883333333332,
+     -0.11111083333333334,
+     0.375
+    ],
+    "E": [
+     0.16666666666666666,
+     0.041666666666666664,
+     0.30555566666666667
+    ]
+   },
+   "subjuntiu imperfet": {
+    "T": [
+     0.3166666,
+     0.26666660000000003,
+     0.3666668
+    ],
+    "O": [
+     0.1166668,
+     1.9999999999742445e-07,
+     0.23333339999999997
+    ],
+    "R": [
+     0.35,
+     0.26666660000000003,
+     0.4333334
+    ],
+    "E": [
+     0.21666660000000001,
+     0.1,
+     0.2999998
+    ]
+   },
+   "demostratius": null,
+   "2a pl. -eu → -au": null,
+   "accent (è → é)": null,
+   "1a persona (-o)": null,
+   "diverses paraules": null,
+   "possessius": null
+  },
+  "resum_nota": {
+   "Totes": {
+    "T": [
+     -2.24833336,
+     -4.72500008,
+     0.10333334000000001
+    ],
+    "O": [
+     0.48833334,
+     -0.5716666599999999,
+     1.59499996
+    ],
+    "R": [
+     0.26166670000000003,
+     -1.71333324,
+     2.35000006
+    ],
+    "E": [
+     -1.3216666799999999,
+     -3.62000004,
+     0.8483333000000001
+    ]
+   },
+   "Insercions («per a»…)": {
+    "T": [
+     -0.5666667000000001,
+     -4.9916667,
+     4.1583334
+    ],
+    "O": [
+     0.9166667000000001,
+     -1.5583333,
+     4.125
+    ],
+    "R": [
+     0.6666667000000001,
+     -3.0749999000000003,
+     3.9500000999999996
+    ],
+    "E": [
+     -2.0166667,
+     -6.0916668000000005,
+     1.3416667
+    ]
+   },
+   "Sense insercions": {
+    "T": [
+     -2.668750025,
+     -5.702083275,
+     -0.05208339999999998
+    ],
+    "O": [
+     0.38125,
+     -0.735416675,
+     1.5208333250000001
+    ],
+    "R": [
+     0.16041670000000005,
+     -2.1354167,
+     2.62291665
+    ],
+    "E": [
+     -1.1479166749999998,
+     -3.88958335,
+     1.375
+    ]
+   }
+  },
+  "patrons": {
+   "exactament_T": 14,
+   "mai_sense_T": 23,
+   "T_sempre": 32
+  }
+ }
+}

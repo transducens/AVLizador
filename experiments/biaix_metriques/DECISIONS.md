@@ -566,6 +566,27 @@ puntuada; nivel 0 = el cambio que prueba la razón):
 3. Si menos del 90 % de las versiones ya puntuadas reproduce la marca guardada,
    se dice y las conclusiones se dan como provisionales.
 
+### Resultados (03/12/2026)
+
+Job 3228 acabado el 02/12 a las 17:48 (664 peticiones, 6,5 s cada una, sin
+errores). `explica.py analitza` → `resultats/explicabilitat.{md,json}`.
+Interpretación en RESULTADOS.md, sección 5.
+
+**Fallo arreglado antes de analizar**: en `variants_raons`, el rango de la
+palabra objetivo se calculaba antes de sustituir los demás fragmentos; en
+AINA-020857 el fragmento G va antes de «seua» y en las 8 versiones con G = 0
+el rango quedaba desplazado (miraba «a ca»). Las peticiones al juez no
+cambian (textos idénticos, comprobado); solo cambia el rango con el que se
+mira la marca. `variants.jsonl` regenerado; el viejo, en
+`variants_20261202_rang_dolent.jsonl`.
+
+| # | Criterio | Resultado |
+|---|---|---|
+| R5.1 | Criterio 3 (≥ 90 % de marcas reproducidas) | 160/160 (100 %): mismo texto de la fase 1, misma marca y misma nota. Se cumple; las conclusiones no son provisionales por este motivo |
+| R5.2 | Criterio 1, razones | 008988 inventada (solo cuenta la palabra, Shapley 1,00); 034868 inventada («les seues tombes» se marca con «Catalan», «la seva tomba» no); 020857 inventada (la referencia no decide: decide la etiqueta, −0,50, y el error grave de al lado, +0,33); 061010 real (sin «conductiu pel», «siga» no se marca); 035214 inventada («aquesta» también se marca) |
+| R5.3 | Criterio 2, Shapley (50 frases, todas reproducen el patrón) | T 0,65 [0,57; 0,74], O 0,07, R 0,14, E 0,12. Inserciones T 0,97. Según la lectura prevista: **el juez castiga sobre todo la forma valenciana en sí**; referencia y etiqueta explican un tercio fuera de «per a» |
+| R5.4 | A posteriori | 2 de las 50 marcas son errores reales de AVLizador («París» → «Parira», «Mullen» → «Banyen») |
+
 ## Prueba 6 — Otras métricas neuronales: MetricX-24 y CometKiwi (02/12/2026)
 
 Pregunta: ¿el sesgo de XCOMET-XL contra el valenciano (pruebas 2 y 3) lo tienen
