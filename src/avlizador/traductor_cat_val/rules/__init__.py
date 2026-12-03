@@ -75,7 +75,7 @@ class Token:
     no coneix: "apareix" -> "aparir").
 
     `verb_form` (afegit 21/10/2026): el tret `VerbForm` d'spaCy ("Inf",
-    "Fin", "Part", "Ger"). El consulta `cat_val/per_a_infinitiu.py`.
+    "Fin", "Part", "Ger").
 
     `pron_type` i `number` (afegits 13/11/2026): els trets `PronType`
     ("Prs", "Art", "Ind"...) i `Number` ("Sing", "Plur") d'spaCy. Els

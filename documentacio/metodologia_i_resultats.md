@@ -551,7 +551,7 @@ Cada dirección tiene su propio paquete y su propio orden de capas
 | 5 | `concordanca_dos_dues` | `concordanca_dos_dues` |
 | 6 | `relatiu_on` — "a on" → "on" | `demostratius` — aquest → este, aqueix → eixe |
 | 7 | `demostratius` | `accentuacio` — -ès → -és |
-| 8 | `accentuacio` | `per_a_infinitiu` — per + infinitivo → per a |
+| 8 | `accentuacio` | — |
 | 9 | `incoatius` | — |
 | 10 | `combinacio_li` — li'l → l'hi | — |
 
@@ -745,10 +745,8 @@ documentos en valenciano) y el BOE (268.000 líneas alineadas catalán y
 valenciano). La medida es un porcentaje: cuántas veces el texto oficial
 usa la forma que dice la guía cuando aparece el contexto de la regla.
 
-Solo tres reglas tienen evidencia clara, y las tres se pueden aplicar
-sin modelo: "per" + infinitivo → "per a" (92% en la AVL, 95% en el BOE;
-salvo "per haver", que es causal), "aquí" → "ací" (83% y 100%) y el
-relativo "on" sin "a" (80% y 99,6%), lo que obliga a retirar el "a on"
+Las reglas aplicadas, sin modelo, son "aquí" → "ací" (83% en la AVL y
+100% en el BOE) y el relativo "on" sin "a" (80% y 99,6%), lo que obliga a retirar el "a on"
 que el motor añadía siguiendo el estilo del banco curado. En cambio, el
 valenciano oficial no sigue la guía en los pronombres débiles: escribe
 "el", "els" y "en" igual que el catalán ("lo", "los" y "ne" aparecen
@@ -760,13 +758,11 @@ preposiciones del 14/10/2026: una guía normativa describe la lengua en
 general, y el registro escrito oficial solo manifiesta una parte; se
 mide antes de implementar.
 
-Las tres reglas con evidencia se implementaron el mismo día: "aquí" →
-"ací" como un par más del diccionario (sin código), "per a" + infinitivo
-como regla nueva que reconoce el infinitivo con spaCy, y la retirada del
-"a on". En una muestra de 2.000 líneas del BOE, las frases idénticas a la
+Las dos reglas se implementaron el mismo día: "aquí" → "ací" como un
+par más del diccionario (sin código) y la retirada del "a on". En una muestra de 2.000 líneas del BOE, las frases idénticas a la
 referencia oficial pasan de 360 a 368. Los dos bancos no oficiales bajan
 (151: 137 → 130; gplsi: 1.524 → 1.486) porque sus traductores siguen otro
-estilo en estos puntos ("a on", "per" + infinitivo). Se optó por la norma
+estilo en estos puntos ("a on"). Se optó por la norma
 oficial. La combinación "l'hi" → "li'l" se descartó como regla: leídos
 uno a uno, los casos del BOE muestran cuatro lecturas distintas del
 catalán "l'hi" (con "li" + acusativo, con "ho", con "hi" de lugar, con
@@ -1191,7 +1187,7 @@ frase a frase por personas (proceso completo en
 
 - **BOE, 246 frases**: catalán y valenciano oficiales del BOE, elegidas
   para cubrir los fenómenos de los diccionarios y de las reglas (léxico,
-  conjugaciones, demostrativos, posesivos, "per a", incoativos...) y
+  conjugaciones, demostrativos, posesivos, incoativos...) y
   revisadas a mano desde el original.
 - **AVL, 212 frases**: valenciano de los textos de la AVL; el catalán se
   generó con el traductor val→cat y se corrigió a mano.

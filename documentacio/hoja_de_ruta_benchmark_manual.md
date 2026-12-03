@@ -51,7 +51,7 @@ el banco mida también los huecos y no solo lo que ya se acierta.
 |---|---|
 | D1 | El catalán de las frases de la AVL es un **borrador del motor valenciano → catalán** (`traductor.translate`) que el equipo **corrige a mano**. El valenciano del BOE también se corrige a mano cuando reformula. |
 | D2 | **Sin HTML**: se revisa directamente en JSON. El equipo se reparte el trabajo en dos ficheros, `revisio_persona1.json` y `revisio_persona2.json`. |
-| D3 | Cuotas = **los fenómenos de los diccionarios** (por `categoria` del léxico y por `morfologia` de las conjugaciones) **y, desde el 26/10, también los de las reglas del motor**: "per a" + infinitivo, dos/dues, incoativos y acentuación ("que esté representado casi todo"). |
+| D3 | Cuotas = **los fenómenos de los diccionarios** (por `categoria` del léxico y por `morfologia` de las conjugaciones) **y, desde el 26/10, también los de las reglas del motor**: dos/dues, incoativos y acentuación ("que esté representado casi todo"). |
 | D4b | (26/10) En el pool del BOE **no hay máximo de frases por documento**; en la selección se mantiene el de 2. |
 | D4 | Las muestras del BOE ya usadas (semilla 21) **no se excluyen**. Sí se excluyen el banco de 151 y los duplicados. |
 | D5 | **250 candidatas por fuente**; luego el equipo revisa a mano y se quedan 200 + 200. |
@@ -87,17 +87,15 @@ en el valenciano; AVL = los marcadores valencianos del GD buscados en el
 | CONJ_IND / CONJ_SUBJ / CONJ_IMP / CONJ_INF / CONJ_PART | conjugaciones, por `morfologia` | 20 / 25 / 10 / 10 / 15 |
 | CONJ_ARREL | verbos de raíz distinta (`infinitiu_cat`) | 20 |
 | HOM | la entrada es `homonimia_lexica` o `colision_homonima` | 10 |
-| PER_A | "per" + infinitivo → "per a" | 15 |
 | DOS_DUES | "dues" → "dos" | 10 |
 | INC | incoativos ("ofereix" → "oferix") | 20 |
 | ACC | acentuación ("francès" → "francés") | 15 |
 
-Los cuatro últimos (26/10) no salen del diccionario sino de las **mismas
+Los tres últimos (26/10) no salen del diccionario sino de las **mismas
 reglas del motor aplicadas solas**: en el BOE, la regla cat→val propone el
 cambio sobre el catalán y cuenta si la referencia valenciana lo trae; en
-la AVL, la regla espejo val→cat (dos/dues con el género de spaCy) y, para
-"per a", spaCy (`VerbForm=Inf`, sin "per a haver"). Si un par ya lo da el
-diccionario, no se cuenta dos veces.
+la AVL, la regla espejo val→cat (dos/dues con el género de spaCy). Si un
+par ya lo da el diccionario, no se cuenta dos veces.
 
 Cuotas por tipo de texto en la AVL (de 250): glossari 85, nota-de-premsa
 70, acord-normatiu 30, butlleti 25, gramatica_normativa 15, pagina 10,
@@ -121,7 +119,6 @@ el **texto de referencia**, no en la salida del motor.
 | POS | posesivos | seva → seua, meves → meues | entradas de posesivos del léxico | 20 | 20 |
 | NUM | numerales y ordinales | vuit → huit, dinou → dènou, cinquè → quint | entradas `num` y ordinales | 10 | 10 |
 | ACC | acentuación | francès → francés, conèixer → conéixer | -ès/-èixer en catalán con -és/-éixer en la referencia | 20 | 20 |
-| PERA | per + infinitivo → per a | per fer → per a fer | "per" + infinitivo (spaCy) con "per a" en la referencia | 15 | 10 |
 | ART | artículo, apóstrofo o contracción tras sustituir | la sortida → l'eixida, de la despesa → del gasto | LEX que cambia la inicial o el género de la palabra | 10 | 10 |
 | DOS | dos/dues | les dues → les dos | "dues" en catalán y "dos" en la referencia | 10 | 10 |
 | HOM+ | homógrafo que sí se traduce | la manca → la carència | `homonimia_lexica` con la lectura dialectal | 5 | 5 |
@@ -441,7 +438,6 @@ reformulaciones que no están en el catálogo.
 | Subjuntivo que no está en los datos ("coneguin") | BOE-244 | Hueco de datos | Para el compañero |
 | **Concordancia tras "despesa"→"gasto"** ("la gasto pública", "gastos associades", "totes els gastos") | BOE-097, 135, 226 | El determinante se corrige, pero el adjetivo y el cuantificador no | Ampliar la concordancia más allá del determinante |
 | "El préssec"→"El bresquilla" | AVL-196 | spaCy `md` no conoce el género de "bresquilla" (límite ya conocido) | — |
-| "per"+infinitivo → "per a" cuando "per" es causal ("encuriosida per conèixer", "s'opta per prolongar") | AVL-005, 179; BOE-015, 045, 092 | La regla C2 no distingue cuándo "per" lo rige el verbo o el adjetivo | Revisar con el corpus ("optar per", "encuriosit per") |
 | "nous"→"anous" no se convierte | AVL-191 | Homógrafo `E0723`: ni spaCy ni FLOR lo resuelven aquí | — |
 | "t'haig" no pasa a "t'he" | AVL-057 | `LIMPIO_588` | Dato ya conocido |
 | Gerundios, participios e infinitivos que faltan ("rentada", "aixecant", "copejant", "signada", "dipositant", "contenir", "arrodonit", "reportéssim") | AVL-023, 025, 041; BOE-033, 120, 142 | Los verbos nuevos del compañero no tienen todas las formas | Para el compañero |

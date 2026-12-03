@@ -63,18 +63,17 @@ CAPES = {
     "DemostratiusInversRule": "Demostrativos",
     "IncoatiusInversRule": "Incoativos",
     "AccentuacioInversRule": "Acentuación",
-    "PerAInfinitiuInversRule": "per a + infinitivo",
     "CliticLhiRule": "Clíticos (l'hi)",
     "ConcordancaGenereSnRule": "Concordancia de género",
 }
 
 # Rasgos del etiquetador que el traductor copia al Token y usa (pos_tagger.etiqueta).
 RASGOS_USADOS = {
-    "POS": "categoría: filtros de las conjugaciones y de los homógrafos, incoativos, "
-           "'per a' y la decisión de la etiqueta en las palabras ambiguas",
+    "POS": "categoría: filtros de las conjugaciones y de los homógrafos, incoativos "
+           "y la decisión de la etiqueta en las palabras ambiguas",
     "lemma": "incoativos (el lema tiene que acabar en -ir y estar en las conjugaciones)",
     "Gender": "concordancia del artículo tras cambiar una palabra y candidatos del modelo",
-    "VerbForm": "participios usados como adjetivo (conjugaciones) e infinitivo ('per a')",
+    "VerbForm": "participios usados como adjetivo (conjugaciones)",
 }
 RASGOS_CALCULADOS_NO_USADOS = {"Mood": "se guarda en el Token, pero ninguna regla de cat→val lo consulta"}
 

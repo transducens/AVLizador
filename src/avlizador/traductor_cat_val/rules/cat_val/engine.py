@@ -18,8 +18,6 @@ diccionari no el deixaria traduir.
 
 **Regles de la guia de traducció dialectal (21/10/2026)**, mesurades als
 corpus oficials (AVL + BOE, vore `documentacio/hoja_de_ruta_traductor_invers.md`):
-- C2: `per_a_infinitiu.py` ("per" + infinitiu -> "per a", excepte "per
-  haver"; 92-97% als corpus oficials).
 - D1: "aquí" -> "ací" és un parell del diccionari (`lexico_general.json`,
   E1648), el fa `lexic.py` sense codi nou.
 - C3: `relatiu_on.py` ("on" -> "a on") **RETIRAT**: només el recolzava el
@@ -68,7 +66,6 @@ from .clitic_lhi import CliticLhiRule
 from .concordanca_genere_sn import ConcordancaGenereSnRule
 from .lexic import LexicInversRule
 from .numerals import NumeralsInversRule
-from .per_a_infinitiu import PerAInfinitiuInversRule
 from .possessius import PossessiusInversRule
 
 
@@ -97,7 +94,6 @@ class RuleEngineInvers:
             ConcordancaDosDuesInversRule(),
             DemostratiusInversRule(),
             AccentuacioInversRule(),
-            PerAInfinitiuInversRule(),
         ]
 
     def tradueix_tokens(self, text: str, protegits: frozenset[int] = frozenset()) -> list[Token]:

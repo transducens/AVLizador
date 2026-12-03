@@ -269,7 +269,7 @@ def etiqueta(tokens: list[Token]) -> None:
     >>> [(t.surface, t.lemma) for t in toks if t.surface == "serveix"]
     [('serveix', 'servir')]
 
-    `verb_form` (afegit 21/10/2026, vore `cat_val/per_a_infinitiu.py`), i
+    `verb_form` (afegit 21/10/2026), i
     verb amb pronom enclític enganxat: spaCy el partix en dos ("fer", "-ho")
     i abans no es trobava; ara es busca la part sense el pronom:
 

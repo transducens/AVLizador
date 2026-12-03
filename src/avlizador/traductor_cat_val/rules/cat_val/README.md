@@ -12,7 +12,7 @@ cada decisió, i l'estat de cada fase.
 ## Capes actuals (23/10/2026)
 
 `engine.py` (`RuleEngineInvers`) etiqueta la frase amb spaCy una vegada i
-aplica estes 11 capes en este ordre; cada una salta els tokens que ja ha
+aplica estes 9 capes en este ordre; cada una salta els tokens que ja ha
 traduït una altra:
 
 | capa | fitxer | què fa | usa spaCy |
@@ -26,7 +26,6 @@ traduït una altra:
 | 7 | `concordanca_dos_dues.py` | les dues → les dos | no |
 | 8 | `demostratius.py` | aquest → este, aqueix → eixe (entrades `det` del lèxic) | no |
 | 9 | `accentuacio.py` | francès → francés | no |
-| 10 | `per_a_infinitiu.py` | per + infinitiu → per a (llevat de "per haver") | sí |
 
 Dades: `traductor_cat_val/data/lexic_general.json` i
 `conjugacions_dialectals.json` (còpies de `dades/lexic/`), i el diccionari
@@ -69,9 +68,9 @@ d'ací és un fitxer propi, auditable de forma independent.
 al seu docstring si "copia" el patró de l'equivalent val->cat o si la
 lògica és genuïnament distinta): `engine.py`, `lexic.py`,
 `conjugacions_dict.py`, `possessius.py`, `numerals.py`, `demostratius.py`,
-`accentuacio.py`, `concordanca_dos_dues.py`, `incoatius.py`,
-`per_a_infinitiu.py` (`preposicions_locucions.py` i `relatiu_on.py` es van
-retirar el 14/10 i el 21/10/2026).
+`accentuacio.py`, `concordanca_dos_dues.py`, `incoatius.py`
+(`preposicions_locucions.py` i `relatiu_on.py` es van retirar el 14/10
+i el 21/10/2026).
 
 ## Estat actual (13/10/2026) — Fase 2 de la hoja de ruta
 
@@ -180,7 +179,5 @@ la canònica; els ordinals de l'usuari mantenen prioritat). Nova
 
 **21/10/2026 — regles de la guia de traducció dialectal** (mesurades als
 corpus oficials AVL + BOE, vore `documentacio/hoja_de_ruta_traductor_invers.md`):
-nou `per_a_infinitiu.py` (C2, "per" + infinitiu -> "per a", excepte "per
-haver"); "aquí" -> "ací" (D1) és un parell nou del diccionari (E1648, sense
+"aquí" -> "ací" (D1) és un parell nou del diccionari (E1648, sense
 codi); `relatiu_on.py` RETIRAT (C3: el valencià oficial usa "on" sense "a").
-BOE (mostra de 2.000 línies) 360 -> 368 frases exactes.

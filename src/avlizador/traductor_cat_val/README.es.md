@@ -75,7 +75,6 @@ texto catalán
   │      ConcordancaDosDuesInversRule les dues → les dos
   │      DemostratiusInversRule ..... aquest → este, aqueix → eixe
   │      AccentuacioInversRule ...... francès → francés
-  │      PerAInfinitiuInversRule .... per fer → per a fer
   │
   └─ 3. model_llengua (translate_cat_val_kenlm) — solo si hay una palabra ambigua del léxico:
          cop / cops (colision_homonima) ........ KenLM puntúa "Una vegada…" frente a "Un colp…";

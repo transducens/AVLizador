@@ -78,12 +78,8 @@ Unos 8 ms por frase son de arrancar `apertium-tagger` (vore arriba); el resto,
   propio: *Resulti → Resulte*, *Declari → Declare*, *Millori → Millore*,
   *Posseeixi → Posseïsca*, *Desenvolupar → Desenrotllar*, *DISPOSO → DISPOSE* (×2).
 - Participios: *ofertes → oferides* (RC107 y un BOE).
-- Accidentales (5): *per* + infinitivo sin *a*, porque Apertium toma el infinitivo
-  por un nombre y la referencia no lleva *a*.
 
 **Empeora** (errores del desambiguador de `apertium-cat`):
-- Infinitivo tras *per* tomado como nombre: no se pone *per a* (5, entre ellos
-  *per esmorzar*, HG2-002).
 - *recull* como nombre (×2), *Hagi* tras letra de apartado como nombre propio (×2),
   *reeixides* como nombre (HG2-155: la capa de etiquetas decide sin KenLM), *estat*
   como participio de *ser* (*sigut*).

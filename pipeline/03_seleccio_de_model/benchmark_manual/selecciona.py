@@ -50,7 +50,7 @@ QUOTES = {
     "CONJ_PART": 15, "CONJ_ARREL": 20,
     "HOM": 10,
     # Regles del motor (usuari, 26/10: que estiga representat quasi tot)
-    "PER_A": 15, "DOS_DUES": 10, "INC": 20, "ACC": 15,
+    "DOS_DUES": 10, "INC": 20, "ACC": 15,
 }
 QUOTES_DOC_TYPE_AVL = {
     "nota-de-premsa": 70, "glossari": 85, "acord-normatiu": 30, "butlleti": 25,
