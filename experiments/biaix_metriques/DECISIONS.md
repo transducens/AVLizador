@@ -565,3 +565,71 @@ puntuada; nivel 0 = el cambio que prueba la razón):
    no todas las apariciones.
 3. Si menos del 90 % de las versiones ya puntuadas reproduce la marca guardada,
    se dice y las conclusiones se dan como provisionales.
+
+## Prueba 6 — Otras métricas neuronales: MetricX-24 y CometKiwi (02/12/2026)
+
+Pregunta: ¿el sesgo de XCOMET-XL contra el valenciano (pruebas 2 y 3) lo tienen
+también otras métricas neuronales conocidas? Se mira una con referencia y sin
+ella (MetricX-24) y una sin referencia (CometKiwi). Es un experimento
+secundario: lo primero es la prueba 5 (job 3228 en caimán).
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P6.1 | Métricas: MetricX-24 y CometKiwi | U | Ver si el sesgo es de XCOMET o de las métricas neuronales en general |
+| P6.2 | MetricX: `google/metricx-24-hybrid-xl-v2p6` (la recomendada en el repositorio oficial), en los dos modos con los mismos pesos: con referencia (`ref`) y sin ella (`qe`) | C | El modo `qe` dice si el sesgo viene de la referencia o de la propia métrica, sin cambiar de modelo |
+| P6.3 | CometKiwi: `Unbabel/wmt22-cometkiwi-da` (la estándar); `wmt23-cometkiwi-da-xl` solo si da tiempo | C | La de 2022 es la más citada; la XL es hermana de XCOMET-XL |
+| P6.4 | En Abaco, no en caimán (excepción a G7) | U, C | Caimán está lleno (el job 3228 espera) y Abaco tenía las 8 GPU libres. Son modelos de regresión, sin generar texto: CA y VA se puntúan en la misma máquina y con el mismo modelo, que es lo que se compara |
+| P6.5 | Precisión: MetricX en fp32 repartido en 2 GPU; CometKiwi 2022 en fp32 (1 GPU); la XL de CometKiwi en fp16 | C | mT5 desborda en fp16 y las GPU de Abaco (RTX 2080 Ti, 11 GB, Turing) no hacen bf16; la XL no cabe en fp32 (como XCOMET-XL en Abaco el 04/11) |
+| P6.6 | Mismas muestras (tandas A y B), mismas condiciones (`xcomet.CONDICIONS`) y una frase por petición (G6) | C | Comparable con el juez y XCOMET |
+| P6.7 | MetricX se guarda tal cual (`puntuacio`, 0 = perfecta, 25 = peor) y como `nota` = 100 − 4 · puntuacio | C | Que «más alto = mejor» y CA − VA se lean igual en todas las métricas; es lineal, no cambia ningún test |
+| P6.8 | MetricX con el código oficial (`metricx24.models.MT5ForRegression`, github.com/google-research/metricx, commit `fc4978e`, clonado en `~/metricx` de Abaco) y la entrada de `metricx24/predict.py` (sin el EOS final, máximo 1.536 tokens); el bucle de lotes es propio (sin `datasets` ni `Trainer`) | C | El `requirements.txt` oficial fija transformers 4.30; el venv de XCOMET tiene la 4.57.6 y el modelo carga igual |
+
+Implementación: `metricx.py`, `cometkiwi.py` y `metriques.sh` (SLURM de Abaco,
+`METRICA=metricx|cometkiwi`). Muestras copiadas a Abaco con `scp` (MD5
+comprobados: A `75ed78eb…`, B `379a64ae…`). Entorno: `~/venvs/comet` de Abaco
+(torch 2.11.0+cu128, unbabel-comet 2.2.7, transformers 4.57.6) + `accelerate`
+1.16.0 (instalado el 02/12 para repartir MetricX XL en 2 GPU). CometKiwi es de
+acceso restringido: hace falta aceptar sus condiciones en Hugging Face con la
+cuenta del token de Abaco (el 02/12 la descarga daba 403).
+
+**Criterios de lectura (escritos antes de los resultados).** Los mismos que
+para XCOMET (pruebas 2 y 3), métrica a métrica y, en MetricX, modo a modo:
+
+1. Diferencia emparejada CA − VA de la nota con IC del 95 % (bootstrap por
+   frases), Wilcoxon, % de frases con VA < CA, por estrato (`un`, `varis`) y
+   Spearman de la diferencia con el número de cambios de AVLizador.
+2. Hay sesgo si en la tanda A el IC no incluye el 0 y en la tanda B sale el
+   mismo signo con el IC sin el 0 (como RB.1). Si solo sale en una tanda, se
+   dice así.
+3. Para comparar métricas con escalas distintas se da también el tamaño del
+   efecto emparejado (dz = media / desviación típica de CA − VA).
+4. Lectura prevista: si el modo `qe` de MetricX y CometKiwi también castigan el
+   VA, el sesgo está en la métrica (con el original inglés delante, la
+   traducción valenciana le parece peor), no en que la referencia sea de otra
+   variedad. Si solo lo hace el modo `ref`, el peso lo tiene la referencia.
+5. Estas métricas no dan trozos de error (MetricX y CometKiwi 2022): no hay
+   análisis por palabra.
+
+**Problemas al ponerlo en marcha (02/12/2026).** (1) Con transformers 4.57 el
+código oficial falla en la atención cruzada del descodificador por la memoria
+caché (job 3618): se llama con `use_cache=False` (solo hay un paso de
+descodificación, no cambia nada). (2) Cargarlo directamente repartido
+(`device_map="auto"`) llenaba de más una GPU: se carga en la CPU y se reparte
+con `accelerate.dispatch_model` (máximo 7 GiB de pesos por GPU, 3 GPU).
+**Comprobación** (`comprova_metricx.py`, fuera de git): en 5 casos de prueba, el
+código oficial en lote, el oficial frase a frase y el mismo checkpoint cargado
+como `MT5ForConditionalGeneration` (logit de `<extra_id_10>`) dan exactamente
+lo mismo; perfecta 0,23 (ref) / 1,19 (qe), traducción sin sentido 23,7 / 20,3,
+media frase sin traducir (qe) 10,5.
+
+**Ejecución (02/12/2026)**: prueba de 10 frases (job 3624) y completas en
+Abaco, job **3625** (tanda A) y **3626** (tanda B), ref + qe, ~1 min por
+condición y modo, sin errores. Salidas en `dades/biaix_metriques/resultats/`:
+`metricx_metricx-24-hybrid-xl-v2p6_{ref,qe}[_mostra_1000_b].jsonl` (traídas al
+PC). Sin analizar todavía. CometKiwi sin lanzar: falta aceptar sus condiciones
+en Hugging Face.
+
+**CometKiwi (02/12/2026)**: condiciones aceptadas por el usuario; prueba de 10
+frases (job 3627) y completas en Abaco: `wmt22-cometkiwi-da` fp32, jobs **3628**
+(A) y **3629** (B); `wmt23-cometkiwi-da-xl` fp16, jobs **3630** (A) y **3631**
+(B). Sin errores, traídas al PC (`cometkiwi_*.jsonl`). Sin analizar todavía.
