@@ -82,6 +82,7 @@ cambia el dialecto, y la referencia cambia igual.
 | 17 | **MetricX-24 con referencia es neutra solo si cada traducción tiene la referencia de su variedad** (dz 0,05). Con la misma referencia catalana para las dos, castiga el valenciano +1,7 (sección 6.1) | Firme: se replica |
 | 18 | **Con la referencia catalana, el castigo es el mayor medido**: XCOMET +2,3, MetricX +1,7 (dz 0,33-0,42; el valenciano sale peor en el 64-69 % de las frases). Es lo que pasa al evaluar valenciano con las referencias habituales, de catalán central (sección 6.1) | Firme: se replica |
 | 19 | **El sesgo tiene dos partes que se suman**: una preferencia propia de la métrica por el catalán (MetricX 0,8, igual que sin referencia; XCOMET 1,2-1,3) y el premio por coincidir con la referencia (~1). Con referencia valenciana para las dos, empatan: la referencia compensa la preferencia, pero no la invierte (sección 6.1) | Moderada: la referencia valenciana sale de AVLizador |
+| 20 | **Al cambiar la referencia nadie sube: baja la traducción que deja de coincidir.** En XCOMET bajan las dos por igual (~1 punto), y la diferencia CA − VA es la misma con las referencias propias que intercambiadas (+1,3): su sesgo es del modelo. En MetricX solo baja el valenciano (−1,5, más de 1 punto en el 44 % de las frases; el catalán, mediana −0,04): acepta las formas catalanas con cualquier referencia (sección 6.2) | Firme: se replica casi exacto en las dos tandas |
 
 **Sin controlar todavía:**
 
@@ -749,6 +750,49 @@ Lectura:
 catalana, así que «referencia de la misma variedad» quiere decir aquí «con las
 mismas palabras». Con una referencia valenciana humana, que también cambiaría
 otras cosas, la coincidencia sería menor.
+
+#### 6.2 Qué se mueve al cambiar la referencia: ¿sube el catalán o baja el valenciano? (03/12/2026, a posteriori)
+
+Pregunta del usuario: cuando se cruzan las referencias, ¿el valenciano sale más
+penalizado y el catalán más favorecido, o solo se mueve uno de los dos? Para
+cada traducción, nota con la referencia de la otra variedad − nota con la
+suya, frase a frase. «Se mueve» = más de 1 punto (por debajo, se cuenta como
+«no se mueve»). Mismos ficheros que la 6.1; tablas en
+`resultats/analisi{,_b}_creuades.md`.
+
+| Tanda A / B | Traducción | Media | Mediana | Baja > 1 punto | Sube > 1 punto | No se mueve |
+|---|---|---|---|---|---|---|
+| XCOMET-XL | CA, de ref. catalana a valenciana | −0,91 / −0,92 | −0,24 / −0,18 | 33 / 33 % | 15 / 16 % | 52 / 51 % |
+| XCOMET-XL | VA, de ref. valenciana a catalana | −0,95 / −1,25 | −0,26 / −0,27 | 34 / 36 % | 17 / 15 % | 49 / 49 % |
+| MetricX `ref` | CA, de ref. catalana a valenciana | −0,31 / −0,36 | −0,04 / −0,04 | 23 / 23 % | 17 / 16 % | 60 / 61 % |
+| MetricX `ref` | VA, de ref. valenciana a catalana | −1,53 / −1,55 | −0,81 / −0,78 | **44 / 44 %** | 8 / 8 % | 48 / 48 % |
+
+Diferencia CA − VA con las referencias propias y con las dos intercambiadas
+(CA con la valenciana, VA con la catalana): XCOMET +1,30 → +1,35 (A) y +1,02 →
++1,35 (B); MetricX +0,20 → +1,42 (A) y +0,23 → +1,43 (B).
+
+Lectura:
+
+1. **Nadie sube.** Quitarle a una traducción la referencia de su variedad solo
+   la hace bajar (o no la mueve). El catalán nunca sale «favorecido» por el
+   cambio: cuando la diferencia crece, es porque baja el valenciano.
+2. **XCOMET: bajan los dos por igual.** Las dos traducciones pierden ~1 punto
+   de media por no coincidir con la referencia, en la misma proporción de
+   frases (un tercio baja más de 1 punto, la mitad no se mueve). Por eso, con
+   las referencias intercambiadas, la diferencia CA − VA es la misma que con
+   las propias (+1,3): el castigo al valenciano de XCOMET no depende de la
+   referencia, es del modelo.
+3. **MetricX: baja solo el valenciano.** La traducción catalana casi no se
+   mueve con una referencia valenciana (mediana −0,04; sube y baja en tantas
+   frases como baja). La valenciana, con una referencia catalana, baja en el
+   77 % de las frases, más de 1 punto en el 44 % y sube en el 8 %. Con las
+   referencias intercambiadas la diferencia pasa de +0,2 a +1,4. MetricX trata
+   las formas catalanas como válidas aunque la referencia diga otra cosa, y las
+   valencianas como errores cuando la referencia no las tiene.
+4. En las dos métricas hay mucho movimiento en las dos direcciones frase a
+   frase (cerca de la mitad de las frases se mueven más de 1 punto, a veces en
+   sentidos opuestos): el efecto se ve en las medias y en las proporciones, no
+   en cada frase.
 
 ## Próximos pasos posibles (sin decidir)
 

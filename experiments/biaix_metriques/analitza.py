@@ -160,6 +160,61 @@ def analitza_creuada(notes: dict, ids: set[str]) -> list[dict]:
     return eix
 
 
+LLINDAR_MOVIMENT = 1.0  # punts: per davall, «no es mou»
+
+
+def moviments(notes: dict, ids: set[str]) -> dict:
+    """Què es mou en canviar la referència (prova 6b, a posteriori).
+
+    Per a cada hipòtesi, nota amb la referència de l'altra varietat − nota amb la
+    seua: CA (CA_refVA − CA) i VA (VA_refCA − VA). Per frase: puja, baixa o no es
+    mou (|Δ| ≤ LLINDAR_MOVIMENT), i les combinacions de les dues. També la
+    bretxa CA − VA amb les referències pròpies i amb les dues intercanviades.
+
+    >>> n = {("1", "CA"): 70, ("1", "CA_refVA"): 70.5, ("1", "VA"): 70, ("1", "VA_refCA"): 67}
+    >>> m = moviments({k: {"nota": v} for k, v in n.items()}, {"1"})
+    >>> m["CA"]["mitjana"], m["VA"]["mitjana"], m["conjunt"]
+    (0.5, -3, {'CA no es mou / VA baixa': 1.0})
+    """
+    from collections import Counter
+
+    ids = sorted(i for i in ids if all(notes.get((i, c), {}).get("nota") is not None
+                                       for c in ("CA", "VA", "CA_refVA", "VA_refCA")))
+    nota = {k: v["nota"] for k, v in notes.items()}
+    delta = {"CA": [nota[(i, "CA_refVA")] - nota[(i, "CA")] for i in ids],
+             "VA": [nota[(i, "VA_refCA")] - nota[(i, "VA")] for i in ids]}
+
+    def sentit(x):
+        return "puja" if x > LLINDAR_MOVIMENT else ("baixa" if x < -LLINDAR_MOVIMENT else "no es mou")
+
+    n = len(ids)
+    eix = {"n": n, "llindar": LLINDAR_MOVIMENT}
+    for c, d in delta.items():
+        eix[c] = {"mitjana": statistics.mean(d), "mediana": statistics.median(d),
+                  "puja": sum(x > 0 for x in d) / n, "baixa": sum(x < 0 for x in d) / n,
+                  **{f"{k}_llindar": sum(sentit(x) == k for x in d) / n for k in ("puja", "baixa", "no es mou")}}
+    comb = Counter(f"CA {sentit(a)} / VA {sentit(b)}" for a, b in zip(delta["CA"], delta["VA"]))
+    eix["conjunt"] = {k: v / n for k, v in comb.most_common()}
+    eix["bretxa_propies"] = statistics.mean(nota[(i, "CA")] - nota[(i, "VA")] for i in ids)
+    eix["bretxa_intercanviades"] = statistics.mean(nota[(i, "CA_refVA")] - nota[(i, "VA_refCA")] for i in ids)
+    return eix
+
+
+def taula_moviments(m: dict) -> list[str]:
+    L = [f"Què es mou en canviar la referència (a posteriori; «no es mou» = |Δ| ≤ {m['llindar']:g} punts):", "",
+         "| Hipòtesi | Canvi de referència | Mitjana Δ | Mediana Δ | Puja | Baixa | Puja > 1 | Baixa > 1 | "
+         "No es mou |", "|---|---|---|---|---|---|---|---|---|"]
+    for c, canvi in (("CA", "catalana → valenciana"), ("VA", "valenciana → catalana")):
+        x = m[c]
+        L.append(f"| {c} | {canvi} | {x['mitjana']:+.2f} | {x['mediana']:+.2f} | {x['puja']:.0%} | {x['baixa']:.0%} | "
+                 f"{x['puja_llindar']:.0%} | {x['baixa_llindar']:.0%} | {x['no es mou_llindar']:.0%} |")
+    L += ["", "Les dues alhora (referències intercanviades): "
+          + "; ".join(f"{k} {v:.0%}" for k, v in m["conjunt"].items()) + ".", "",
+          f"Bretxa CA − VA: amb les referències pròpies {m['bretxa_propies']:+.2f}; "
+          f"amb les dues intercanviades {m['bretxa_intercanviades']:+.2f}.", ""]
+    return L
+
+
 def taula_creuada(nom: str, res: list[dict]) -> list[str]:
     def f(x, d=2):
         return "—" if x is None else f"{x:.{d}f}"
@@ -481,8 +536,8 @@ def main(argv: list[str] | None = None) -> int:
         nom = nom_curt(nom_extra(files)) + f" (`{creu.name}`)"
         notes = notes_extra(files)
         ids = {i for i, _ in notes} & {f["id"] for f in mostra_l}
-        creuades[nom] = analitza_creuada(notes, ids)
-        L += taula_creuada(nom, creuades[nom])
+        creuades[nom] = {"contrastos": analitza_creuada(notes, ids), "moviments": moviments(notes, ids)}
+        L += taula_creuada(nom, creuades[nom]["contrastos"]) + taula_moviments(creuades[nom]["moviments"])
     L += ["### Control: mètriques de superfície (corpus)", "", "| Condició | BLEU | chrF | TER |", "|---|---|---|---|"]
     for c, v in sup.items():
         L.append(f"| {c} | {v['BLEU']:.2f} | {v['chrF']:.2f} | {v['TER']:.2f} |")

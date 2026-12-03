@@ -741,6 +741,7 @@ por condición. Sin errores. `analitza.py --creuada ORIGINAL CREUADES` →
 | R6b.2 | Criterio 4 (XCOMET) | CA_refVA − VA +0,40 [0,11; 0,68] en A, +0,10 [−0,17; 0,36] en B: **no se replica**. Con referencia valenciana para las dos, empatan: la referencia compensa la preferencia del modelo, pero no la invierte |
 | R6b.3 | Criterio 2 | Coincidir con la referencia vale ~0,9-1,1 puntos en las dos métricas; en MetricX solo le hace falta a la traducción VA (1,53 frente a 0,31), en XCOMET a las dos por igual |
 | R6b.4 | A posteriori | Preferencia de MetricX por el catalán sin contar la referencia (media de las dos referencias) 0,80 / 0,83, casi la misma que en modo `qe` (0,70 / 0,82) |
+| R6b.5 | A posteriori (pregunta del usuario: ¿sube el CA o baja el VA?) | `moviments()` en `analitza.py`: al cambiar la referencia nadie sube. XCOMET: CA −0,91 / −0,92, VA −0,95 / −1,25 (bajan los dos; CA − VA intercambiadas +1,35 = propias). MetricX: CA −0,31 / −0,36 (mediana −0,04), VA −1,53 / −1,55 (baja en el 77 %): solo baja el VA. «Se mueve» = más de 1 punto, umbral fijado al mirar los datos |
 
 ## Prueba 7 — Jugar con el prompt del juez: etiquetas cruzadas, norma con ejemplos y ejemplos resueltos (03/12/2026)
 

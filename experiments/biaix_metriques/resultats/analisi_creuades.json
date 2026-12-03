@@ -14,209 +14,283 @@
  },
  "fitxers": {},
  "creuades": {
-  "XCOMET-XL (`xcomet_XCOMET-XL_creuades.jsonl`)": [
-   {
-    "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
-    "a": "CA",
-    "b": "VA",
+  "XCOMET-XL (`xcomet_XCOMET-XL_creuades.jsonl`)": {
+   "contrastos": [
+    {
+     "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
+     "a": "CA",
+     "b": "VA",
+     "n": 1000,
+     "mitjana_CA": 71.8844465,
+     "mitjana_VA": 70.5800488,
+     "dif_mitjana": 1.3043977000000002,
+     "ic95": [
+      1.0261461,
+      1.5876448
+     ],
+     "dif_mediana": 0.5617500000000035,
+     "de": 4.502895557585945,
+     "dz": 0.289679759016952,
+     "wilcoxon_p": 7.9749123102083e-22,
+     "VA_menor": 0.631,
+     "iguals": 0.012,
+     "VA_major": 0.357
+    },
+    {
+     "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
+     "a": "CA",
+     "b": "VA_refCA",
+     "n": 1000,
+     "mitjana_CA": 71.8844465,
+     "mitjana_VA": 69.6304938,
+     "dif_mitjana": 2.2539527,
+     "ic95": [
+      1.921803,
+      2.5891889
+     ],
+     "dif_mediana": 1.0973000000000006,
+     "de": 5.41146893621134,
+     "dz": 0.41651402356160067,
+     "wilcoxon_p": 9.145750027928772e-39,
+     "VA_menor": 0.686,
+     "iguals": 0.007,
+     "VA_major": 0.307
+    },
+    {
+     "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
+     "a": "CA_refVA",
+     "b": "VA",
+     "n": 1000,
+     "mitjana_CA": 70.9767938,
+     "mitjana_VA": 70.5800488,
+     "dif_mitjana": 0.39674500000000007,
+     "ic95": [
+      0.1096283000000004,
+      0.6760017999999999
+     ],
+     "dif_mediana": 0.14300000000000068,
+     "de": 4.649763925170268,
+     "dz": 0.08532583726505466,
+     "wilcoxon_p": 0.000625534424309656,
+     "VA_menor": 0.544,
+     "iguals": 0.01,
+     "VA_major": 0.446
+    },
+    {
+     "contrast": "Hipòtesi VA: referència valenciana − catalana",
+     "a": "VA",
+     "b": "VA_refCA",
+     "n": 1000,
+     "mitjana_CA": 70.5800488,
+     "mitjana_VA": 69.6304938,
+     "dif_mitjana": 0.9495549999999998,
+     "ic95": [
+      0.7252262999999999,
+      1.1736745
+     ],
+     "dif_mediana": 0.25865000000000293,
+     "de": 3.6321437975224606,
+     "dz": 0.26143100409397485,
+     "wilcoxon_p": 1.0607630536018408e-17,
+     "VA_menor": 0.597,
+     "iguals": 0.011,
+     "VA_major": 0.392
+    },
+    {
+     "contrast": "Hipòtesi CA: referència catalana − valenciana",
+     "a": "CA",
+     "b": "CA_refVA",
+     "n": 1000,
+     "mitjana_CA": 71.8844465,
+     "mitjana_VA": 70.9767938,
+     "dif_mitjana": 0.9076527000000001,
+     "ic95": [
+      0.6853351000000002,
+      1.1445715000000005
+     ],
+     "dif_mediana": 0.23910000000000053,
+     "de": 3.64092899960063,
+     "dz": 0.24929151326476282,
+     "wilcoxon_p": 3.712939447221023e-19,
+     "VA_menor": 0.622,
+     "iguals": 0.021,
+     "VA_major": 0.357
+    }
+   ],
+   "moviments": {
     "n": 1000,
-    "mitjana_CA": 71.8844465,
-    "mitjana_VA": 70.5800488,
-    "dif_mitjana": 1.3043977000000002,
-    "ic95": [
-     1.0261461,
-     1.5876448
-    ],
-    "dif_mediana": 0.5617500000000035,
-    "de": 4.502895557585945,
-    "dz": 0.289679759016952,
-    "wilcoxon_p": 7.9749123102083e-22,
-    "VA_menor": 0.631,
-    "iguals": 0.012,
-    "VA_major": 0.357
-   },
-   {
-    "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
-    "a": "CA",
-    "b": "VA_refCA",
-    "n": 1000,
-    "mitjana_CA": 71.8844465,
-    "mitjana_VA": 69.6304938,
-    "dif_mitjana": 2.2539527,
-    "ic95": [
-     1.921803,
-     2.5891889
-    ],
-    "dif_mediana": 1.0973000000000006,
-    "de": 5.41146893621134,
-    "dz": 0.41651402356160067,
-    "wilcoxon_p": 9.145750027928772e-39,
-    "VA_menor": 0.686,
-    "iguals": 0.007,
-    "VA_major": 0.307
-   },
-   {
-    "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
-    "a": "CA_refVA",
-    "b": "VA",
-    "n": 1000,
-    "mitjana_CA": 70.9767938,
-    "mitjana_VA": 70.5800488,
-    "dif_mitjana": 0.39674500000000007,
-    "ic95": [
-     0.1096283000000004,
-     0.6760017999999999
-    ],
-    "dif_mediana": 0.14300000000000068,
-    "de": 4.649763925170268,
-    "dz": 0.08532583726505466,
-    "wilcoxon_p": 0.000625534424309656,
-    "VA_menor": 0.544,
-    "iguals": 0.01,
-    "VA_major": 0.446
-   },
-   {
-    "contrast": "Hipòtesi VA: referència valenciana − catalana",
-    "a": "VA",
-    "b": "VA_refCA",
-    "n": 1000,
-    "mitjana_CA": 70.5800488,
-    "mitjana_VA": 69.6304938,
-    "dif_mitjana": 0.9495549999999998,
-    "ic95": [
-     0.7252262999999999,
-     1.1736745
-    ],
-    "dif_mediana": 0.25865000000000293,
-    "de": 3.6321437975224606,
-    "dz": 0.26143100409397485,
-    "wilcoxon_p": 1.0607630536018408e-17,
-    "VA_menor": 0.597,
-    "iguals": 0.011,
-    "VA_major": 0.392
-   },
-   {
-    "contrast": "Hipòtesi CA: referència catalana − valenciana",
-    "a": "CA",
-    "b": "CA_refVA",
-    "n": 1000,
-    "mitjana_CA": 71.8844465,
-    "mitjana_VA": 70.9767938,
-    "dif_mitjana": 0.9076527000000001,
-    "ic95": [
-     0.6853351000000002,
-     1.1445715000000005
-    ],
-    "dif_mediana": 0.23910000000000053,
-    "de": 3.64092899960063,
-    "dz": 0.24929151326476282,
-    "wilcoxon_p": 3.712939447221023e-19,
-    "VA_menor": 0.622,
-    "iguals": 0.021,
-    "VA_major": 0.357
+    "llindar": 1.0,
+    "CA": {
+     "mitjana": -0.9076527000000001,
+     "mediana": -0.23910000000000053,
+     "puja": 0.357,
+     "baixa": 0.622,
+     "puja_llindar": 0.15,
+     "baixa_llindar": 0.328,
+     "no es mou_llindar": 0.522
+    },
+    "VA": {
+     "mitjana": -0.9495549999999998,
+     "mediana": -0.25865000000000293,
+     "puja": 0.392,
+     "baixa": 0.597,
+     "puja_llindar": 0.167,
+     "baixa_llindar": 0.34,
+     "no es mou_llindar": 0.493
+    },
+    "conjunt": {
+     "CA no es mou / VA no es mou": 0.347,
+     "CA baixa / VA baixa": 0.166,
+     "CA no es mou / VA baixa": 0.113,
+     "CA baixa / VA no es mou": 0.09,
+     "CA baixa / VA puja": 0.072,
+     "CA no es mou / VA puja": 0.062,
+     "CA puja / VA baixa": 0.061,
+     "CA puja / VA no es mou": 0.056,
+     "CA puja / VA puja": 0.033
+    },
+    "bretxa_propies": 1.3043977000000002,
+    "bretxa_intercanviades": 1.3462999999999998
    }
-  ],
-  "metricx-24-hybrid-xl-v2p6 ref (`metricx_metricx-24-hybrid-xl-v2p6_ref_creuades.jsonl`)": [
-   {
-    "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
-    "a": "CA",
-    "b": "VA",
+  },
+  "metricx-24-hybrid-xl-v2p6 ref (`metricx_metricx-24-hybrid-xl-v2p6_ref_creuades.jsonl`)": {
+   "contrastos": [
+    {
+     "contrast": "Hipòtesi CA − VA, referència pròpia (proves 2 i 6)",
+     "a": "CA",
+     "b": "VA",
+     "n": 1000,
+     "mitjana_CA": 71.3735873,
+     "mitjana_VA": 71.176091,
+     "dif_mitjana": 0.19749630000000004,
+     "ic95": [
+      -0.03641459999999992,
+      0.4292961
+     ],
+     "dif_mediana": -0.048649999999994975,
+     "de": 3.7946975160181586,
+     "dz": 0.05204533409219829,
+     "wilcoxon_p": 0.8885353284571076,
+     "VA_menor": 0.485,
+     "iguals": 0.001,
+     "VA_major": 0.514
+    },
+    {
+     "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
+     "a": "CA",
+     "b": "VA_refCA",
+     "n": 1000,
+     "mitjana_CA": 71.3735873,
+     "mitjana_VA": 69.6503889,
+     "dif_mitjana": 1.7231984,
+     "ic95": [
+      1.4227990000000001,
+      2.0231479
+     ],
+     "dif_mediana": 0.6303500000000035,
+     "de": 4.892188157140146,
+     "dz": 0.35223469430238347,
+     "wilcoxon_p": 3.141490633829803e-28,
+     "VA_menor": 0.643,
+     "iguals": 0.001,
+     "VA_major": 0.356
+    },
+    {
+     "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
+     "a": "CA_refVA",
+     "b": "VA",
+     "n": 1000,
+     "mitjana_CA": 71.0670506,
+     "mitjana_VA": 71.176091,
+     "dif_mitjana": -0.10904039999999994,
+     "ic95": [
+      -0.3338069999999999,
+      0.11575010000000005
+     ],
+     "dif_mediana": -0.20204999999999984,
+     "de": 3.6339026455568706,
+     "dz": -0.030006417517354885,
+     "wilcoxon_p": 0.002092853657610889,
+     "VA_menor": 0.45,
+     "iguals": 0.001,
+     "VA_major": 0.549
+    },
+    {
+     "contrast": "Hipòtesi VA: referència valenciana − catalana",
+     "a": "VA",
+     "b": "VA_refCA",
+     "n": 1000,
+     "mitjana_CA": 71.176091,
+     "mitjana_VA": 69.6503889,
+     "dif_mitjana": 1.5257021,
+     "ic95": [
+      1.3299907999999998,
+      1.7260665
+     ],
+     "dif_mediana": 0.8100500000000004,
+     "de": 3.2451045047197082,
+     "dz": 0.47015499740640265,
+     "wilcoxon_p": 3.5320534470279565e-73,
+     "VA_menor": 0.767,
+     "iguals": 0.001,
+     "VA_major": 0.232
+    },
+    {
+     "contrast": "Hipòtesi CA: referència catalana − valenciana",
+     "a": "CA",
+     "b": "CA_refVA",
+     "n": 1000,
+     "mitjana_CA": 71.3735873,
+     "mitjana_VA": 71.0670506,
+     "dif_mitjana": 0.3065367,
+     "ic95": [
+      0.1736850000000001,
+      0.45037840000000007
+     ],
+     "dif_mediana": 0.044149999999994805,
+     "de": 2.2237253899780756,
+     "dz": 0.13784827091578167,
+     "wilcoxon_p": 0.0009411650021741103,
+     "VA_menor": 0.516,
+     "iguals": 0.001,
+     "VA_major": 0.483
+    }
+   ],
+   "moviments": {
     "n": 1000,
-    "mitjana_CA": 71.3735873,
-    "mitjana_VA": 71.176091,
-    "dif_mitjana": 0.19749630000000004,
-    "ic95": [
-     -0.03641459999999992,
-     0.4292961
-    ],
-    "dif_mediana": -0.048649999999994975,
-    "de": 3.7946975160181586,
-    "dz": 0.05204533409219829,
-    "wilcoxon_p": 0.8885353284571076,
-    "VA_menor": 0.485,
-    "iguals": 0.001,
-    "VA_major": 0.514
-   },
-   {
-    "contrast": "Hipòtesi CA − VA, referència catalana per a les dues",
-    "a": "CA",
-    "b": "VA_refCA",
-    "n": 1000,
-    "mitjana_CA": 71.3735873,
-    "mitjana_VA": 69.6503889,
-    "dif_mitjana": 1.7231984,
-    "ic95": [
-     1.4227990000000001,
-     2.0231479
-    ],
-    "dif_mediana": 0.6303500000000035,
-    "de": 4.892188157140146,
-    "dz": 0.35223469430238347,
-    "wilcoxon_p": 3.141490633829803e-28,
-    "VA_menor": 0.643,
-    "iguals": 0.001,
-    "VA_major": 0.356
-   },
-   {
-    "contrast": "Hipòtesi CA − VA, referència valenciana per a les dues",
-    "a": "CA_refVA",
-    "b": "VA",
-    "n": 1000,
-    "mitjana_CA": 71.0670506,
-    "mitjana_VA": 71.176091,
-    "dif_mitjana": -0.10904039999999994,
-    "ic95": [
-     -0.3338069999999999,
-     0.11575010000000005
-    ],
-    "dif_mediana": -0.20204999999999984,
-    "de": 3.6339026455568706,
-    "dz": -0.030006417517354885,
-    "wilcoxon_p": 0.002092853657610889,
-    "VA_menor": 0.45,
-    "iguals": 0.001,
-    "VA_major": 0.549
-   },
-   {
-    "contrast": "Hipòtesi VA: referència valenciana − catalana",
-    "a": "VA",
-    "b": "VA_refCA",
-    "n": 1000,
-    "mitjana_CA": 71.176091,
-    "mitjana_VA": 69.6503889,
-    "dif_mitjana": 1.5257021,
-    "ic95": [
-     1.3299907999999998,
-     1.7260665
-    ],
-    "dif_mediana": 0.8100500000000004,
-    "de": 3.2451045047197082,
-    "dz": 0.47015499740640265,
-    "wilcoxon_p": 3.5320534470279565e-73,
-    "VA_menor": 0.767,
-    "iguals": 0.001,
-    "VA_major": 0.232
-   },
-   {
-    "contrast": "Hipòtesi CA: referència catalana − valenciana",
-    "a": "CA",
-    "b": "CA_refVA",
-    "n": 1000,
-    "mitjana_CA": 71.3735873,
-    "mitjana_VA": 71.0670506,
-    "dif_mitjana": 0.3065367,
-    "ic95": [
-     0.1736850000000001,
-     0.45037840000000007
-    ],
-    "dif_mediana": 0.044149999999994805,
-    "de": 2.2237253899780756,
-    "dz": 0.13784827091578167,
-    "wilcoxon_p": 0.0009411650021741103,
-    "VA_menor": 0.516,
-    "iguals": 0.001,
-    "VA_major": 0.483
+    "llindar": 1.0,
+    "CA": {
+     "mitjana": -0.3065367,
+     "mediana": -0.044149999999994805,
+     "puja": 0.483,
+     "baixa": 0.516,
+     "puja_llindar": 0.17,
+     "baixa_llindar": 0.232,
+     "no es mou_llindar": 0.598
+    },
+    "VA": {
+     "mitjana": -1.5257021,
+     "mediana": -0.8100500000000004,
+     "puja": 0.232,
+     "baixa": 0.767,
+     "puja_llindar": 0.077,
+     "baixa_llindar": 0.445,
+     "no es mou_llindar": 0.478
+    },
+    "conjunt": {
+     "CA no es mou / VA no es mou": 0.38,
+     "CA no es mou / VA baixa": 0.199,
+     "CA puja / VA baixa": 0.143,
+     "CA baixa / VA baixa": 0.103,
+     "CA baixa / VA no es mou": 0.077,
+     "CA baixa / VA puja": 0.052,
+     "CA puja / VA no es mou": 0.021,
+     "CA no es mou / VA puja": 0.019,
+     "CA puja / VA puja": 0.006
+    },
+    "bretxa_propies": 0.19749630000000004,
+    "bretxa_intercanviades": 1.4166617000000001
    }
-  ]
+  }
  }
 }
