@@ -12,7 +12,7 @@ justifican cada decisión, y el estado de cada fase.
 ## Capas actuales (23/10/2026)
 
 `engine.py` (`RuleEngineInvers`) etiqueta la frase con spaCy una vez y
-aplica estas 11 capas en este orden; cada una salta los tokens que ya ha
+aplica estas 9 capas en este orden; cada una salta los tokens que ya ha
 traducido otra:
 
 | capa | fichero | qué hace | usa spaCy |
@@ -26,7 +26,6 @@ traducido otra:
 | 7 | `concordanca_dos_dues.py` | les dues → les dos | no |
 | 8 | `demostratius.py` | aquest → este, aqueix → eixe (entradas `det` del léxico) | no |
 | 9 | `accentuacio.py` | francès → francés | no |
-| 10 | `per_a_infinitiu.py` | per + infinitivo → per a (salvo "per haver") | sí |
 
 Datos: `traductor_cat_val/data/lexic_general.json` y
 `conjugacions_dialectals.json` (copias de `dades/lexic/`), y el diccionario
@@ -70,9 +69,9 @@ regla de aquí es un fichero propio, auditable de forma independiente.
 explica en su docstring si "copia" el patrón del equivalente val→cat o
 si la lógica es genuinamente distinta): `engine.py`, `lexic.py`,
 `conjugacions_dict.py`, `possessius.py`, `numerals.py`, `demostratius.py`,
-`accentuacio.py`, `concordanca_dos_dues.py`, `incoatius.py`,
-`per_a_infinitiu.py` (`preposicions_locucions.py` y `relatiu_on.py` se
-retiraron el 14/10 y el 21/10/2026).
+`accentuacio.py`, `concordanca_dos_dues.py`, `incoatius.py`
+(`preposicions_locucions.py` y `relatiu_on.py` se retiraron el 14/10
+y el 21/10/2026).
 
 ## Estado actual (13/10/2026) — Fase 2 de la hoja de ruta
 
@@ -181,7 +180,6 @@ de duda, la canónica; los ordinales del usuario mantienen prioridad). Nueva
 
 **21/10/2026 — reglas de la guía de traducción dialectal** (medidas en los
 corpus oficiales AVL + BOE, ver `documentacio/hoja_de_ruta_traductor_invers.md`):
-nuevo `per_a_infinitiu.py` (C2, "per" + infinitivo -> "per a", salvo "per
-haver"); "aquí" -> "ací" (D1) es un par nuevo del diccionario (E1648, sin
+"aquí" -> "ací" (D1) es un par nuevo del diccionario (E1648, sin
 código); `relatiu_on.py` RETIRADO (C3: el valenciano oficial usa "on" sin
-"a"). BOE (muestra de 2.000 líneas) 360 -> 368 frases exactas.
+"a").

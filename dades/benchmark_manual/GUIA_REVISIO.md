@@ -81,7 +81,6 @@ guía) y `frases`, la lista de frases. Cada frase es un objeto así:
 | `NUM` | numerales y ordinales | vuit → huit |
 | `CONJ_IND`, `CONJ_SUBJ`, `CONJ_IMP`, `CONJ_INF`, `CONJ_PART` | formas verbales: indicativo, subjuntivo, imperativo, infinitivo, participio | sigui → siga, tenir → tindre |
 | `CONJ_ARREL`, `CONJ_ALTRES` | verbos con raíz distinta; formas sin clasificar | sortir → eixir |
-| `PER_A` | "per" + infinitivo → "per a" | per fer → per a fer |
 | `DOS_DUES` | "dues" → "dos" | les dues parts → les dos parts |
 | `INC` | verbos incoativos | ofereix → oferix |
 | `ACC` | acentuación | francès → francés |

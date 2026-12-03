@@ -309,7 +309,6 @@ y `..._resultats_20261021.txt`. Dos medidas:
 | B1/B3 enclíticos "-lo/-los/-ne" tras consonante | 99,6% / 98,9% | 99,8% / 100% | — | **Nada que hacer**: el catalán escrito ya usa las mismas formas ("fer-lo", "fer-ne") |
 | B4 "l'hi/la hi…" → "li'l/li la…" | ~~83,3%~~ (medida inflada, ver B4 abajo) | 100% (n=13) | 62,5% (n=8) | Real, pero **muy poco frecuente** y ambiguo (cuatro lecturas): solo LLM |
 | C1 "a" + artículo → "en" (lugar) | 61,4%* | 58,9%* | 13,9% | **No como regla fija**: depende del significado; candidata a LLM |
-| C2 "per" + infinitivo → "per a" | 91,8% | 94,7% | **96,7%** | **Sí, regla fija** (excepción: "per haver", causal, 100% "per") |
 | C3 relativo "on" sin "a" | 79,7% | 99,6% | **100%** se queda "on" | **Sí: quitar el "a on"** que añade `relatiu_on.py` |
 | C4 "quan" → "en" + infinitivo | 10,8% | 1,1% | 0,4% | **No** |
 | D1 "aquí" → "ací" | 82,7% (aquí 11,8%, ahí 5,5%) | 100% | **100%** (n=25) | **Sí, regla fija** "ací" por defecto ("ahí" es contextual y poco frecuente) |
@@ -321,7 +320,6 @@ conversión alineada (13,9%).
 ### Conclusiones
 
 1. **Regla fija, sin LLM, con evidencia en los dos corpus oficiales:**
-   - **C2**: "per" + infinitivo → "per a" + infinitivo, salvo "per haver".
    - **D1**: "aquí" → "ací".
    - **C3**: "on" se queda sin "a". Eso significa **retirar** el "a on"
      de `cat_val/relatiu_on.py`: solo lo respalda el benchmark de 151
@@ -336,7 +334,7 @@ conversión alineada (13,9%).
    "li'l", muy raro). Lo que de verdad justificaría una capa de LLM en
    cat→val sigue siendo lo que ya se sabía: "aquest" → "este"/"eixe" y el
    modo verbal ambiguo.
-4. **Consecuencia práctica para los benchmarks:** C2 y C3 harán bajar el
+4. **Consecuencia práctica para los benchmarks:** C3 hará bajar el
    benchmark de 151 o gplsi en algunos casos, porque esos corpus tienen un
    estilo distinto del oficial. Habrá que decidir si se prioriza la
    norma oficial (AVL/BOE) sobre esos benchmarks.
@@ -345,8 +343,8 @@ Estado: **medido y documentado, nada implementado todavía**.
 
 ### Reglas definidas a partir de la evidencia (21/10/2026)
 
-Decisión del usuario: implementar en cat→val las tres reglas con
-evidencia fuerte en los corpus oficiales (C2, D1, C3), dejarlas pensadas
+Decisión del usuario: implementar en cat→val las reglas con
+evidencia fuerte en los corpus oficiales (D1, C3), dejarlas pensadas
 para val→cat aunque de momento no se apliquen allí, y razonar aparte B4.
 
 #### D1 — "aquí" → "ací" (dato, no código)
@@ -378,31 +376,6 @@ nuevo**: cat→val "aquí" → "ací" y val→cat "ací" → "aquí". "ahí" (2�
 grado, 5,5% en la AVL, dependiente del contexto) queda fuera: añadirlo
 como segundo candidato exigiría marcar "ací" como `canonica: true` para
 cat→val y solo aportaría val→cat "ahí" → "aquí". Pendiente de decisión.
-
-#### C2 — "per" + infinitivo → "per a" + infinitivo (regla nueva)
-
-Módulo nuevo `traductor/rules/cat_val/per_a_infinitiu.py`. Se convierte
-"per" en "per a" cuando la palabra siguiente es un **infinitivo según
-spaCy** (`VerbForm=Inf`; el catalán de entrada es la lengua que spaCy
-conoce bien) y no es "haver". No usa listas de verbos.
-
-**Justificación:** cumplimiento de "per a" + infinitivo de 91,8% en la
-AVL y 94,7% en el BOE; en el BOE alineado, el catalán "per" + infinitivo
-pasa a "per a" en el 96,7% de los casos. La excepción "per haver"
-(infinitivo compuesto, valor causal: "per haver estat condemnat") se
-mantiene "per" en el 100% (n=29). Coincide con la guía (C2, "regla
-d'or": finalidad o destino → "per a").
-
-**Límites conocidos:** el ~3% restante son verbos que rigen "per"
-("optar per mantenir", "caracteritzar-se per ser") o causales sin
-"haver"; distinguirlos exige entender la frase (candidato a LLM si algún
-día compensa). "per no" + infinitivo ("per a no incórrer") no se toca.
-
-**val→cat:** la dirección inversa ("per a" + infinitivo → "per") **no es
-una regla dialectal sino de estilo**: el catalán del BOE escribe "per",
-el del benchmark de 151 escribe "per a" (27 casos), y la norma catalana
-admite las dos. Si se activa algún día en val→cat, debe ser una opción de
-registro, no un cambio por defecto.
 
 #### C3 — retirar el "a on" (se borra `cat_val/relatiu_on.py`)
 
@@ -494,7 +467,6 @@ otra opción de registro.
 | Regla | ¿Sirve en val→cat? |
 |---|---|
 | D1 | Sí, automáticamente: es un par del diccionario ("ací" → "aquí") |
-| C2 | No por defecto: el catalán admite "per" y "per a" + infinitivo; solo como opción de registro |
 | C3 | Ya existe y es correcta (`val_cat/relatiu_on.py`, "a on" → "on") |
 | B4 | Inverso determinista ("li'l" → "l'hi" en catalán central); a decidir con B4 |
 
@@ -504,9 +476,8 @@ Hecho, con permiso del usuario:
 
 - **D1:** entrada `E1648` en `diccionarios/lexico_general.json`
   ("aquí" → "ací", `fuente: "corpus_oficial"`), sincronizada. Sin código.
-- **C2:** módulo nuevo `cat_val/per_a_infinitiu.py`. Para reconocer el
-  infinitivo se añadió `Token.verb_form` (rasgo `VerbForm` de spaCy). De
-  paso, `pos_tagger.etiqueta()` ahora encuentra los verbos con pronombre
+- Se añadió `Token.verb_form` (rasgo `VerbForm` de spaCy) y
+  `pos_tagger.etiqueta()` ahora encuentra los verbos con pronombre
   enclítico pegado ("fer-ho"), que spaCy parte en dos y antes quedaban sin
   etiqueta.
 - **C3:** borrado `cat_val/relatiu_on.py` (el de val→cat se mantiene).
@@ -516,12 +487,12 @@ Hecho, con permiso del usuario:
 
 | Benchmark cat→val | Antes | Después | Por qué |
 |---|---|---|---|
-| **BOE, muestra de 2.000 líneas** (oficial) | 360 | **368** | C2: 97 frases más cerca de la referencia, 8 más lejos. C3: 15 más cerca, 0 más lejos |
-| Benchmark 151 | 137 | 130 | C3: −9 / +3 (sus textos usan "a on"); C2: −2 ("per fer", "per parlar") |
-| gplsi | 1.524 | 1.486 | C2: ~−42 (su traductor escribe "per" + infinitivo); C3: +7; D1: −2 ("vet aquí", "d'aquí") |
+| **BOE, muestra de 2.000 líneas** (oficial) | 360 | **368** | C3: 15 más cerca, 0 más lejos |
+| Benchmark 151 | 137 | 130 | C3: −9 / +3 (sus textos usan "a on") |
+| gplsi | 1.524 | 1.486 | C3: +7; D1: −2 ("vet aquí", "d'aquí") |
 
 Las bajadas en 151 y gplsi son de estilo, no errores: esos corpus no
-siguen la norma oficial en estos tres puntos. La muestra del BOE quedó
+siguen la norma oficial en estos puntos. La muestra del BOE quedó
 guardada como benchmark nuevo en `dades/boe/benchmarks/benchmark_boe_mostra_2000.json`
 (mismo formato `id`/`occidental`/`oriental`; `dades/` no está en git).
 Nota: el número de frases exactas en el BOE es bajo (~18%) en parte porque

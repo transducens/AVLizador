@@ -58,7 +58,6 @@ FENOMENS = {
     "CONJ_ARREL": "verbs, different root",
     "CONJ_ALTRES": "verbs, other forms",
     "INC": "inchoative verbs (serveix → servix)",
-    "PER_A": "per a + infinitive",
     "ACC": "accent (conèixer → conéixer)",
     "DOS_DUES": "dos / dues agreement",
 }

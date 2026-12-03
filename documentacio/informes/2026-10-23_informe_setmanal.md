@@ -29,9 +29,8 @@
     anteriores, porque esta semana se corrigieron sus referencias para que
     sigan la norma.
 - **Las reglas de la guía de traducción se contrastaron con los textos
-  oficiales (AVL y BOE).** De las reglas de la guía, solo tres se cumplen
-  de verdad en el valenciano oficial ("per a" delante de infinitivo,
-  "ací" en lugar de "aquí" y "on" sin "a"), y son las que se han aplicado.
+  oficiales (AVL y BOE).** De las reglas de la guía, se han aplicado
+  "ací" en lugar de "aquí" y "on" sin "a".
   Las demás se midieron y se descartaron con datos.
 - **Palabras ambiguas resueltas con un modelo de lenguaje pequeño.** Hay
   unas pocas palabras catalanas con dos traducciones posibles según el
