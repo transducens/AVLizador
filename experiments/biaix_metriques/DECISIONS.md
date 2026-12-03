@@ -671,6 +671,53 @@ RESULTADOS.md, sección 6.
 | R6.4 | Criterio 4 | Hay sesgo sin referencia (MetricX `qe`, CometKiwi): **el sesgo está en la métrica**, no en la referencia. Con referencia valenciana, MetricX lo compensa y XCOMET no |
 | R6.5 | A posteriori | Spearman de CA − VA entre métricas: XCOMET ~ CometKiwi XL 0,39 / 0,42; MetricX `ref` ~ `qe` 0,69 / 0,68; resto 0,09-0,33; juez ~0. Misma dirección, frases distintas |
 
+## Prueba 6b — Referencia cruzada: MetricX `ref` y XCOMET-XL (03/12/2026)
+
+Pregunta (de R6.1 y R6.4): MetricX con referencia no castiga el valenciano,
+pero la referencia VA sale de AVLizador y coincide palabra por palabra con la
+hipótesis VA. ¿Es neutra porque la referencia es de la misma variedad? ¿Y
+XCOMET, que sí castiga, castiga también si la referencia es valenciana para
+las dos hipótesis?
+
+Diseño 2 x 2 (hipótesis CA/VA x referencia CA/VA). Las condiciones CA y VA ya
+están puntuadas; se añaden las dos que faltan:
+
+| Condición | Hipótesis | Referencia |
+|---|---|---|
+| CA (ya hecha) | `ca_OPUS` | `ca` |
+| VA (ya hecha) | `va_OPUS` | `va_ref` |
+| **VA_refCA** (nueva) | `va_OPUS` | `ca` |
+| **CA_refVA** (nueva) | `ca_OPUS` | `va_ref` |
+
+| # | Decisión | Quién | Por qué |
+|---|---|---|---|
+| P6b.1 | Las dos condiciones cruzadas, en MetricX `ref` y en XCOMET-XL, tandas A y B | U | Ver si la variedad de la referencia explica la neutralidad de MetricX y cuánto pesa en XCOMET |
+| P6b.2 | MetricX en Abaco (fp32, 3 GPU) y XCOMET en caimán (fp32), como sus condiciones originales (P6.4, prueba 2) | C | Cada métrica en la misma máquina y precisión que las condiciones CA y VA con las que se compara |
+| P6b.3 | `--creuades` en `xcomet.py` y `metricx.py`; salida aparte (`*_creuades.jsonl`) | C | No tocar los ficheros de las pruebas 2 y 6 |
+| P6b.4 | Para MetricX solo el modo `ref` | C | El modo `qe` no ve la referencia: ya está hecho |
+
+**Criterios de lectura (escritos antes de los resultados).** Mismo método que
+la prueba 6 (diferencias emparejadas con IC bootstrap, Wilcoxon, dz; se
+replica si sale en A y B con el mismo signo y el IC sin el 0).
+
+1. **Variedad de la hipótesis con la referencia fija**: CA − VA_refCA
+   (referencia catalana para las dos) y CA_refVA − VA (referencia valenciana
+   para las dos). Es el sesgo «limpio» de la hipótesis, sin que la referencia
+   favorezca a una.
+2. **Efecto de la referencia con la hipótesis fija**: VA − VA_refCA y
+   CA − CA_refVA (cuánto gana cada hipótesis con la referencia de su
+   variedad). Coincidencia = media de las dos.
+3. Lectura prevista para **MetricX**: si CA − VA_refCA > 0 (se replica), su
+   neutralidad en la prueba 6 venía de que la referencia coincidía con la
+   hipótesis VA; si incluye el 0, MetricX `ref` es neutra también con una
+   referencia catalana.
+4. Lectura prevista para **XCOMET**: si CA_refVA − VA > 0 (se replica), XCOMET
+   prefiere el catalán aunque la referencia sea valenciana (el sesgo del modelo
+   pesa más que la referencia); si ≤ 0, la referencia manda y el sesgo de las
+   pruebas 2-3 es menor que el efecto de coincidir con la referencia.
+5. Límite: la referencia VA no es humana; sale de AVLizador sobre la catalana
+   (`va_ref` = AVLizador(`ca`)).
+
 ## Prueba 7 — Jugar con el prompt del juez: etiquetas cruzadas, norma con ejemplos y ejemplos resueltos (03/12/2026)
 
 Petición del usuario (03/12/2026), antes de analizar las pruebas 5 y 6: tres

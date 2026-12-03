@@ -6,6 +6,10 @@ Condicions (les mateixes que el jutge i XCOMET; `xcomet.CONDICIONS`):
     CA: src `en`, mt `ca_OPUS`, ref `ca`
     VA: src `en`, mt `va_OPUS`, ref `va_ref`
 
+Amb `--creuades` (prova 6b) puntua les condicions creuades de
+`xcomet.CREUADES` (VA_refCA, CA_refVA), només en mode ref (el qe no veu la
+referència).
+
 El model híbrid puntua en dos modes amb els mateixos pesos:
 
     ref: "source: {src} candidate: {mt} reference: {ref}"
@@ -36,7 +40,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from xcomet import CONDICIONS, MOSTRA, RESULTATS, mostres
+from xcomet import CONDICIONS, CREUADES, MOSTRA, RESULTATS, mostres
 
 MAX_LONGITUD = 1536  # la de MetricX-24 (README del repositori)
 
@@ -61,14 +65,17 @@ def nota(puntuacio: float) -> float:
     return round(100 - 4 * puntuacio, 4)
 
 
-def nom_eixida(model: str, mode: str, mostra: Path, limit: int | None) -> Path:
+def nom_eixida(model: str, mode: str, mostra: Path, limit: int | None, creuades: bool = False) -> Path:
     """
     >>> nom_eixida("google/metricx-24-hybrid-xl-v2p6", "qe", MOSTRA, None).name
     'metricx_metricx-24-hybrid-xl-v2p6_qe.jsonl'
     >>> nom_eixida("m/x", "ref", Path("mostra_1000_b.jsonl"), 10).name
     'metricx_x_ref_mostra_1000_b_limit10.jsonl'
+    >>> nom_eixida("m/x", "ref", Path("mostra_1000_b.jsonl"), None, creuades=True).name
+    'metricx_x_ref_mostra_1000_b_creuades.jsonl'
     """
     sufix = "" if mostra.name == MOSTRA.name else f"_{mostra.stem}"
+    sufix += "_creuades" if creuades else ""
     sufix += f"_limit{limit}" if limit else ""
     return RESULTATS / f"metricx_{model.split('/')[-1]}_{mode}{sufix}.jsonl"
 
@@ -84,7 +91,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lot", type=int, default=8)
     ap.add_argument("--memoria-gpu", default="7GiB",
                     help="Màxim de pesos per GPU en repartir el model (accelerate)")
+    ap.add_argument("--creuades", action="store_true",
+                    help="Prova 6b: condicions creuades (hipòtesi amb la referència de l'altra varietat), mode ref.")
     args = ap.parse_args(argv)
+    condicions = CREUADES if args.creuades else CONDICIONS
+    if args.creuades:
+        args.modes = ["ref"]
 
     import torch
     import transformers
@@ -114,9 +126,9 @@ def main(argv: list[str] | None = None) -> int:
 
     RESULTATS.mkdir(parents=True, exist_ok=True)
     for mode in args.modes:
-        eixida = nom_eixida(args.model, mode, args.mostra, args.limit)
+        eixida = nom_eixida(args.model, mode, args.mostra, args.limit, args.creuades)
         with eixida.open("w", encoding="utf-8") as fo:
-            for cond in CONDICIONS:
+            for cond in condicions:
                 t = time.time()
                 m = mostres(frases, cond)
                 ids = [tok(entrada(x, mode), max_length=MAX_LONGITUD, truncation=True)["input_ids"][:-1]

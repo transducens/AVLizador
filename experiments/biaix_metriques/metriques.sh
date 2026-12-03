@@ -15,6 +15,7 @@
 #   METRICA=metricx sbatch --gres=gpu:3 metriques.sh              # tanda A (ref + qe)
 #   METRICA=metricx MOSTRA=../../dades/biaix_metriques/mostra_1000_b.jsonl sbatch --gres=gpu:3 metriques.sh
 #   METRICA=cometkiwi sbatch metriques.sh                         # wmt22, fp32, 1 GPU
+#   METRICA=metricx CREUADES=1 sbatch --gres=gpu:3 metriques.sh   # prova 6b: referència creuada (ref)
 #   METRICA=cometkiwi MODEL=Unbabel/wmt23-cometkiwi-da-xl PRECISIO=fp16 sbatch metriques.sh
 #
 #SBATCH --job-name=biaix_metriques
@@ -42,7 +43,7 @@ OPCIONS=(${LIMIT:+--limit "$LIMIT"} ${MOSTRA:+--mostra "$MOSTRA"} ${MODEL:+--mod
 case "$METRICA" in
     metricx)
         git -C "$HOME/metricx" log -1 --format='MetricX: %h %cd'
-        "$PY" metricx.py "${OPCIONS[@]}" ${MODES:+--modes $MODES} ;;
+        "$PY" metricx.py "${OPCIONS[@]}" ${MODES:+--modes $MODES} ${CREUADES:+--creuades} ;;
     cometkiwi)
         "$PY" cometkiwi.py "${OPCIONS[@]}" --precisio "${PRECISIO:-fp32}" ;;
     *) echo "METRICA desconeguda: $METRICA" >&2; exit 1 ;;

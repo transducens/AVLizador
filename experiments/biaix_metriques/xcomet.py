@@ -7,13 +7,20 @@ Condicions (les mateixes que el jutge):
     CA: src `en`, mt `ca_OPUS`, ref `ca`
     VA: src `en`, mt `va_OPUS`, ref `va_ref`
 
+Condicions creuades (prova 6b, `--creuades`): la mateixa hipòtesi amb la
+referència de l'altra varietat, per a completar el disseny 2 x 2 (hipòtesi
+CA/VA x referència CA/VA):
+
+    VA_refCA: src `en`, mt `va_OPUS`, ref `ca`
+    CA_refVA: src `en`, mt `ca_OPUS`, ref `va_ref`
+
 Cada segment es puntua per separat (XCOMET no barreja segments dins d'un
 lot). Es guarda la nota (0-100) i els trossos d'error que marca XCOMET-XL.
 
-Eixida (fora de git; G8): `dades/biaix_metriques/resultats/xcomet_<model>.jsonl`.
+Eixida (fora de git; G8): `dades/biaix_metriques/resultats/xcomet_<model>[_creuades].jsonl`.
 
 Ús (en caimán, venv ~/venvs/comet; vore xcomet.sh):
-    python xcomet.py [--limit 10] [--precisio fp32]
+    python xcomet.py [--limit 10] [--precisio fp32] [--creuades]
 """
 from __future__ import annotations
 
@@ -28,14 +35,18 @@ ARREL = Path(__file__).resolve().parents[2]
 MOSTRA = ARREL / "dades" / "biaix_metriques" / "mostra_1000.jsonl"
 RESULTATS = ARREL / "dades" / "biaix_metriques" / "resultats"
 CONDICIONS = {"CA": ("ca_OPUS", "ca"), "VA": ("va_OPUS", "va_ref")}
+CREUADES = {"VA_refCA": ("va_OPUS", "ca"), "CA_refVA": ("ca_OPUS", "va_ref")}
+TOTES = CONDICIONS | CREUADES
 
 
 def mostres(frases: list[dict], cond: str) -> list[dict]:
     """
     >>> mostres([{"en": "e", "ca": "r", "ca_OPUS": "h", "va_ref": "vr", "va_OPUS": "vh"}], "VA")
     [{'src': 'e', 'mt': 'vh', 'ref': 'vr'}]
+    >>> mostres([{"en": "e", "ca": "r", "ca_OPUS": "h", "va_ref": "vr", "va_OPUS": "vh"}], "VA_refCA")
+    [{'src': 'e', 'mt': 'vh', 'ref': 'r'}]
     """
-    hyp, ref = CONDICIONS[cond]
+    hyp, ref = TOTES[cond]
     return [{"src": f["en"], "mt": f[hyp], "ref": f[ref]} for f in frases]
 
 
@@ -46,7 +57,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--precisio", choices=["fp32", "fp16", "bf16"], default="fp32")
     ap.add_argument("--lot", type=int, default=16)
+    ap.add_argument("--creuades", action="store_true",
+                    help="Prova 6b: només les condicions creuades (hipòtesi amb la referència de l'altra varietat).")
     args = ap.parse_args(argv)
+    condicions = CREUADES if args.creuades else CONDICIONS
 
     import torch
     from comet import download_model, load_from_checkpoint
@@ -65,10 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     RESULTATS.mkdir(parents=True, exist_ok=True)
     # Una mostra distinta de la per defecte va al seu fitxer (no xafa l'altre).
     sufix = "" if args.mostra.name == MOSTRA.name else f"_{args.mostra.stem}"
+    sufix += "_creuades" if args.creuades else ""
     sufix += (f"_limit{args.limit}" if args.limit else "")
     eixida = RESULTATS / f"xcomet_{args.model.split('/')[-1]}{sufix}.jsonl"
     with eixida.open("w", encoding="utf-8") as fo:
-        for cond in CONDICIONS:
+        for cond in condicions:
             t = time.time()
             m = mostres(frases, cond)
             pred = model.predict(m, batch_size=args.lot, gpus=1, progress_bar=False)
