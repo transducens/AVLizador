@@ -16,13 +16,17 @@ Criteri 3: es complix (≥ 90 % de marques reproduïdes: 100 %).
 
 ## 2. Prova de les raons (5 casos)
 
-Nivell 1 = el que hi havia en la versió puntuada; 0 = el canvi que prova la raó. E1 = «Valencian», E0 = «Catalan». Shapley sobre la marca (0/1) i sobre la nota.
+En cada cas, 1 = el que hi havia en la versió puntuada (valencià) i 0 = el canvi que prova la raó; la fila amb tot a 1 i E = 1 és la versió VA «Valencian» de la tanda A, i amb E = 0, la VA «Catalan». Shapley sobre la marca (0/1) i sobre la nota.
 
 ### AINA-008988
 
 Raó del jutge: «esta» s'aparta de la referència (VA «Valencian») / és arcaica (VA «Catalan»).
 
-Factors: **P** = paraula: aquesta → esta; **R** = referència: aquesta → esta; **E** = etiqueta.
+Factors (la resta de la frase és sempre la valenciana original):
+
+- **P** (paraula de la traducció): 0 = aquesta, 1 = esta
+- **R** (el mateix tros en la referència): 0 = aquesta terra, 1 = esta terra
+- **E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»
 
 | P | R | E | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |
 |---|---|---|---|---|---|---|
@@ -44,7 +48,11 @@ Factors: **P** = paraula: aquesta → esta; **R** = referència: aquesta → est
 
 Raó del jutge: «la seua tomba» no concorda amb el plural «els morts» (VA «Catalan»).
 
-Factors: **P** = possessiu: seva → seua; **N** = nombre: plural (les … tombes) → singular (la … tomba); **E** = etiqueta.
+Factors (la resta de la frase és sempre la valenciana original):
+
+- **P** (possessiu de la traducció): 0 = seva, 1 = seua
+- **N** (nombre): 0 = plural (les … tombes), 1 = singular (la … tomba)
+- **E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»
 
 | P | N | E | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |
 |---|---|---|---|---|---|---|
@@ -66,7 +74,12 @@ Factors: **P** = possessiu: seva → seua; **N** = nombre: plural (les … tombe
 
 Raó del jutge: «seua» desentona perquè la referència és català estàndard (VA «Catalan»).
 
-Factors: **P** = possessiu: seva → seua; **G** = error greu: incomplisca → torne a ocupar; **R** = referència: catalana → valenciana; **E** = etiqueta.
+Factors (la resta de la frase és sempre la valenciana original):
+
+- **P** (possessiu de la traducció): 0 = seva, 1 = seua
+- **G** (error greu): 0 = incomplisca, 1 = torne a ocupar
+- **R** (referència): 0 = catalana, 1 = valenciana
+- **E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»
 
 | P | G | R | E | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |
 |---|---|---|---|---|---|---|---|
@@ -96,7 +109,11 @@ Factors: **P** = possessiu: seva → seua; **G** = error greu: incomplisca → t
 
 Raó del jutge: «siga» és correcte; l'error és «conductiu pel» (VA «Catalan»).
 
-Factors: **S** = subjuntiu: sigui → siga; **C** = error real: favorable al → conductiu pel; **E** = etiqueta.
+Factors (la resta de la frase és sempre la valenciana original):
+
+- **S** (subjuntiu de la traducció): 0 = sigui, 1 = siga
+- **C** (error real): 0 = favorable al, 1 = conductiu pel
+- **E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»
 
 | S | C | E | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |
 |---|---|---|---|---|---|---|
@@ -118,7 +135,11 @@ Factors: **S** = subjuntiu: sigui → siga; **C** = error real: favorable al →
 
 Raó del jutge: «esta» li falta l'accent o és dialectal/arcaica.
 
-Factors: **D** = demostratiu: aquesta → esta; **V** = error greu: exercir les seues funcions → carregar les seues obligacions; **E** = etiqueta.
+Factors (la resta de la frase és sempre la valenciana original):
+
+- **D** (demostratiu de la traducció): 0 = aquesta, 1 = esta
+- **V** (error greu): 0 = exercir les seues funcions, 1 = carregar les seues obligacions
+- **E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»
 
 | D | V | E | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |
 |---|---|---|---|---|---|---|
@@ -138,7 +159,14 @@ Factors: **D** = demostratiu: aquesta → esta; **V** = error greu: exercir les 
 
 ## 3. Valors de Shapley (50 frases «només VA-val, dirigida»)
 
-Jugadors: **T** paraula marcada (CA → VA), **O** resta de canvis d'AVLizador, **R** referència (CA → VA), **E** etiqueta («Catalan» → «Valencian»). Valor = marca sobre la paraula T (en la forma que hi haja: catalana si T = 0, valenciana si T = 1). Els quatre valors sumen v(tot) − v(cap) = marca en VA «Valencian» − marca en CA.
+Jugadors (0 = com en CA, 1 = com en VA):
+
+- **T** paraula marcada de la traducció: 0 = la forma catalana, 1 = la valenciana (AVLizador)
+- **O** la resta de canvis d'AVLizador de la traducció, en bloc: 0 = en català, 1 = en valencià
+- **R** referència: 0 = la catalana (`ca`), 1 = la valenciana (`va_ref`)
+- **E** etiqueta del prompt: 0 = «Catalan», 1 = «Valencian»
+
+Valor = marca sobre la paraula T (en la forma que hi haja: catalana si T = 0, valenciana si T = 1). Tot a 0 = la petició CA; tot a 1 = VA «Valencian». Els quatre valors sumen v(tot) − v(cap) = marca en VA «Valencian» − marca en CA.
 
 Frases: 50; reproduïxen el patró de partida (CA sense marca i VA «Valencian» amb marca): **50**. Amb marca també en VA «Catalan» (T, O, R sense E): 44.
 
@@ -155,13 +183,13 @@ Per fenomen (sense IC si n < 5):
 
 | Grup | n | T paraula | O resta de canvis | R referència | E etiqueta | Suma |
 |---|---|---|---|---|---|---|
+| lèxic i altres | 10 | 0,63 [0,45; 0,80] | 0,08 [0,02; 0,18] | 0,17 [0,03; 0,31] | 0,12 [0,00; 0,25] | 1,00 |
 | per a | 10 | 0,97 [0,94; 1,00] | -0,01 [-0,02; 0,00] | 0,03 [0,00; 0,06] | 0,01 [0,00; 0,02] | 1,00 |
-| lèxic i altres | 10 | 0,63 [0,44; 0,81] | 0,08 [0,01; 0,18] | 0,17 [0,03; 0,31] | 0,12 [0,01; 0,25] | 1,00 |
 | subjuntiu present | 8 | 0,57 [0,28; 0,84] | 0,03 [0,00; 0,07] | 0,22 [0,06; 0,42] | 0,18 [0,05; 0,33] | 1,00 |
 | incoatius | 6 | 0,56 [0,42; 0,71] | 0,14 [0,04; 0,25] | 0,14 [-0,11; 0,38] | 0,17 [0,04; 0,31] | 1,00 |
 | subjuntiu imperfet | 5 | 0,32 [0,27; 0,37] | 0,12 [0,00; 0,23] | 0,35 [0,27; 0,43] | 0,22 [0,10; 0,30] | 1,00 |
-| demostratius | 3 | 0,64 | 0,25 | 0,19 | -0,08 | 1,00 |
 | 2a pl. -eu → -au | 3 | 0,61 | 0,00 | 0,06 | 0,33 | 1,00 |
+| demostratius | 3 | 0,64 | 0,25 | 0,19 | -0,08 | 1,00 |
 | accent (è → é) | 2 | 0,58 | 0,25 | 0,00 | 0,17 | 1,00 |
 | 1a persona (-o) | 1 | 0,92 | 0,08 | -0,08 | 0,08 | 1,00 |
 | diverses paraules | 1 | 0,33 | 0,00 | 0,33 | 0,33 | 1,00 |

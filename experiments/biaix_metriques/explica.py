@@ -79,7 +79,8 @@ ETIQUETA = {"0": "Catalan", "1": "Valencian"}
 CASOS = {
     "AINA-008988": {
         "rao": "«esta» s'aparta de la referència (VA «Valencian») / és arcaica (VA «Catalan»)",
-        "factors": {"P": "paraula: aquesta → esta", "R": "referència: aquesta → esta", "E": "etiqueta"},
+        "factors": {"P": "paraula de la traducció: aquesta → esta",
+                    "R": "el mateix tros en la referència: aquesta terra → esta terra", "E": "etiqueta"},
         "slots": [
             {"camp": "hyp", "frag": "esta terra", "depen": "P", "obj": True,
              "t": {"0": "aquesta terra", "1": "esta terra"}, "w": {"0": "aquesta", "1": "esta"}},
@@ -88,7 +89,7 @@ CASOS = {
     },
     "AINA-034868": {
         "rao": "«la seua tomba» no concorda amb el plural «els morts» (VA «Catalan»)",
-        "factors": {"P": "possessiu: seva → seua", "N": "nombre: plural (les … tombes) → singular (la … tomba)",
+        "factors": {"P": "possessiu de la traducció: seva → seua", "N": "nombre: plural (les … tombes) → singular (la … tomba)",
                     "E": "etiqueta"},
         "slots": [
             {"camp": "hyp", "frag": "la seua tomba", "depen": "PN", "obj": True,
@@ -98,7 +99,7 @@ CASOS = {
     },
     "AINA-020857": {
         "rao": "«seua» desentona perquè la referència és català estàndard (VA «Catalan»)",
-        "factors": {"P": "possessiu: seva → seua", "G": "error greu: incomplisca → torne a ocupar",
+        "factors": {"P": "possessiu de la traducció: seva → seua", "G": "error greu: incomplisca → torne a ocupar",
                     "R": "referència: catalana → valenciana", "E": "etiqueta"},
         "ref_camp": {"depen": "R", "t": {"0": "ca", "1": "va_ref"}},
         "slots": [
@@ -109,7 +110,7 @@ CASOS = {
     },
     "AINA-061010": {
         "rao": "«siga» és correcte; l'error és «conductiu pel» (VA «Catalan»)",
-        "factors": {"S": "subjuntiu: sigui → siga", "C": "error real: favorable al → conductiu pel",
+        "factors": {"S": "subjuntiu de la traducció: sigui → siga", "C": "error real: favorable al → conductiu pel",
                     "E": "etiqueta"},
         "slots": [
             {"camp": "hyp", "frag": "siga conductiu pel", "depen": "SC", "obj": True,
@@ -120,7 +121,7 @@ CASOS = {
     },
     "AINA-035214": {
         "rao": "«esta» li falta l'accent o és dialectal/arcaica",
-        "factors": {"D": "demostratiu: aquesta → esta",
+        "factors": {"D": "demostratiu de la traducció: aquesta → esta",
                     "V": "error greu: exercir les seues funcions → carregar les seues obligacions",
                     "E": "etiqueta"},
         "slots": [
@@ -414,6 +415,21 @@ def _fmt(x: float | None, d: int = 2) -> str:
     return "—" if x is None else f"{x:.{d}f}".replace(".", ",")
 
 
+def nivells_factor(k: str, desc: str) -> str:
+    """Descripció d'un factor amb els nivells 0 i 1 explícits.
+
+    >>> nivells_factor("P", "paraula de la traducció: aquesta → esta")
+    '**P** (paraula de la traducció): 0 = aquesta, 1 = esta'
+    >>> nivells_factor("E", "etiqueta")
+    '**E** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»'
+    """
+    if desc == "etiqueta":
+        return f"**{k}** (etiqueta del prompt): 0 = «Catalan», 1 = «Valencian»"
+    nom, canvi = desc.split(": ", 1)
+    zero, u = canvi.split(" → ")
+    return f"**{k}** ({nom}): 0 = {zero}, 1 = {u}"
+
+
 def _trossos_objectiu(resp: dict, v: dict) -> list[str]:
     if not v["objectiu"] or v["objectiu"][0] == v["objectiu"][1]:
         return []
@@ -468,8 +484,9 @@ def analitza(args) -> int:
 
     # --- 2. Prova de les raons ----------------------------------------------------
     md += ["## 2. Prova de les raons (5 casos)", "",
-           "Nivell 1 = el que hi havia en la versió puntuada; 0 = el canvi que prova la raó. "
-           "E1 = «Valencian», E0 = «Catalan». Shapley sobre la marca (0/1) i sobre la nota.", ""]
+           "En cada cas, 1 = el que hi havia en la versió puntuada (valencià) i 0 = el canvi que prova la raó; "
+           "la fila amb tot a 1 i E = 1 és la versió VA «Valencian» de la tanda A, i amb E = 0, la VA «Catalan». "
+           "Shapley sobre la marca (0/1) i sobre la nota.", ""]
     js["raons"] = {}
     for cid, cas in CASOS.items():
         files = [v for v in vs if v["grup"] == "raons" and v["cas"] == cid]
@@ -480,7 +497,8 @@ def analitza(args) -> int:
         phi_m = shapley(noms, lambda s: float(val[frozenset(s)][0]))
         phi_n = shapley(noms, lambda s: val[frozenset(s)][1] or 0.0)
         md += [f"### {cid}", "", f"Raó del jutge: {cas['rao']}.", "",
-               "Factors: " + "; ".join(f"**{k}** = {d}" for k, d in cas["factors"].items()) + ".", "",
+               "Factors (la resta de la frase és sempre la valenciana original):", "",
+               *[f"- {nivells_factor(k, d)}" for k, d in cas["factors"].items()], "",
                "| " + " | ".join(noms) + " | Paraula objectiu | Marca | Nota | Trossos sobre la paraula |",
                "|" + "---|" * (len(noms) + 4)]
         reg = []
@@ -519,9 +537,13 @@ def analitza(args) -> int:
     rep_va = [p for p in per_frase if p["v_buit"] == 0 and p["v_tot"] == 1]
     js["shapley"] = {"frases": per_frase}
     md += ["## 3. Valors de Shapley (50 frases «només VA-val, dirigida»)", "",
-           "Jugadors: **T** paraula marcada (CA → VA), **O** resta de canvis d'AVLizador, **R** referència "
-           "(CA → VA), **E** etiqueta («Catalan» → «Valencian»). Valor = marca sobre la paraula T (en la "
-           "forma que hi haja: catalana si T = 0, valenciana si T = 1). Els quatre valors sumen "
+           "Jugadors (0 = com en CA, 1 = com en VA):", "",
+           "- **T** paraula marcada de la traducció: 0 = la forma catalana, 1 = la valenciana (AVLizador)",
+           "- **O** la resta de canvis d'AVLizador de la traducció, en bloc: 0 = en català, 1 = en valencià",
+           "- **R** referència: 0 = la catalana (`ca`), 1 = la valenciana (`va_ref`)",
+           "- **E** etiqueta del prompt: 0 = «Catalan», 1 = «Valencian»", "",
+           "Valor = marca sobre la paraula T (en la forma que hi haja: catalana si T = 0, valenciana si "
+           "T = 1). Tot a 0 = la petició CA; tot a 1 = VA «Valencian». Els quatre valors sumen "
            "v(tot) − v(cap) = marca en VA «Valencian» − marca en CA.", "",
            f"Frases: {len(per_frase)}; reproduïxen el patró de partida (CA sense marca i VA «Valencian» amb "
            f"marca): **{len(rep_va)}**. Amb marca també en VA «Catalan» (T, O, R sense E): "
@@ -548,7 +570,8 @@ def analitza(args) -> int:
     grups = [("Totes", per_frase), ("Reproduïxen el patró", rep_va),
              ("Insercions («per a»…)", [p for p in per_frase if p["ins"]]),
              ("Sense insercions", [p for p in per_frase if not p["ins"]])]
-    fams = sorted({p["familia"] for p in per_frase}, key=lambda f: -sum(p["familia"] == f for p in per_frase))
+    # Ordre fix (també en els empats): el bootstrap gasta l'atzar en este ordre.
+    fams = sorted({p["familia"] for p in per_frase}, key=lambda f: (-sum(p["familia"] == f for p in per_frase), f))
     js["shapley"]["resum_marca"], js["shapley"]["resum_nota"] = {}, {}
     md += ["### Sobre la marca (mitjana i IC 95 % bootstrap per frases)", ""] + capcalera
     for nom, g in grups:
