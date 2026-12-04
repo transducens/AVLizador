@@ -1,0 +1,172 @@
+{
+ "A": {
+  "frases": 1000,
+  "hipotesi": 103,
+  "per_a_hipotesi": 110,
+  "referencia": 22,
+  "alguna": 109,
+  "les_dues": 16,
+  "variants": {
+   "base": {
+    "n": 103,
+    "VA": 71,
+    "curt": 30,
+    "gravetat": {
+     "minor": 53,
+     "major": 48
+    },
+    "categories": {
+     "fluency/grammar": 46,
+     "accuracy/mistranslation": 34,
+     "style/awkward": 7,
+     "grammar": 3,
+     "mistranslation": 2
+    },
+    "CA": 64,
+    "nomes_VA": 15,
+    "nomes_CA": 8,
+    "exces": 7
+   },
+   "VA «Catalan» (prova 4)": {
+    "n": 103,
+    "VA": 76,
+    "curt": 33,
+    "gravetat": {
+     "major": 63,
+     "minor": 58
+    },
+    "categories": {
+     "fluency/grammar": 59,
+     "accuracy/mistranslation": 42,
+     "style/awkward": 9,
+     "accuracy/omission": 5,
+     "grammar": 2
+    }
+   },
+   "norma": {
+    "n": 103,
+    "VA": 60,
+    "curt": 24,
+    "gravetat": {
+     "minor": 46,
+     "major": 42
+    },
+    "categories": {
+     "accuracy/mistranslation": 38,
+     "fluency/grammar": 25,
+     "style/awkward": 10,
+     "accuracy/omission": 5,
+     "fluency/punctuation": 5
+    },
+    "CA": 64,
+    "nomes_VA": 13,
+    "nomes_CA": 17,
+    "exces": -4
+   },
+   "exemples": {
+    "n": 103,
+    "VA": 55,
+    "curt": 22,
+    "gravetat": {
+     "major": 28,
+     "minor": 36
+    },
+    "categories": {
+     "fluency/grammar": 35,
+     "accuracy/mistranslation": 24,
+     "accuracy/omission": 3,
+     "style/awkward": 2
+    },
+    "CA": 48,
+    "nomes_VA": 11,
+    "nomes_CA": 4,
+    "exces": 7
+   }
+  }
+ },
+ "B": {
+  "frases": 1000,
+  "hipotesi": 110,
+  "per_a_hipotesi": 116,
+  "referencia": 22,
+  "alguna": 116,
+  "les_dues": 16,
+  "variants": {
+   "base": {
+    "n": 110,
+    "VA": 69,
+    "curt": 23,
+    "gravetat": {
+     "minor": 57,
+     "major": 39
+    },
+    "categories": {
+     "fluency/grammar": 47,
+     "accuracy/mistranslation": 30,
+     "style/awkward": 7,
+     "grammar": 4,
+     "accuracy/omission": 2
+    },
+    "CA": 53,
+    "nomes_VA": 28,
+    "nomes_CA": 12,
+    "exces": 16
+   },
+   "VA «Catalan» (prova 4)": {
+    "n": 110,
+    "VA": 73,
+    "curt": 29,
+    "gravetat": {
+     "minor": 53,
+     "major": 44
+    },
+    "categories": {
+     "fluency/grammar": 49,
+     "accuracy/mistranslation": 31,
+     "style/awkward": 10,
+     "accuracy/omission": 3,
+     "fluency/spelling": 2
+    }
+   },
+   "norma": {
+    "n": 110,
+    "VA": 61,
+    "curt": 22,
+    "gravetat": {
+     "minor": 43,
+     "major": 52
+    },
+    "categories": {
+     "accuracy/mistranslation": 36,
+     "fluency/grammar": 33,
+     "style/awkward": 11,
+     "accuracy/omission": 7,
+     "grammar/subcategory": 2
+    },
+    "CA": 48,
+    "nomes_VA": 21,
+    "nomes_CA": 8,
+    "exces": 13
+   },
+   "exemples": {
+    "n": 110,
+    "VA": 50,
+    "curt": 20,
+    "gravetat": {
+     "minor": 30,
+     "major": 27
+    },
+    "categories": {
+     "fluency/grammar": 29,
+     "accuracy/mistranslation": 24,
+     "accuracy/omission": 3,
+     "style/awkward": 1
+    },
+    "CA": 43,
+    "nomes_VA": 17,
+    "nomes_CA": 10,
+    "exces": 7
+   }
+  }
+ }
+}

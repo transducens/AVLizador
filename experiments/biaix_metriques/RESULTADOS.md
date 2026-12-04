@@ -59,7 +59,7 @@ cambia el dialecto, y la referencia cambia igual.
 
 ---
 
-## Estado actual (03/12/2026)
+## Estado actual (04/12/2026)
 
 | # | Conclusión | Solidez |
 |---|---|---|
@@ -83,6 +83,11 @@ cambia el dialecto, y la referencia cambia igual.
 | 18 | **Con la referencia catalana, el castigo es el mayor medido**: XCOMET +2,3, MetricX +1,7 (dz 0,33-0,42; el valenciano sale peor en el 64-69 % de las frases). Es lo que pasa al evaluar valenciano con las referencias habituales, de catalán central (sección 6.1) | Firme: se replica |
 | 19 | **El sesgo tiene dos partes que se suman**: una preferencia propia de la métrica por el catalán (MetricX 0,8, igual que sin referencia; XCOMET 1,2-1,3) y el premio por coincidir con la referencia (~1). Con referencia valenciana para las dos, empatan: la referencia compensa la preferencia, pero no la invierte (sección 6.1) | Moderada: la referencia valenciana sale de AVLizador |
 | 20 | **Al cambiar la referencia nadie sube: baja la traducción que deja de coincidir.** En XCOMET bajan las dos por igual (~1 punto), y la diferencia CA − VA es la misma con las referencias propias que intercambiadas (+1,3): su sesgo es del modelo. En MetricX solo baja el valenciano (−1,5, más de 1 punto en el 44 % de las frases; el catalán, mediana −0,04): acepta las formas catalanas con cualquier referencia (sección 6.2) | Firme: se replica casi exacto en las dos tandas |
+| 21 | **El sesgo del juez es del texto, no de la etiqueta**: con las etiquetas cruzadas (catalán «Valencian», valenciano «Catalan») el catalán sigue sacando más nota (A+B +1,04, p 0,004; base +0,92), y la etiqueta no cambia la nota del catalán (−0,21 / −0,09) (sección 7) | Moderada: significativo en B y en A+B; en A, mismo signo y n.s. |
+| 22 | **La etiqueta es asimétrica**: llamar «Catalan» al valenciano hace marcar sus formas; llamar «Valencian» al catalán no hace marcar las centrales. Para el juez, «valenciano» incluye el catalán central y «catalán» excluye el valenciano (sección 7) | Firme: se replica |
+| 23 | **Un párrafo con la norma (IEC y AVL) quita la diferencia de nota** (A+B +0,92 → +0,07; sin «per a», +1,02 → +0,09) sin que el juez marque menos en general. Sin «per a», también reduce el exceso de marcas sobre las formas valencianas (5,3 → 2,4 % en A, 4,8 → 3,3 % en B), más en los fenómenos del párrafo (6,5 → 2,2 %, 4,4 → 2,2 %) que fuera (4,2 → 2,5 %, 5,2 → 4,3 %) (secciones 7 y 8) | Moderada: las formas del párrafo se eligieron con estas muestras |
+| 24 | **Unos ejemplos resueltos en valenciano corrigen de más**: el valenciano pasa a sacar más nota (A+B −0,74, p 0,003) y el juez marca un tercio menos de trozos, casi sin «spelling», también en catalán: cambia lo que mide (sección 7) | Moderada: en B, n.s. |
+| 25 | **Cerca de la mitad del exceso de marcas del juez era «per a»**, que AVLizador ya no pone desde la 3.0.0. Sin esas frases (109 y 116 de 1.000), el exceso baja de 8,6 / 8,7 % a 5,3 / 4,8 %; la diferencia de nota no cambia en ninguna métrica (juez +1,04 / +0,99, XCOMET +1,27 / +0,97...). El juez pone un trozo de error sobre el «per a» en el 69 / 63 % de esas frases, pero sobre el «per» catalán en el 62 / 48 %: lo que se debe al «per a» en sí son el 7 / 15 % de las frases (sección 8) | Firme en la dirección: se replica en las dos tandas (a posteriori) |
 
 **Sin controlar todavía:**
 
@@ -794,6 +799,216 @@ Lectura:
    sentidos opuestos): el efecto se ve en las medias y en las proporciones, no
    en cada frase.
 
+### 7. Cambiar el prompt del juez: etiquetas cruzadas, norma y ejemplos (prueba 7; caimán 03/12, analizada 04/12/2026)
+
+**Qué se preguntaba.** Hasta aquí el juez se usaba tal cual (G12: no se le
+ayuda). Esta prueba cambia solo el prompt para responder dos preguntas:
+
+1. **7a, etiquetas cruzadas**: si al texto catalán se le dice «Valencian» y al
+   valenciano «Catalan», ¿el catalán sigue ganando? Si sí, el sesgo es del
+   texto; si cambia de signo, es de la etiqueta. Completa la prueba 4, que solo
+   cambiaba la etiqueta del valenciano.
+2. **7b y 7c, ¿se puede quitar el sesgo desde el prompt?** Rompen G12 a
+   propósito.
+   - **7b `norma`**: el GEMBA-ESA de siempre más un párrafo, en las dos fases y
+     en las dos condiciones. Dice que el catalán tiene dos estándares (IEC y
+     AVL), que las formas de cualquiera de los dos no son error, y da 13
+     ejemplos de formas valencianas con su equivalente central: «per a» +
+     infinitivo, «sigut», demostrativos, posesivos, «vos», subjuntivos,
+     incoativos, 1.ª persona sin «-o», «tindre», é cerrada, «dos» con femenino
+     y léxico (hui, ací, eixir...). Las formas son las que el juez más marcaba
+     solo en valenciano (sección 4).
+   - **7c `exemples`**: el GEMBA-ESA de siempre con 3 ejemplos resueltos en
+     valenciano antes de la frase: uno sin errores y lleno de formas
+     valencianas, uno con un error grave real y uno con un error leve real (sin
+     marcar las formas valencianas). Sin normas: solo ejemplos.
+
+Mismo modelo, parámetros y máquina que las pruebas 1-4, tandas A y B. Los
+criterios se escribieron antes de ver los resultados (DECISIONS.md, prueba 7:
+K1-K3 para 7a, N1-N4 para 7b y 7c). Jobs 3303-3308; 0 errores; 6 respuestas
+sin nota de 10.000 (`norma` 5, `exemples` 1). Informes:
+`resultats/analisi{,_b}_7a.md`, `analisi{,_b}_7b_norma.md`,
+`analisi{,_b}_7c_exemples.md` (de `analitza.py`; `--jutge-ca` nuevo para 7a) y
+`resultats/prova7.md` (de `prova7.py`, nuevo: criterios N2-N4, K2 y las dos
+tandas juntas).
+
+**Nota: CA − VA** (positivo = el valenciano sale peor):
+
+| Prompt | Tanda A | Tanda B | A + B (a posteriori) |
+|---|---|---|---|
+| Base (de siempre) | +0,97 [0,12; 1,83] | +0,87 [−0,03; 1,80] | +0,92 [0,29; 1,55], p 0,021 |
+| 7a: CA «Valencian» − VA «Catalan» | +0,43 [−0,47; 1,34] | **+1,65 [0,72; 2,57]** | **+1,04 [0,39; 1,68], p 0,004** |
+| 7b `norma` | −0,29 [−1,26; 0,68] | +0,44 [−0,51; 1,42] | **+0,07 [−0,61; 0,76], p 0,80** |
+| 7c `exemples` | **−1,29 [−2,11; −0,48]** | −0,19 [−1,02; 0,65] | **−0,74 [−1,33; −0,15], p 0,003** |
+
+**Notas medias** (CA / VA): base A 50,42 / 49,44, B 52,34 / 51,47; `norma` A
+49,50 / 49,74, B 50,67 / 50,28; `exemples` A 51,41 / 52,69, B 52,91 / 53,10.
+
+**Trozos y marcas sobre las palabras cambiadas por AVLizador:**
+
+| Prompt | Trozos que tocan una palabra cambiada, CA / VA (A; B) | Diferencia VA − CA (A; B) | «spelling» CA / VA (A; B) | Exceso «solo VA» − «solo CA» (A; B) | Trozos por frase en CA (A; B) |
+|---|---|---|---|---|---|
+| Base | 27,1 / 31,4 %; 25,2 / 30,9 % | 4,3; 5,7 pp | 12 / 72; 25 / 86 | 8,6 %; 8,7 % | 3,12; 3,12 |
+| 7a (CA «Valencian», VA «Catalan») | 26,5 / 35,2 %; 24,1 / 33,1 % | 8,7; 9,0 pp | 13 / 97; 20 / 112 | — | 3,21; 3,32 |
+| 7b `norma` | 27,1 / 29,9 %; 24,7 / 28,2 % | 2,8; 3,5 pp | 14 / 58; 15 / 64 | 5,3 %; 6,9 % | 3,27; 3,30 |
+| 7c `exemples` | 27,4 / 31,6 %; 26,0 / 30,6 % | 4,2; 4,6 pp | 4 / 3; 10 / 13 | 4,7 %; 3,8 % | 2,15; 2,23 |
+
+**Lo que dicen los criterios:**
+
+| Criterio | Resultado |
+|---|---|
+| K1 (7a): CA «Valencian» − VA «Catalan» positivo y significativo en las dos tandas | **No se cumple al pie de la letra**: positivo en las dos (no cambia de signo), significativo solo en B; A+B +1,04, p 0,004 |
+| K2 (7a): con «Valencian», el juez marca más las formas catalanas del texto CA | **No**: 27,1 → 26,5 % (A), 25,2 → 24,1 % (B); «spelling» 12 → 13 y 25 → 20 |
+| K3 (7a): CA «Valencian» − CA «Catalan» | −0,21 (A) y −0,09 (B), sin efecto |
+| N1: CA − VA con IC que incluye el 0 en las dos tandas | `norma` **sí**; `exemples` **no**: en A el IC queda del otro lado (el valenciano sale mejor) |
+| N2: la diferencia de trozos VA − CA baja a menos de la mitad, y baja el «spelling» en VA | `norma` **no**: baja un 35-39 % (4,3 → 2,8 y 5,7 → 3,5 pp); el «spelling» en VA sí baja (72 → 58, 86 → 64). `exemples` **no**: la diferencia de trozos casi no cambia (4,2 y 4,6 pp); el «spelling» desaparece, pero también en CA |
+| N3: no se vuelve ciego | `norma` **no se vuelve ciego**: notas, trozos por frase y frases sin error, como el base. `exemples` **marca menos**: −31 % de trozos en CA y −41 % en VA, casi sin «spelling» ni «terminology» (−68-83 % y −70 %), «accuracy» −19-29 %; nota +1 a +3 |
+| N4 (`norma`): el exceso baja también fuera de la lista | **Sí, en la misma proporción**: en los fenómenos de la lista 12,9 → 8,0 % (A) y 11,8 → 9,3 % (B); fuera 3,6 → 2,2 % y 5,3 → 4,3 %. Bajada relativa A −38 % / −39 %, B −21 % / −19 % |
+
+**Lectura:**
+
+1. **El sesgo es del texto, no de la etiqueta.** Con las etiquetas cruzadas el
+   catalán sigue sacando más nota (A+B +1,04; el prompt base daba +0,92), y
+   llamar «Valencian» al texto catalán no le cambia la nota (K3). El criterio
+   K1 pedía significación en cada tanda y A no la tiene, pero el signo se
+   mantiene en las dos y con las 2.000 frases la diferencia es clara. Completa
+   la prueba 4: ni quitando ni cruzando la etiqueta desaparece la
+   penalización.
+2. **La etiqueta es asimétrica.** Decirle «Catalan» a un texto valenciano le
+   hace marcar más sus formas (prueba 4: «spelling» 72 → 97 y 86 → 112). Decirle
+   «Valencian» a un texto catalán no le hace marcar las formas centrales
+   («aquesta», «seva»...): K2 no se cumple. Que no las marque no es un error
+   del juez: la AVL también acepta muchas formas centrales. Lo que muestra es
+   que, para el juez, «valenciano» no excluye el catalán central, y
+   «catalán» sí excluye el valenciano.
+3. **La norma explícita (7b) quita el sesgo de la nota.** CA − VA pasa de
+   +0,92 a +0,07 con las dos tandas juntas, sin volver ciego al juez (marca lo
+   mismo que antes). No lo cierra solo subiendo el valenciano: en las dos
+   tandas también baja algo la nota del catalán (A 50,42 → 49,50; B 52,34 →
+   50,67).
+4. **Pero los trozos siguen marcando el valenciano de más.** Con la norma, el
+   exceso de marcas sobre las formas valencianas baja un tercio (8,6 → 5,3 % y
+   8,7 → 6,9 %), no a la mitad (N2). Sigue marcando «per a» casi igual que
+   sin la norma (108 → 103 en A, 120 → 112 en B), aunque es el primer ejemplo
+   de la lista. La bajada es proporcional dentro y fuera de los fenómenos de la
+   lista (N4): el párrafo le cambia la actitud general hacia la variedad más
+   que enseñarle formas concretas, y no le basta para dejar de verlas como
+   errores.
+5. **Los ejemplos (7c) pasan de largo.** Con tres ejemplos en valenciano, el
+   valenciano sale mejor que el catalán (A+B −0,74, p 0,003; en A −1,29). A la
+   vez, el juez imita los ejemplos: marca un tercio menos de trozos (más en VA
+   que en CA) y deja de usar «spelling» y «terminology», también en catalán. El
+   exceso de marcas sobre las formas valencianas baja más que con la norma (a
+   4,7 % y 3,8 %), pero sobre todo porque marca menos cosas de forma, no
+   porque distinga mejor. Una explicación posible, sin comprobar: en la
+   condición CA los ejemplos son valencianos y la frase evaluada es catalana,
+   y el juez puede tomar el valenciano de los ejemplos como lo esperado.
+6. **Conclusión práctica.** Con un prompt se puede neutralizar la diferencia de
+   nota (la norma lo hace sin efectos secundarios visibles), pero no hacer que
+   el juez deje de ver las formas valencianas como errores. Los ejemplos
+   desplazan el sesgo hacia el otro lado y cambian lo que mide el juez: no son
+   una buena corrección.
+
+**Límites.**
+
+- Las formas del párrafo de `norma` se eligieron mirando estas mismas muestras
+  (P7.3): para saber si funciona en otro texto haría falta una tercera muestra.
+- La clasificación «de la lista / fuera» de N4 es por reglas sobre las formas
+  (`prova7.en_llista`), aproximada.
+- Las cifras A+B son a posteriori, como en las pruebas 3 y 4.
+- No se ha comprobado si con `exemples` el juez detecta igual los errores
+  reales: hace falta una referencia de calidad (p. ej. revisión humana).
+
+### 8. Sin las frases con «per a» (04/12/2026, a posteriori)
+
+**Por qué.** Las muestras se hicieron con un AVLizador que convertía «per» +
+infinitivo en «per a». Desde la 3.0.0 (PR #57) ya no lo hace: el usuario lo
+quitó. Las versiones valencianas del experimento llevan, por tanto, «per a» que
+el sistema actual no pondría, y es la forma que más marca el juez (sección 4).
+Sin poder relanzar nada en caimán, se repite todo el análisis quitando las
+frases con «per a» añadido en la hipótesis o en la referencia valencianas (hay
+más «per a» en el valenciano que en el catalán): **109 de 1.000 en la tanda A y
+116 de 1.000 en la B**. Casi todas lo tienen en la hipótesis; muy pocas en la
+referencia. Mismos ficheros de resultados; `analitza.py --sense-per-a` y
+`prova7.py --sense-per-a` (informes `resultats/*_sense_per_a.md`).
+
+**Nota: CA − VA, todas las frases → sin «per a»** (tanda A; tanda B):
+
+| Métrica | Todas | Sin «per a» |
+|---|---|---|
+| Juez (prompt base) | +0,97; +0,87 | +1,04; +0,99 |
+| XCOMET-XL | +1,30; +1,02 | +1,27; +0,97 |
+| MetricX-24 `ref` | +0,20; +0,23 | +0,28; +0,28 |
+| MetricX-24 `qe` | +0,70; +0,82 | +0,78; +0,87 |
+| CometKiwi 2022 | +1,06; +1,17 | +1,14; +1,30 |
+| CometKiwi XL | +1,76; +1,82 | +1,84; +1,96 |
+
+Prueba 7, A + B: base +0,92 → +1,02; 7a +1,04 → +1,05; `norma` +0,07 → +0,09;
+`exemples` −0,74 → −0,57 (IC [−1,19; 0,06]).
+
+**Trozos del juez** (prompt base), todas → sin «per a»:
+
+| | Tanda A | Tanda B |
+|---|---|---|
+| Diferencia VA − CA de trozos sobre palabras cambiadas | 4,3 → 2,2 pp | 5,7 → 2,6 pp |
+| Exceso «solo VA» − «solo CA» | 8,6 → 5,3 % | 8,7 → 4,8 % |
+| «spelling» en VA | 72 → 66 | 86 → 74 |
+| Exceso con `norma` | 5,3 → 2,4 % | 6,9 → 3,3 % |
+| Exceso con `exemples` | 4,7 → 2,0 % | 3,8 → 1,5 % |
+
+**Lectura:**
+
+1. **La nota no depende del «per a».** Sin esas frases, la diferencia CA − VA
+   es igual o un poco mayor en todas las métricas y en las dos tandas. Las
+   conclusiones sobre la nota (1, 2, 4, 15-24) no cambian.
+2. **Las marcas del juez sí dependen mucho del «per a».** Sin esas frases, el
+   exceso de marcas sobre las formas valencianas baja a casi la mitad (8,6 →
+   5,3 % y 8,7 → 4,8 %), y la diferencia de trozos, a menos de la mitad. Sigue
+   habiendo exceso, pero más pequeño: la conclusión 9 hay que leerla así
+   (cerca de la mitad del exceso era «per a»).
+3. **La prueba 7 cambia en `norma`.** La norma sigue quitando la diferencia
+   de nota (+1,02 → +0,09) y, sin «per a», también reduce el exceso de marcas
+   (5,3 → 2,4 % en A; 4,8 → 3,3 % en B). Lo que en la sección 7 parecía que
+   no corregía era sobre todo el «per a». Y ya no actúa igual dentro y fuera
+   de la lista (N4): en los fenómenos del párrafo el exceso baja de 6,5 a
+   2,2 % (A) y de 4,4 a 2,2 % (B); fuera, de 4,2 a 2,5 % y de 5,2 a 4,3 %. Es
+   decir, sí aprende, en parte, las formas que se le dicen. Los ejemplos
+   siguen corrigiendo de más, algo menos (−0,57; IC [−1,19; 0,06], Wilcoxon
+   p 0,013) y siguen haciendo marcar un tercio menos de trozos.
+4. Queda sin comprobar si los «per a» que puso AVLizador eran correctos
+   (finalidad) o no (por ejemplo, «per» causal). Si alguno estaba mal, una
+   parte de las marcas eran errores reales; con este análisis da igual,
+   porque esas frases quedan fuera.
+
+#### 8.1. Cuántas frases tenían «per a» y cuántas marca el juez
+
+`per_a.py` → `resultats/per_a.{md,json}`. En las frases con «per a» añadido en
+la hipótesis (A 103, B 110): «VA marcado» = el «per a» dentro de algún trozo de
+error; «CA marcado» = el «per» del mismo sitio dentro de algún trozo. Hay que
+mirar el catalán porque el trozo suele ser largo y tapar toda la frase verbal
+también en catalán (un error de traducción de OPUS-MT, no el «per a»).
+
+| | A | B |
+|---|---|---|
+| Frases con «per a» añadido en la hipótesis | 103 (110 «per a») | 110 (116 «per a») |
+| … en la referencia valenciana | 22 | 22 |
+| … en alguna de las dos (las que se quitan) | 109 de 1.000 | 116 de 1.000 |
+
+| Prompt | VA marcado | CA marcado | Solo VA − solo CA | Trozo corto (≤ 3 palabras) sobre «per a» |
+|---|---|---|---|---|
+| base | 71 / 103 (69 %); 69 / 110 (63 %) | 64 (62 %); 53 (48 %) | **+7 (7 %); +16 (15 %)** | 30; 23 |
+| VA «Catalan» (prueba 4) | 76 (74 %); 73 (66 %) | — | — | 33; 29 |
+| `norma` | 60 (58 %); 61 (55 %) | 64 (62 %); 48 (44 %) | −4; +13 | 24; 22 |
+| `exemples` | 55 (53 %); 50 (45 %) | 48 (47 %); 43 (39 %) | +7; +7 | 22; 20 |
+
+Lectura: el juez pone un trozo de error encima del «per a» en dos de cada tres
+frases, pero en la mitad o más también lo pone encima del «per» catalán. Lo
+que se debe al «per a» en sí (solo VA − solo CA) es el 7 % de esas frases en
+A y el 15 % en B. Cuando lo marca solo, lo marca como gramática (~45 % de los
+trozos) o «mistranslation» (~35 %), nunca como «spelling»: cree que «per a» +
+infinitivo es incorrecto. Con `norma` el exceso desaparece en A y se queda en
+B.
+
 ## Próximos pasos posibles (sin decidir)
 
 - **Control placebo** (RA.3 a): cambios internos del catalán (sinónimos, mismo
@@ -802,9 +1017,10 @@ Lectura:
 - **Revisión humana** (RA.3 c): 50-100 formas valencianas marcadas como error,
   para confirmar que son correctas. La página `paraules.html` ya permite
   hacerla: filtro «Solo VA «Valencian», marca dirigida», pareja a pareja.
-- **Juez con la norma explícita** (sección 4.1): EN MARCHA desde el 03/12
-  como prueba 7 (prompt `norma`, prompt `exemples` y etiquetas cruzadas;
-  DECISIONS.md). Sin razonamiento, para que sea comparable.
+- **Juez con la norma explícita**: HECHO (prueba 7, sección 7). Quita el
+  sesgo de la nota, no el de los trozos. Posibles siguientes: `norma` en una
+  tercera muestra (las formas se eligieron con estas); `norma` + `exemples`
+  juntas (P7.7); `exemples` con ejemplos en las dos variedades.
 - Pasar al compañero del léxico los fallos de AVLizador de la sección 4
   («obriu» → «obrigueu» en imperativo afirmativo, «gerro» → «pitxer»,
   «l'hi» → «li'l» cuando «l'hi» = «li») y de la sección 5 («París» a

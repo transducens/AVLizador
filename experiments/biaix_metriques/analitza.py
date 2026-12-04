@@ -78,6 +78,25 @@ def llig_jsonl(fitxer: Path) -> list[dict]:
     return [json.loads(l) for l in fitxer.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
+_PER_A = re.compile(r"\bper a\b", re.IGNORECASE)
+
+
+def te_per_a(f: dict) -> bool:
+    """Si AVLizador hi ha posat «per a» en la hipòtesi o en la referència
+    valencianes: hi ha més «per a» en el valencià que en el català. Es compta
+    així (no amb els canvis) perquè la inserció sovint va enganxada a un altre
+    canvi («per veure» -> «per a vore») i forma un sol canvi. Des de la 3.0.0
+    (PR #57) AVLizador ja no ho fa: `--sense-per-a` trau estes frases (04/12/2026).
+
+    >>> te_per_a({"ca_OPUS": "Ve per veure-ho.", "va_OPUS": "Ve per a vore-ho.", "ca": "x", "va_ref": "x"})
+    True
+    >>> te_per_a({"ca_OPUS": "Ho fa per a tu.", "va_OPUS": "Ho fa per a tu.", "ca": "x", "va_ref": "x"})
+    False
+    """
+    return any(len(_PER_A.findall(va)) > len(_PER_A.findall(ca))
+               for ca, va in ((f["ca_OPUS"], f["va_OPUS"]), (f["ca"], f["va_ref"])))
+
+
 def notes_jutge(files: list[dict]) -> dict[tuple[str, str], dict]:
     """`{(id, condició): {"nota", "spans"}}`; la nota, rellegida (P1.17)."""
     eix = {}
@@ -356,12 +375,13 @@ def analitza_metrica(nom: str, notes: dict, mostra: dict[str, dict]) -> dict:
     return eix
 
 
-def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict]) -> dict:
+def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict], cond: str = "VA") -> dict:
     """Prova 4, comparació (2): el mateix text VA puntuat amb l'etiqueta
     «Valencian» (`val`) i amb «Catalan» (`cat`). Diferència aparellada
     VA «Valencian» − VA «Catalan» (negativa = l'etiqueta «Valencian» puntua
     pitjor), per a totes i per estrat, amb la desviació típica, les notes
     iguals i les que canvien 10 punts o més (01/12/2026; abans, script a banda).
+    Prova 7a (K3): el mateix amb el text CA (`cond="CA"`).
 
     >>> m = {"a": {"estrat": "un"}, "b": {"estrat": "varis"}, "c": {"estrat": "un"}}
     >>> v = {("a", "VA"): {"nota": 80}, ("b", "VA"): {"nota": 50}, ("c", "VA"): {"nota": 70}}
@@ -373,7 +393,7 @@ def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict]) -> dict:
     grups: dict[str, list[tuple[float, float]]] = {"tot": [], "un": [], "varis": []}
     sense_nota = 0
     for id_, f in mostra.items():
-        a, b = val.get((id_, "VA")), cat.get((id_, "VA"))
+        a, b = val.get((id_, cond)), cat.get((id_, cond))
         if not a or not b:
             continue
         if a["nota"] is None or b["nota"] is None:
@@ -382,7 +402,7 @@ def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict]) -> dict:
         grups["tot"].append((a["nota"], b["nota"]))
         if f.get("estrat") in grups:
             grups[f["estrat"]].append((a["nota"], b["nota"]))
-    eix: dict = {"sense_nota": sense_nota}
+    eix: dict = {"sense_nota": sense_nota, "condicio": cond}
     for g, parells in grups.items():
         if not parells:
             continue
@@ -399,13 +419,15 @@ def efecte_etiqueta(val: dict, cat: dict, mostra: dict[str, dict]) -> dict:
     return eix
 
 
-def taula_etiqueta(res: dict, fitxer_cat: str) -> list[str]:
+def taula_etiqueta(res: dict, fitxer: str) -> list[str]:
     def f(x, d=2):
         return "—" if x is None else f"{x:.{d}f}"
 
-    L = ["### Efecte de l'etiqueta sola (prova 4): VA «Valencian» − VA «Catalan»", "",
-         f"Mateix text VA; «Catalan» de `{fitxer_cat}`. Negatiu = l'etiqueta «Valencian» puntua pitjor.", "",
-         "| Grup | n | VA «Valencian» | VA «Catalan» | Diferència | IC 95 % | Wilcoxon p | DE | Notes iguals | "
+    c_ = res.get("condicio", "VA")
+    prova, quin = ("prova 4", "«Catalan»") if c_ == "VA" else ("prova 7a", "«Valencian»")
+    L = [f"### Efecte de l'etiqueta sola ({prova}): {c_} «Valencian» − {c_} «Catalan»", "",
+         f"Mateix text {c_}; {quin} de `{fitxer}`. Negatiu = l'etiqueta «Valencian» puntua pitjor.", "",
+         f"| Grup | n | {c_} «Valencian» | {c_} «Catalan» | Diferència | IC 95 % | Wilcoxon p | DE | Notes iguals | "
          "Canvien ≥ 10 punts |", "|---|---|---|---|---|---|---|---|---|---|"]
     for g in ("tot", "un", "varis"):
         c = res.get(g)
@@ -465,17 +487,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--jutge-va", type=Path,
                     help="Prova 4: les notes VA del jutge es prenen d'este fitxer (p. ex. el de "
                          "l'etiqueta «Catalan»); les CA, de --jutge.")
+    ap.add_argument("--jutge-ca", type=Path,
+                    help="Prova 7a: les notes CA del jutge es prenen d'este fitxer (el de l'etiqueta "
+                         "«Valencian»); les VA, de --jutge o de --jutge-va.")
     ap.add_argument("--extra", type=Path, nargs="*", default=[],
                     help="Prova 6: altres mètriques amb `nota` per frase (MetricX, CometKiwi).")
     ap.add_argument("--creuada", type=Path, nargs=2, action="append", default=[], metavar=("ORIGINAL", "CREUADES"),
                     help="Prova 6b: fitxer amb CA i VA i fitxer amb VA_refCA i CA_refVA de la mateixa mètrica.")
     ap.add_argument("--sense-jutge", action="store_true", help="No analitza el jutge ni XCOMET (només --extra).")
+    ap.add_argument("--sense-per-a", action="store_true",
+                    help="Trau les frases on AVLizador va posar «per a» (ja no ho fa des de la 3.0.0).")
     ap.add_argument("--sufix", default="", help="Sufix dels fitxers d'eixida (p. ex. _limit10).")
     args = ap.parse_args(argv)
 
     mostra_l = llig_jsonl(args.mostra)
+    n_mostra = len(mostra_l)
+    if args.sense_per_a:
+        mostra_l = [f for f in mostra_l if not te_per_a(f)]
     resultats, fitxers, avaluades, difs = [], {}, set(), {}
     etiqueta = None
+    etiqueta_ca = None
     base = [] if args.sense_jutge else [("Jutge (Qwen 3.6, GEMBA-ESA amb referència)", args.jutge, notes_jutge),
                                         ("XCOMET-XL (amb referència)", args.xcomet, notes_xcomet)]
     extres = [(nom_extra(llig_jsonl(f)), f, notes_extra) for f in args.extra]
@@ -490,6 +521,12 @@ def main(argv: list[str] | None = None) -> int:
             etiqueta = efecte_etiqueta(notes, va, mostra_ids)  # (2) abans de canviar les VA de `notes`
             notes = {k: v for k, v in notes.items() if k[1] == "CA"} | va
             nom += f" — VA de `{args.jutge_va.name}`"
+        if lector is notes_jutge and args.jutge_ca:
+            ca = {k: v for k, v in notes_jutge(llig_jsonl(args.jutge_ca)).items() if k[1] == "CA"}
+            mostra_ids = {f["id"]: f for f in mostra_l}
+            etiqueta_ca = efecte_etiqueta(ca, notes, mostra_ids, cond="CA")  # (K3) abans de canviar les CA
+            notes = {k: v for k, v in notes.items() if k[1] == "VA"} | ca
+            nom += f" — CA de `{args.jutge_ca.name}`"
         ids = {i for i, _ in notes}
         avaluades |= ids
         mostra = {f["id"]: f for f in mostra_l if f["id"] in ids}
@@ -506,6 +543,9 @@ def main(argv: list[str] | None = None) -> int:
          f"Generat per `analitza.py` el {datetime.now():%d/%m/%Y %H:%M}. Fitxers: "
          + ", ".join(f"`{v}`" for v in fitxers.values()) + ".",
          "", "CA − VA positiu = la mètrica puntua pitjor el valencià. IC: bootstrap de 10.000 remostrejos.", ""]
+    if args.sense_per_a:
+        L += [f"**Sense «per a»**: fora les {n_mostra - len(mostra_l)} frases de {n_mostra} on AVLizador va "
+              "posar «per a» en la hipòtesi o en la referència (ja no ho fa des de la 3.0.0).", ""]
     if len(resultats) > 1:
         def g(x, d=2):
             return "—" if x is None else f"{x:.{d}f}"
@@ -530,6 +570,8 @@ def main(argv: list[str] | None = None) -> int:
         L += taula(r)
     if etiqueta:
         L += taula_etiqueta(etiqueta, args.jutge_va.name)
+    if etiqueta_ca:
+        L += taula_etiqueta(etiqueta_ca, args.jutge_ca.name)
     creuades = {}
     for orig, creu in args.creuada:
         files = llig_jsonl(orig) + llig_jsonl(creu)
@@ -548,6 +590,7 @@ def main(argv: list[str] | None = None) -> int:
         json.dumps({"metriques": resultats, "superficie": sup, "fitxers": fitxers,
                     **({"correlacions_dif": correlacions(difs)} if len(difs) > 1 else {}),
                     **({"efecte_etiqueta": etiqueta} if etiqueta else {}),
+                    **({"efecte_etiqueta_CA": etiqueta_ca} if etiqueta_ca else {}),
                     **({"creuades": creuades} if creuades else {})}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     print("\n".join(L))

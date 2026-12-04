@@ -528,6 +528,18 @@ neutralidad de MetricX venía de que cada traducción tenía la referencia de su
 variedad; con referencia valenciana para las dos, empatan. Detalle en
 [RESULTADOS.md](RESULTADOS.md), sección 6.1.
 
+### Cambiar el prompt del juez (prueba 7; analizado el 04/12/2026)
+
+Tres variantes del prompt en las tandas A y B (DECISIONS.md, prueba 7).
+Detalle y lectura: RESULTADOS.md, sección 7.
+
+| Variante | CA − VA, A + B (a posteriori) | Lectura |
+|---|---|---|
+| Base (de siempre) | +0,92 [0,29; 1,55] | — |
+| 7a: catalán «Valencian», valenciano «Catalan» | +1,04 [0,39; 1,68] | El sesgo es del texto, no de la etiqueta |
+| 7b `norma`: párrafo con los dos estándares y 13 formas valencianas | +0,07 [−0,61; 0,76] | Quita el sesgo de la nota; el exceso de marcas sobre formas valencianas baja un tercio, y la mitad sin las frases con «per a» (RESULTADOS, sección 8) |
+| 7c `exemples`: 3 ejemplos resueltos en valenciano | −0,74 [−1,33; −0,15] | Corrige de más y el juez marca un tercio menos de errores |
+
 ## Referencias
 
 - Kocmi, T. y Federmann, C. (2023). GEMBA-MQM: Detecting Translation Quality

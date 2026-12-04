@@ -1,0 +1,298 @@
+{
+ "metriques": [
+  {
+   "metrica": "Jutge (Qwen 3.6, GEMBA-ESA amb referència)",
+   "sense_nota": {
+    "VA": 1
+   },
+   "tot": {
+    "n": 999,
+    "mitjana_CA": 51.3993993993994,
+    "mitjana_VA": 52.690690690690694,
+    "dif_mitjana": -1.2912912912912913,
+    "ic95": [
+     -2.11011011011011,
+     -0.48148148148148145
+    ],
+    "dif_mediana": 0.0,
+    "de": 13.325816635848579,
+    "dz": -0.0969014752775084,
+    "wilcoxon_p": 0.0007180218865241394,
+    "VA_menor": 0.35435435435435436,
+    "iguals": 0.2172172172172172,
+    "VA_major": 0.42842842842842843
+   },
+   "un": {
+    "n": 500,
+    "mitjana_CA": 53.068,
+    "mitjana_VA": 53.816,
+    "dif_mitjana": -0.748,
+    "ic95": [
+     -1.882,
+     0.398
+    ],
+    "dif_mediana": 0.0,
+    "de": 13.070661052935366,
+    "dz": -0.057227403952305585,
+    "wilcoxon_p": 0.1692777503688434,
+    "VA_menor": 0.37,
+    "iguals": 0.214,
+    "VA_major": 0.416
+   },
+   "varis": {
+    "n": 499,
+    "mitjana_CA": 49.72745490981964,
+    "mitjana_VA": 51.56312625250501,
+    "dif_mitjana": -1.8356713426853708,
+    "ic95": [
+     -3.0140280561122244,
+     -0.6432865731462926
+    ],
+    "dif_mediana": 0.0,
+    "de": 13.567955178696785,
+    "dz": -0.13529462019211128,
+    "wilcoxon_p": 0.0007406148979886731,
+    "VA_menor": 0.33867735470941884,
+    "iguals": 0.22044088176352705,
+    "VA_major": 0.4408817635270541
+   },
+   "spearman_dif_vs_canvis": {
+    "rho": -0.039993650995231826,
+    "p": 0.20658899812935222
+   },
+   "on_cauen": {
+    "CA": {
+     "trossos": 2154,
+     "toquen_canvi": 591,
+     "proporcio": 0.2743732590529248,
+     "esperat_per_atzar": 0.09534298389836243,
+     "formes_mes_marcades": [
+      [
+       "seva",
+       14
+      ],
+      [
+       "sigui",
+       14
+      ],
+      [
+       "de",
+       14
+      ],
+      [
+       "us",
+       13
+      ],
+      [
+       "tenir",
+       10
+      ],
+      [
+       "hagi",
+       8
+      ],
+      [
+       "aquest",
+       7
+      ],
+      [
+       "pardals",
+       7
+      ],
+      [
+       "aixecar",
+       7
+      ],
+      [
+       "estat",
+       6
+      ],
+      [
+       "teva",
+       6
+      ],
+      [
+       "sorra",
+       6
+      ],
+      [
+       "seves",
+       6
+      ],
+      [
+       "petit",
+       5
+      ],
+      [
+       "meva",
+       5
+      ],
+      [
+       "sortir",
+       5
+      ],
+      [
+       "desenvolupament",
+       5
+      ],
+      [
+       "prejudicis",
+       5
+      ],
+      [
+       "estrella",
+       4
+      ],
+      [
+       "aquests",
+       4
+      ],
+      [
+       "noies",
+       4
+      ],
+      [
+       "fos",
+       4
+      ],
+      [
+       "llangardaix",
+       4
+      ],
+      [
+       "estiguis",
+       4
+      ],
+      [
+       "cafè",
+       4
+      ]
+     ]
+    },
+    "VA": {
+     "trossos": 2062,
+     "toquen_canvi": 652,
+     "proporcio": 0.31619786614936957,
+     "esperat_per_atzar": 0.1020902213431181,
+     "formes_mes_marcades": [
+      [
+       "a",
+       69
+      ],
+      [
+       "vos",
+       16
+      ],
+      [
+       "seua",
+       16
+      ],
+      [
+       "siga",
+       16
+      ],
+      [
+       "tindre",
+       8
+      ],
+      [
+       "d",
+       8
+      ],
+      [
+       "haja",
+       8
+      ],
+      [
+       "teuladins",
+       7
+      ],
+      [
+       "alçar",
+       7
+      ],
+      [
+       "xicotet",
+       6
+      ],
+      [
+       "parle",
+       6
+      ],
+      [
+       "este",
+       6
+      ],
+      [
+       "sigut",
+       6
+      ],
+      [
+       "fóra",
+       6
+      ],
+      [
+       "dos",
+       6
+      ],
+      [
+       "meua",
+       5
+      ],
+      [
+       "verdader",
+       5
+      ],
+      [
+       "xiques",
+       5
+      ],
+      [
+       "estigues",
+       5
+      ],
+      [
+       "de",
+       5
+      ],
+      [
+       "arena",
+       5
+      ],
+      [
+       "eixir",
+       5
+      ],
+      [
+       "estiguera",
+       4
+      ],
+      [
+       "estos",
+       4
+      ],
+      [
+       "teua",
+       4
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "superficie": {
+  "CA": {
+   "BLEU": 38.429422470246905,
+   "chrF": 63.05837320018291,
+   "TER": 46.200197392343256
+  },
+  "VA": {
+   "BLEU": 38.37434612653845,
+   "chrF": 62.98087464023608,
+   "TER": 46.416523950386626
+  }
+ },
+ "fitxers": {
+  "Jutge (Qwen 3.6, GEMBA-ESA amb referència)": "jutge_qwen3.6-35b-a3b_7527a4f2_t4096_prompt-exemples.jsonl"
+ }
+}

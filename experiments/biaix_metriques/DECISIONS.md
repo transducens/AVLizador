@@ -802,3 +802,18 @@ funciona; no se saca ninguna conclusión de 10 frases.
 `jutge_qwen3.6-35b-a3b_7376c969_t4096{,_mostra_1000_b}_etiqueta-Valencian.jsonl`,
 `jutge_qwen3.6-35b-a3b_706735e2_t4096{,_mostra_1000_b}_prompt-norma.jsonl` y
 `jutge_qwen3.6-35b-a3b_7527a4f2_t4096{,_mostra_1000_b}_prompt-exemples.jsonl`.
+
+**Resultados (analizados el 04/12/2026; detalle e interpretación en
+RESULTADOS.md, sección 7).** 6 respuestas sin nota de 10.000. `analitza.py
+--jutge-ca` (nuevo) para 7a y `prova7.py` (nuevo) para N2-N4, K2 y A+B.
+
+| # | Resultado | Quién | Lectura |
+|---|---|---|---|
+| R7.1 | K1: CA «Valencian» − VA «Catalan» A +0,43 [−0,47; 1,34], B +1,65 [0,72; 2,57]; A+B (a posteriori) +1,04 [0,39; 1,68], p 0,004 | C | No se cumple al pie de la letra (A n.s.), pero no cambia de signo: el sesgo es del texto, no de la etiqueta |
+| R7.2 | K2: trozos sobre palabras cambiadas en CA 27,1 → 26,5 % (A), 25,2 → 24,1 % (B); «spelling» CA 12 → 13, 25 → 20 | C | No se cumple: llamar «Valencian» al catalán no hace marcar las formas centrales (la etiqueta es asimétrica) |
+| R7.3 | K3: CA «Valencian» − CA «Catalan» −0,21 (A), −0,09 (B), n.s. | C | La etiqueta no mueve la nota del catalán |
+| R7.4 | `norma`: CA − VA A −0,29 [−1,26; 0,68], B +0,44 [−0,51; 1,42], A+B +0,07. N1 sí; N2 no (diferencia de trozos 4,3 → 2,8 y 5,7 → 3,5 pp; «spelling» VA 72 → 58, 86 → 64); N3 sin cambios; N4: el exceso baja en la misma proporción dentro (12,9 → 8,0 %, 11,8 → 9,3 %) y fuera (3,6 → 2,2 %, 5,3 → 4,3 %) de la lista | C | Quita el sesgo de la nota, no el de los trozos; «per a» se marca igual (108 → 103, 120 → 112) |
+| R7.5 | `exemples`: CA − VA A −1,29 [−2,11; −0,48], B −0,19 [−1,02; 0,65], A+B −0,74 [−1,33; −0,15]. N1 no (A al otro lado); N2 no (4,2 y 4,6 pp); N3: −31-41 % de trozos, casi sin «spelling» ni «terminology» también en CA, nota +1 a +3 | C | Corrige de más y cambia lo que mide el juez |
+| R7.6 | A posteriori (04/12/2026): sin las frases con «per a» añadido por AVLizador (109 A, 116 B; AVLizador ya no lo pone desde la 3.0.0), CA − VA del juez base A+B +1,02, 7a +1,05, `norma` +0,09, `exemples` −0,57; exceso de marcas base 5,3 / 4,8 %, `norma` 2,4 / 3,3 %, `exemples` 2,0 / 1,5 % | C | La nota no depende del «per a»; cerca de la mitad del exceso de marcas sí (RESULTADOS, sección 8) |
+| R7.7 | `per_a.py` (04/12/2026): «per a» añadido en la hipótesis en 103 (A) y 110 (B) frases; el juez base pone un trozo sobre él en el 69 / 63 %, y sobre el «per» catalán del mismo sitio en el 62 / 48 %; solo VA − solo CA +7 / +16 frases; `norma` −4 / +13, `exemples` +7 / +7. Sin «per a», `norma` baja el exceso más en los fenómenos del párrafo (6,5 → 2,2 %, 4,4 → 2,2 %) que fuera (4,2 → 2,5 %, 5,2 → 4,3 %) | C | El N4 cambia: sin «per a», la norma actúa más en lo que lista (RESULTADOS, 8.1) |
+

@@ -1,0 +1,280 @@
+{
+ "A": {
+  "passades": {
+   "base CA": {
+    "n": 891,
+    "nota": 51.32435465768799,
+    "sense_errors": 0.03928170594837262,
+    "trossos_frase": 3.068462401795735,
+    "canvis": 1432,
+    "canvis_marcats": 662,
+    "spelling": 9
+   },
+   "base VA": {
+    "n": 891,
+    "nota": 50.280583613916946,
+    "sense_errors": 0.030303030303030304,
+    "trossos_frase": 3.442199775533109,
+    "canvis": 1432,
+    "canvis_marcats": 738,
+    "spelling": 66
+   },
+   "7a CA «Valencian»": {
+    "n": 891,
+    "nota": 51.072951739618404,
+    "sense_errors": 0.03479236812570146,
+    "trossos_frase": 3.1739618406285075,
+    "canvis": 1432,
+    "canvis_marcats": 665,
+    "spelling": 13
+   },
+   "7a VA «Catalan»": {
+    "n": 891,
+    "nota": 50.59371492704826,
+    "sense_errors": 0.025813692480359147,
+    "trossos_frase": 3.3288439955106623,
+    "canvis": 1432,
+    "canvis_marcats": 789,
+    "spelling": 86
+   },
+   "norma CA": {
+    "n": 891,
+    "nota": 50.327721661054994,
+    "sense_errors": 0.05948372615039282,
+    "trossos_frase": 3.246913580246914,
+    "canvis": 1432,
+    "canvis_marcats": 638,
+    "spelling": 13
+   },
+   "norma VA": {
+    "n": 891,
+    "nota": 50.556306306306304,
+    "sense_errors": 0.07295173961840629,
+    "trossos_frase": 3.43658810325477,
+    "canvis": 1432,
+    "canvis_marcats": 672,
+    "spelling": 55
+   },
+   "exemples CA": {
+    "n": 891,
+    "nota": 51.9304152637486,
+    "sense_errors": 0.001122334455667789,
+    "trossos_frase": 2.1268237934904604,
+    "canvis": 1432,
+    "canvis_marcats": 571,
+    "spelling": 4
+   },
+   "exemples VA": {
+    "n": 891,
+    "nota": 52.97418630751964,
+    "sense_errors": 0.002244668911335578,
+    "trossos_frase": 2.0437710437710437,
+    "canvis": 1432,
+    "canvis_marcats": 600,
+    "spelling": 3
+   }
+  },
+  "exces": {
+   "base": {
+    "llista": {
+     "n": 713,
+     "nomes_VA": 94,
+     "nomes_CA": 48,
+     "exces": 0.06451612903225806
+    },
+    "fora": {
+     "n": 719,
+     "nomes_VA": 91,
+     "nomes_CA": 61,
+     "exces": 0.04172461752433936
+    }
+   },
+   "norma": {
+    "llista": {
+     "n": 713,
+     "nomes_VA": 73,
+     "nomes_CA": 57,
+     "exces": 0.02244039270687237
+    },
+    "fora": {
+     "n": 719,
+     "nomes_VA": 78,
+     "nomes_CA": 60,
+     "exces": 0.025034770514603615
+    }
+   },
+   "exemples": {
+    "llista": {
+     "n": 713,
+     "nomes_VA": 65,
+     "nomes_CA": 44,
+     "exces": 0.029453015427769985
+    },
+    "fora": {
+     "n": 719,
+     "nomes_VA": 59,
+     "nomes_CA": 51,
+     "exces": 0.011126564673157162
+    }
+   }
+  }
+ },
+ "B": {
+  "passades": {
+   "base CA": {
+    "n": 884,
+    "nota": 52.776018099547514,
+    "sense_errors": 0.021493212669683258,
+    "trossos_frase": 3.07579185520362,
+    "canvis": 1439,
+    "canvis_marcats": 650,
+    "spelling": 22
+   },
+   "base VA": {
+    "n": 884,
+    "nota": 51.78506787330317,
+    "sense_errors": 0.013574660633484163,
+    "trossos_frase": 3.510180995475113,
+    "canvis": 1439,
+    "canvis_marcats": 719,
+    "spelling": 74
+   },
+   "7a CA «Valencian»": {
+    "n": 884,
+    "nota": 52.4762443438914,
+    "sense_errors": 0.01809954751131222,
+    "trossos_frase": 3.274886877828054,
+    "canvis": 1439,
+    "canvis_marcats": 655,
+    "spelling": 17
+   },
+   "7a VA «Catalan»": {
+    "n": 884,
+    "nota": 50.85633484162896,
+    "sense_errors": 0.020361990950226245,
+    "trossos_frase": 3.42420814479638,
+    "canvis": 1439,
+    "canvis_marcats": 782,
+    "spelling": 99
+   },
+   "norma CA": {
+    "n": 884,
+    "nota": 50.859410430839006,
+    "sense_errors": 0.05090497737556561,
+    "trossos_frase": 3.274886877828054,
+    "canvis": 1439,
+    "canvis_marcats": 619,
+    "spelling": 15
+   },
+   "norma VA": {
+    "n": 884,
+    "nota": 50.43778280542986,
+    "sense_errors": 0.0418552036199095,
+    "trossos_frase": 3.6142533936651584,
+    "canvis": 1439,
+    "canvis_marcats": 666,
+    "spelling": 55
+   },
+   "exemples CA": {
+    "n": 884,
+    "nota": 53.02714932126697,
+    "sense_errors": 0.0,
+    "trossos_frase": 2.226244343891403,
+    "canvis": 1439,
+    "canvis_marcats": 579,
+    "spelling": 9
+   },
+   "exemples VA": {
+    "n": 884,
+    "nota": 53.123303167420815,
+    "sense_errors": 0.0022624434389140274,
+    "trossos_frase": 2.1380090497737556,
+    "canvis": 1439,
+    "canvis_marcats": 601,
+    "spelling": 13
+   }
+  },
+  "exces": {
+   "base": {
+    "llista": {
+     "n": 712,
+     "nomes_VA": 95,
+     "nomes_CA": 64,
+     "exces": 0.04353932584269663
+    },
+    "fora": {
+     "n": 727,
+     "nomes_VA": 98,
+     "nomes_CA": 60,
+     "exces": 0.052269601100412656
+    }
+   },
+   "norma": {
+    "llista": {
+     "n": 712,
+     "nomes_VA": 73,
+     "nomes_CA": 57,
+     "exces": 0.02247191011235955
+    },
+    "fora": {
+     "n": 727,
+     "nomes_VA": 82,
+     "nomes_CA": 51,
+     "exces": 0.04264099037138927
+    }
+   },
+   "exemples": {
+    "llista": {
+     "n": 712,
+     "nomes_VA": 61,
+     "nomes_CA": 50,
+     "exces": 0.01544943820224719
+    },
+    "fora": {
+     "n": 727,
+     "nomes_VA": 54,
+     "nomes_CA": 43,
+     "exces": 0.015130674002751032
+    }
+   }
+  }
+ },
+ "A+B": {
+  "base": {
+   "n": 1775,
+   "dif_mitjana": 1.0174647887323944,
+   "ic95": [
+    0.3352112676056338,
+    1.6940845070422534
+   ],
+   "wilcoxon_p": 0.012021771950503832
+  },
+  "7a (CA «Valencian» − VA «Catalan»)": {
+   "n": 1775,
+   "dif_mitjana": 1.047323943661972,
+   "ic95": [
+    0.352112676056338,
+    1.756056338028169
+   ],
+   "wilcoxon_p": 0.010694680646748507
+  },
+  "norma": {
+   "n": 1770,
+   "dif_mitjana": 0.08983050847457627,
+   "ic95": [
+    -0.6401129943502825,
+    0.844632768361582
+   ],
+   "wilcoxon_p": 0.7937241415296219
+  },
+  "exemples": {
+   "n": 1775,
+   "dif_mitjana": -0.571830985915493,
+   "ic95": [
+    -1.1898591549295774,
+    0.05802816901408451
+   ],
+   "wilcoxon_p": 0.013110277096099373
+  }
+ }
+}
